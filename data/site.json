@@ -1,3 +1,12 @@
 {
-  "banner": "images/banner.jpg"
+  "banner": "images/banner.jpg",
+  "name": "About Me",
+  "headline": "MIT Mechanical Engineering",
+  "location": "Cambridge, MA",
+  "email": "aidansal@mit.edu",
+  "about": "",
+  "overview": {
+    "education": "",
+    "work": ""
+  }
 }
