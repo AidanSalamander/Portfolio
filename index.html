@@ -1,91 +1,744 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio</title>
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio</title>
+<style>
+:root{--navy:#1b3a5c;--blue:#2e6fb0;--blue-d:#245a92;--teal:#2a9d8f;--green:#3fa876;--bg:#f1f4f7;--line:#dfe6ee;--muted:#6c7a89;--text:#22313f}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+body:not(.editing) .edit-only{display:none!important}
+body.editing .public-only{display:none!important}
+.hidden{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+
+header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-items:center;padding:0 20px;position:sticky;top:0;z-index:10}
+.brand{font-weight:700;font-size:1.05rem}
+
+.hero{position:relative;height:300px;background:linear-gradient(120deg,var(--navy),var(--blue) 55%,var(--teal));overflow:hidden}
+.banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,25,45,.72));z-index:1}
+.hero-tools{position:absolute;top:14px;right:20px;z-index:3;display:flex;gap:8px}
+.hero-in{position:absolute;left:0;right:0;bottom:26px;max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:flex-end;gap:22px;color:#fff;z-index:2}
+.avatar{width:128px;height:128px;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-size:2.2rem;font-weight:700;overflow:hidden;flex-shrink:0;cursor:default}
+.avatar[data-action]{cursor:pointer}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.who{min-width:0;flex:1}
+.who h1{margin:0 0 4px;font-size:2rem;color:#fff;line-height:1.2}
+.who p{margin:0;color:#e4eef8}
+.who .loc{color:#bcd3ea;font-size:.92rem}
+
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:0;padding:10px 18px;border-radius:7px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--blue-d)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.light:hover{background:#eef4fa}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #c9d6e2}
+.btn.danger{background:#c0392b}
+.btn.danger:hover{background:#962d22}
+.btn.small{padding:6px 12px;font-size:.85rem}
+
+.section{margin:34px 0}
+.section h2{font-size:1.15rem;color:var(--navy);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.cimg{aspect-ratio:4/3;background:#dfe9f3;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{padding:12px 14px 14px}
+.ctitle{font-weight:700;color:var(--blue);margin-bottom:4px}
+.csum{font-size:.88rem;color:#44556a}
+.cmeta{font-size:.8rem;color:var(--muted);margin-top:8px}
+.draft-tag{background:#fdf1d8;color:#8a5a00;border-radius:5px;padding:1px 6px;font-weight:700;font-size:.72rem;text-transform:uppercase;margin-left:4px}
+.mini{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.95);border:1px solid #c9d6e2;border-radius:6px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--blue);z-index:2}
+
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:200px;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer}
+.tile:hover{background:#f3f8fc;border-color:var(--blue)}
+.tile .plus{font-size:44px;line-height:1;font-weight:300}
+.tile.sq{aspect-ratio:1;min-height:0}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#dfe9f3}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,30,50,.8);color:#fff;font-size:16px;cursor:pointer;line-height:1}
+.pdf{width:100%;height:720px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.about{background:#fff;border-radius:8px;padding:20px 22px;box-shadow:0 1px 3px rgba(20,40,60,.08)}
+.about p{margin:0 0 12px}
+.links a{margin-right:14px;color:var(--blue);font-weight:600}
+.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
+.footer button{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline}
+
+.modal{position:fixed;inset:0;background:rgba(15,30,50,.6);display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:40px 16px;z-index:50}
+.modal.open{display:flex}
+.sheet{background:#fff;border-radius:10px;width:100%;max-width:720px;padding:26px;position:relative}
+.sheet h2{color:var(--navy);margin:0 0 6px;font-size:1.3rem}
+.sheet label{display:block;font-weight:600;color:var(--navy);margin:14px 0 6px;font-size:.92rem}
+.sheet input,.sheet textarea,.sheet select{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d6e2;border-radius:7px;background:#fff;color:var(--text)}
+.sheet textarea{resize:vertical}
+.x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:30px;color:var(--muted);cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-box .rm{top:4px;right:4px}
+.thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1}
+.thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
+.actions{display:flex;gap:10px;align-items:center;margin-top:22px}
+.grow{flex:1}
+.big img{width:100%;border-radius:8px;margin-bottom:10px;display:block}
+.chip{display:inline-block;background:#e7f0f8;color:#1f4f7a;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
+.sum{font-size:1.02rem;color:#44556a}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toast.err{background:#a93226}
+
+@media (max-width:600px){
+  .row2{grid-template-columns:1fr}
+  .who h1{font-size:1.5rem}
+  .avatar{width:96px;height:96px}
+  .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
 </head>
 <body>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="index.html"><span class="brand-mark">P</span><span id="brandName">Portfolio</span></a>
-    <nav class="topnav-links"><a href="admin.html">Edit portfolio</a></nav>
-  </div>
-</header>
+<header class="top"><span class="brand" id="brand">Portfolio</span></header>
 
-<section class="hero" id="hero">
-  <div class="wrap hero-in">
+<section class="hero">
+  <img id="banner" class="banner hidden" alt="">
+  <div class="hero-tools edit-only">
+    <button class="btn light small" data-action="cover">+ Cover photo</button>
+    <button class="btn light small" data-action="edit-intro">✎ Edit intro</button>
+  </div>
+  <div class="hero-in">
     <div class="avatar" id="avatar"></div>
     <div class="who">
       <h1 id="name"></h1>
       <p id="headline"></p>
       <p class="loc" id="location"></p>
     </div>
-    <div class="hero-actions">
-      <a class="btn light" id="contactBtn" href="#about">+ Contact</a>
-      <a class="btn light" href="#resume">Resume</a>
-    </div>
   </div>
 </section>
 
-<nav class="tabbar">
-  <div class="wrap tabs">
-    <a href="#about" data-tab="about">About</a>
-    <a href="#portfolio" data-tab="portfolio">Portfolio</a>
-    <a href="#resume" data-tab="resume">Resume</a>
-  </div>
-</nav>
+<main class="wrap">
+  <section class="section">
+    <h2>Projects</h2>
+    <div class="grid" id="grid"></div>
+  </section>
 
-<main class="wrap layout">
-  <aside class="side">
-    <div class="card">
-      <h3>Overview</h3>
-      <div id="overview"></div>
-    </div>
-    <div class="card">
-      <h3>Skills</h3>
-      <input id="skillSearch" type="search" placeholder="Search skills…">
-      <div id="skillList"></div>
-      <div class="skill-foot" id="skillFoot"></div>
-    </div>
-  </aside>
+  <section class="section" id="photosSection">
+    <h2>Photos</h2>
+    <div class="photos" id="photos"></div>
+  </section>
 
-  <section>
-    <div id="view-portfolio">
-      <div class="toolbar">
-        <label>Show <select id="showSel"></select></label>
-        <label>Sort by <select id="sortSel">
-          <option value="new">Newest</option>
-          <option value="old">Oldest</option>
-          <option value="az">A–Z</option>
-        </select></label>
-        <input id="search" type="search" placeholder="Search projects…">
-        <span class="muted small" id="count"></span>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
+  <section class="section">
+    <h2>Resume</h2>
+    <div id="resume"></div>
+  </section>
 
-    <div id="view-about" class="card hidden">
-      <h2>About me</h2>
-      <div class="prose" id="aboutText"></div>
-      <div class="link-list" id="aboutLinks"></div>
-    </div>
-
-    <div id="view-resume" class="card hidden">
-      <div class="row between" style="margin-bottom:12px">
-        <h2>Resume</h2>
-        <a class="btn ghost small hidden" id="resumeDl" download>Download PDF</a>
-      </div>
-      <div id="resumeBody"></div>
-    </div>
+  <section class="section">
+    <h2>About</h2>
+    <div class="about" id="about"></div>
   </section>
 </main>
 
-<footer class="footer">© <span id="year"></span> <span id="footName"></span></footer>
+<footer class="footer">© <span id="year"></span> · <button id="footBtn" data-action="sign">Owner sign-in</button></footer>
 
-<script src="js/common.js"></script>
-<script src="js/index.js"></script>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<input type="file" id="inCover" accept="image/*" hidden>
+<input type="file" id="inAvatar" accept="image/*" hidden>
+<input type="file" id="inResume" accept="application/pdf" hidden>
+<input type="file" id="inGallery" accept="image/*" multiple hidden>
+<input type="file" id="inDraft" accept="image/*" multiple hidden>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* ===== Settings ===== */
+const REPO = { owner: "AidanSalamander", repo: "Portfolio", branch: "main" };
+const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
+const TOKEN_KEY = "portfolio_gh_token";
+const VER = Date.now();   // cache-busting for images on each page load
+
+/* ===== State ===== */
+let site = {}, projects = [];
+let editingId = null;     // project being edited, or null for a new one
+let draftPhotos = [];     // [{ src, blob? }] photos in the project form
+
+/* ===== Small helpers ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const slugify = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const splitList = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
+const initials = n => (n || "P").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "";
+const paras = t => esc(t || "").split(/\n\s*\n/).filter(Boolean).map(x => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
+const token = () => localStorage.getItem(TOKEN_KEY);
+const isEditing = () => !!token();
+
+function toast(msg, isError = false) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "toast" + (isError ? " err" : "");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.add("hidden"), 4500);
+}
+
+function requireToken() {
+  if (token()) return true;
+  toast("Sign in first (bottom of the page).", true);
+  return false;
+}
+
+function openModal() { $("#modal").classList.add("open"); }
+function closeModal() { $("#modal").classList.remove("open"); }
+
+/* ===== GitHub helpers ===== */
+async function gh(url, opt = {}) {
+  const res = await fetch(url, {
+    ...opt,
+    headers: {
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token()}`,
+      ...(opt.headers || {})
+    }
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`GitHub said ${res.status}. Check your sign-in token.`);
+  return res.json();
+}
+
+function toB64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+async function readJSON(path) {
+  const d = await gh(`${API}${path}?ref=${REPO.branch}`);
+  if (!d) return { data: null };
+  const text = new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g, "")), c => c.charCodeAt(0)));
+  return { data: JSON.parse(text) };
+}
+
+async function putFile(path, bytes, message) {
+  const existing = await gh(`${API}${path}?ref=${REPO.branch}`);
+  await gh(`${API}${path}`, {
+    method: "PUT",
+    body: JSON.stringify({
+      message,
+      content: toB64(bytes),
+      branch: REPO.branch,
+      ...(existing ? { sha: existing.sha } : {})
+    })
+  });
+}
+
+const saveJSON = (path, obj, msg) =>
+  putFile(path, new TextEncoder().encode(JSON.stringify(obj, null, 2)), msg);
+
+const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
+
+/* ===== Image shrinking (keeps the repo small) ===== */
+function shrink(file, max) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s);
+      c.height = Math.round(img.height * s);
+      const g = c.getContext("2d");
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error("Couldn't process that photo.")), "image/jpeg", 0.85);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Couldn't read that photo. Try JPG or PNG.")); };
+    img.src = url;
+  });
+}
+
+/* ===== Loading & rendering ===== */
+function applySite(d) { site = d || {}; render(); }
+function applyProjects(list) { projects = list || []; render(); }
+
+function render() {
+  document.body.classList.toggle("editing", isEditing());
+  $("#footBtn").textContent = isEditing() ? "Sign out" : "Owner sign-in";
+  $("#footBtn").dataset.action = "sign";
+  $("#year").textContent = new Date().getFullYear();
+  document.title = `${site.name || "Portfolio"}`;
+  renderHero();
+  renderGrid();
+  renderPhotos();
+  renderResume();
+  renderAbout();
+}
+
+function renderHero() {
+  $("#brand").textContent = site.name || "Portfolio";
+  $("#name").textContent = site.name || "";
+  $("#headline").textContent = site.headline || "";
+  $("#location").textContent = site.location || "";
+  const b = $("#banner");
+  if (site.banner) { b.src = `${site.banner}?v=${VER}`; b.classList.remove("hidden"); }
+  else b.classList.add("hidden");
+  const av = $("#avatar");
+  av.innerHTML = site.avatar ? `<img src="${esc(site.avatar)}?v=${VER}" alt="">` : esc(initials(site.name));
+  av.dataset.action = isEditing() ? "avatar" : "";
+}
+
+function card(p) {
+  const img = (p.photos || [])[0];
+  const draft = p.status !== "published" ? `<span class="draft-tag">Draft</span>` : "";
+  return `
+  <div class="card" data-action="open" data-id="${esc(p.id)}">
+    <button class="mini edit-only" data-action="edit" data-id="${esc(p.id)}">Edit</button>
+    <div class="cimg">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : "No photo yet"}</div>
+    <div class="cbody">
+      <div class="ctitle">${esc(p.title)}</div>
+      <div class="csum">${esc(p.summary || "")}</div>
+      <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}${draft}</div>
+    </div>
+  </div>`;
+}
+
+function renderGrid() {
+  const ed = isEditing();
+  const list = projects
+    .filter(p => ed || p.status === "published")
+    .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  $("#grid").innerHTML =
+    `<button class="tile edit-only" data-action="add-project"><span class="plus">+</span>Add project</button>` +
+    list.map(card).join("") +
+    (list.length || ed ? "" : `<p class="muted">No projects yet.</p>`);
+}
+
+function renderPhotos() {
+  const list = site.gallery || [];
+  $("#photos").innerHTML =
+    `<button class="tile sq edit-only" data-action="add-photo"><span class="plus">+</span>Add photo</button>` +
+    list.map((src, i) => `
+      <div class="ph">
+        <a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>
+        <button class="rm edit-only" data-action="rm-gallery" data-i="${i}" aria-label="Remove photo">×</button>
+      </div>`).join("");
+  $("#photosSection").classList.toggle("hidden", !list.length && !isEditing());
+}
+
+function renderResume() {
+  const box = $("#resume");
+  if (site.resume) {
+    box.innerHTML = `
+      <iframe class="pdf" src="${esc(site.resume)}?v=${VER}" title="Resume"></iframe>
+      <p style="margin:10px 0 0">
+        <a href="${esc(site.resume)}" download>Download PDF</a>
+        <button class="btn ghost small edit-only" style="margin-left:10px" data-action="resume">Replace PDF</button>
+      </p>`;
+  } else {
+    box.innerHTML = `
+      <button class="tile edit-only" data-action="resume" style="min-height:140px"><span class="plus">+</span>Upload resume (PDF)</button>
+      <p class="muted public-only">No resume uploaded yet.</p>`;
+  }
+}
+
+function renderAbout() {
+  const text = paras(site.about) || (isEditing() ? `<p class="muted">Click “Edit intro” at the top to write about yourself.</p>` : "");
+  const links = (site.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
+  $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
+}
+
+/* ===== Project viewer (public) ===== */
+function openProject(id) {
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  $("#sheet").innerHTML = `
+    <button class="x" data-action="close-modal" aria-label="Close">×</button>
+    <h2>${esc(p.title)}</h2>
+    <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
+    <div class="big" style="margin-top:14px">
+      ${(p.photos || []).map(s => `<img src="${esc(s)}" alt="">`).join("")}
+    </div>
+    <p class="sum">${esc(p.summary || "")}</p>
+    <div>${paras(p.description)}</div>
+    <div style="margin-top:12px">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+    ${(p.links || []).map(l => `<p style="margin:8px 0 0"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
+    ${(p.files || []).map(f => `<p style="margin:8px 0 0"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("")}
+    <div class="actions edit-only"><button class="btn" data-action="edit" data-id="${esc(id)}">Edit project</button></div>`;
+  openModal();
+}
+
+/* ===== Project editor (owner) ===== */
+function openEditor(id) {
+  if (!requireToken()) return;
+  editingId = id;
+  const p = id ? projects.find(x => x.id === id) : null;
+  draftPhotos = (p?.photos || []).map(src => ({ src }));
+
+  $("#sheet").innerHTML = `
+    <button class="x" data-action="close-modal" aria-label="Close">×</button>
+    <h2>${p ? "Edit project" : "New project"}</h2>
+
+    <label>Project title</label>
+    <input id="f-title" placeholder="e.g. Designing and Manufacturing a Robot">
+
+    <label>Short summary <span class="muted">(shows on the card)</span></label>
+    <textarea id="f-sum" rows="2" maxlength="200"></textarea>
+
+    <label>Full description <span class="muted">(blank line = new paragraph)</span></label>
+    <textarea id="f-desc" rows="8"></textarea>
+
+    <div class="row2">
+      <div><label>Category</label><input id="f-cat" placeholder="Mechanical Engineering"></div>
+      <div><label>Date</label><input id="f-date" type="date"></div>
+    </div>
+
+    <label>Photos <span class="muted">(the first one is the cover)</span></label>
+    <div class="thumbs" id="f-photos"></div>
+
+    <label>Skills <span class="muted">(comma separated)</span></label>
+    <input id="f-skills" placeholder="CAD, Python, Machining">
+
+    <label>Show on the public site?</label>
+    <select id="f-status">
+      <option value="published">Yes, publish it</option>
+      <option value="draft">No, keep as draft</option>
+    </select>
+
+    <div class="actions">
+      ${p ? `<button class="btn danger" data-action="delete-project">Delete</button>` : ""}
+      <span class="grow"></span>
+      <button class="btn ghost" data-action="close-modal">Cancel</button>
+      <button class="btn" id="f-save" data-action="save-project">Save project</button>
+    </div>`;
+
+  $("#f-title").value = p?.title || "";
+  $("#f-sum").value = p?.summary || "";
+  $("#f-desc").value = p?.description || "";
+  $("#f-cat").value = p?.category || "";
+  $("#f-date").value = p?.date || "";
+  $("#f-skills").value = (p?.skills || []).join(", ");
+  $("#f-status").value = p?.status || "published";
+  drawPhotos();
+  openModal();
+}
+
+function drawPhotos() {
+  $("#f-photos").innerHTML = draftPhotos.map((ph, i) => `
+    <div class="thumb-box">
+      <img src="${esc(ph.src)}" alt="">
+      <button class="rm" data-action="rm-draft" data-i="${i}" aria-label="Remove photo">×</button>
+    </div>`).join("") +
+    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Photo</button>`;
+}
+
+async function saveProject() {
+  if (!requireToken()) return;
+  const title = $("#f-title").value.trim();
+  if (!title) return toast("Add a title first.", true);
+
+  const btn = $("#f-save");
+  btn.disabled = true;
+  try {
+    const id = editingId || slugify(title) + "-" + Date.now().toString(36);
+    const ts = Date.now().toString(36);
+
+    // 1. Upload any new photos
+    const photos = [];
+    for (let i = 0; i < draftPhotos.length; i++) {
+      const ph = draftPhotos[i];
+      if (ph.blob) {
+        const path = `images/projects/${id}/${i + 1}-${ts}.jpg`;
+        btn.textContent = `Uploading photo ${i + 1}…`;
+        await putFile(path, await bytesOf(ph.blob), `Add photo to ${title}`);
+        photos.push(path);
+      } else {
+        photos.push(ph.src);
+      }
+    }
+
+    // 2. Update projects.json using the latest copy on GitHub
+    btn.textContent = "Saving…";
+    const { data } = await readJSON("data/projects.json");
+    const list = data || [];
+    const old = list.find(p => p.id === id) || {};
+    const record = {
+      id,
+      title,
+      category: $("#f-cat").value.trim(),
+      date: $("#f-date").value,
+      summary: $("#f-sum").value.trim(),
+      description: $("#f-desc").value.trim(),
+      skills: splitList($("#f-skills").value),
+      photos,
+      status: $("#f-status").value,
+      tags: old.tags || [],
+      teammates: old.teammates || [],
+      files: old.files || [],
+      links: old.links || []
+    };
+    const idx = list.findIndex(p => p.id === id);
+    if (idx >= 0) list[idx] = record; else list.push(record);
+    await saveJSON("data/projects.json", list, `Save project: ${title}`);
+
+    editingId = id;
+    applyProjects(list);
+    closeModal();
+    toast(record.status === "published"
+      ? "Saved! Your public site updates in about a minute."
+      : "Saved as a draft.");
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save project";
+  }
+}
+
+async function deleteProject() {
+  if (!requireToken() || !editingId) return;
+  const p = projects.find(x => x.id === editingId);
+  if (!confirm(`Delete “${p?.title || "this project"}”?`)) return;
+  try {
+    const { data } = await readJSON("data/projects.json");
+    const list = (data || []).filter(x => x.id !== editingId);
+    await saveJSON("data/projects.json", list, `Delete project: ${p?.title || ""}`);
+    closeModal();
+    applyProjects(list);
+    toast("Project deleted.");
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+/* ===== Intro editor (name, headline, about) ===== */
+function openIntroEditor() {
+  if (!requireToken()) return;
+  $("#sheet").innerHTML = `
+    <button class="x" data-action="close-modal" aria-label="Close">×</button>
+    <h2>Edit intro</h2>
+    <div class="row2">
+      <div><label>Name</label><input id="g-name"></div>
+      <div><label>Headline</label><input id="g-head" placeholder="Mechanical Engineering · MIT"></div>
+    </div>
+    <div class="row2">
+      <div><label>Location</label><input id="g-loc"></div>
+      <div><label>Email</label><input id="g-email"></div>
+    </div>
+    <div class="row2">
+      <div><label>Education</label><input id="g-edu" placeholder="Engineering (2025) at MIT"></div>
+      <div><label>Work experience</label><input id="g-work"></div>
+    </div>
+    <label>About me <span class="muted">(blank line = new paragraph)</span></label>
+    <textarea id="g-about" rows="6"></textarea>
+    <div class="actions">
+      <span class="grow"></span>
+      <button class="btn ghost" data-action="close-modal">Cancel</button>
+      <button class="btn" id="g-save" data-action="save-intro">Save</button>
+    </div>`;
+  $("#g-name").value = site.name || "";
+  $("#g-head").value = site.headline || "";
+  $("#g-loc").value = site.location || "";
+  $("#g-email").value = site.email || "";
+  $("#g-edu").value = site.overview?.education || "";
+  $("#g-work").value = site.overview?.work || "";
+  $("#g-about").value = site.about || "";
+  openModal();
+}
+
+async function saveIntro() {
+  if (!requireToken()) return;
+  const btn = $("#g-save");
+  btn.disabled = true;
+  try {
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    Object.assign(s, {
+      name: $("#g-name").value.trim(),
+      headline: $("#g-head").value.trim(),
+      location: $("#g-loc").value.trim(),
+      email: $("#g-email").value.trim(),
+      about: $("#g-about").value.trim(),
+      overview: { education: $("#g-edu").value.trim(), work: $("#g-work").value.trim() }
+    });
+    await saveJSON("data/site.json", s, "Update intro");
+    closeModal();
+    applySite(s);
+    toast("Saved! Your public site updates in about a minute.");
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+/* ===== Uploads: cover, headshot, gallery photos, resume ===== */
+async function uploadImage(kind, file) {
+  if (!requireToken()) return;
+  const cfg = kind === "banner"
+    ? { path: "images/banner.jpg", max: 1800 }
+    : { path: "images/avatar.jpg", max: 600 };
+  try {
+    toast("Uploading…");
+    const blob = await shrink(file, cfg.max);
+    await putFile(cfg.path, await bytesOf(blob), `Update ${kind}`);
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    s[kind] = cfg.path;
+    await saveJSON("data/site.json", s, `Update ${kind}`);
+    applySite(s);
+    toast("Updated! Your public site refreshes in about a minute.");
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+async function uploadGallery(files) {
+  if (!requireToken()) return;
+  try {
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    s.gallery = s.gallery || [];
+    for (const f of files) {
+      toast(`Uploading ${f.name}…`);
+      const blob = await shrink(f, 1600);
+      const path = `images/gallery/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.jpg`;
+      await putFile(path, await bytesOf(blob), "Add photo");
+      s.gallery.push(path);
+    }
+    await saveJSON("data/site.json", s, "Add gallery photos");
+    applySite(s);
+    toast("Photos added! They appear on your site in about a minute.");
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+async function removeGallery(i) {
+  if (!requireToken() || !confirm("Remove this photo from your Photos section?")) return;
+  try {
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    (s.gallery || []).splice(i, 1);
+    await saveJSON("data/site.json", s, "Remove gallery photo");
+    applySite(s);
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+async function uploadResume(file) {
+  if (!requireToken()) return;
+  if (file.type !== "application/pdf") return toast("The resume must be a PDF.", true);
+  if (file.size > 10 * 1024 * 1024) return toast("The resume must be under 10 MB.", true);
+  try {
+    toast("Uploading resume…");
+    await putFile("files/resume.pdf", await bytesOf(file), "Update resume");
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    s.resume = "files/resume.pdf";
+    await saveJSON("data/site.json", s, "Update resume link");
+    applySite(s);
+    toast("Resume updated!");
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
+/* ===== Sign in / out ===== */
+async function signIn() {
+  const t = prompt("Paste your GitHub token (it starts with github_pat_).\nThis stays only in this browser.");
+  if (!t) return;
+  localStorage.setItem(TOKEN_KEY, t.trim());
+  try {
+    const repo = await gh(`https://api.github.com/repos/${REPO.owner}/${REPO.repo}`);
+    if (!repo) throw new Error("Repo not found for this token.");
+    toast("Signed in. Plus boxes are now showing.");
+  } catch (err) {
+    localStorage.removeItem(TOKEN_KEY);
+    toast("That token didn't work: " + err.message, true);
+  }
+  render();
+}
+
+function signOut() {
+  if (!confirm("Sign out on this computer?")) return;
+  localStorage.removeItem(TOKEN_KEY);
+  render();
+}
+
+/* ===== Click handling (one place for all buttons) ===== */
+function pick(id) { if (requireToken()) $("#" + id).click(); }
+
+document.addEventListener("click", async e => {
+  if (e.target.id === "modal") return closeModal();
+  const el = e.target.closest("[data-action]");
+  if (!el || !el.dataset.action) return;
+  const a = el.dataset.action, id = el.dataset.id, i = Number(el.dataset.i);
+
+  switch (a) {
+    case "open": return openProject(id);
+    case "edit": closeModal(); return openEditor(id);
+    case "add-project": return openEditor(null);
+    case "save-project": return saveProject();
+    case "delete-project": return deleteProject();
+    case "close-modal": return closeModal();
+    case "sign": return isEditing() ? signOut() : signIn();
+    case "cover": return pick("inCover");
+    case "avatar": return pick("inAvatar");
+    case "resume": return pick("inResume");
+    case "add-photo": return pick("inGallery");
+    case "add-draft": return pick("inDraft");
+    case "rm-draft": draftPhotos.splice(i, 1); return drawPhotos();
+    case "rm-gallery": return removeGallery(i);
+    case "edit-intro": return openIntroEditor();
+    case "save-intro": return saveIntro();
+  }
+});
+
+// File inputs
+const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
+  const files = [...e.target.files];
+  e.target.value = "";
+  if (files.length) fn(files);
+});
+onFile("inCover", ([f]) => uploadImage("banner", f));
+onFile("inAvatar", ([f]) => uploadImage("avatar", f));
+onFile("inResume", ([f]) => uploadResume(f));
+onFile("inGallery", files => uploadGallery(files));
+onFile("inDraft", files => {
+  for (const f of files) {
+    shrink(f, 1600).then(blob => {
+      draftPhotos.push({ src: URL.createObjectURL(blob), blob });
+      drawPhotos();
+    }).catch(err => toast(err.message, true));
+  }
+});
+
+// Close the pop-up with Escape
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+/* ===== Start ===== */
+async function start() {
+  try {
+    const get = async p => {
+      const r = await fetch(`${p}?v=${Date.now()}`);
+      if (!r.ok) throw new Error(`Could not load ${p}`);
+      return r.json();
+    };
+    applySite(await get("data/site.json"));
+    applyProjects(await get("data/projects.json"));
+  } catch (err) {
+    toast(err.message, true);
+    render();
+  }
+}
+start();
+</script>
 </body>
 </html>
