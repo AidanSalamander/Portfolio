@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span id="brandName">Portfolio</span></a>
+    <nav class="topnav-links"><a href="admin.html">Edit portfolio</a></nav>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="wrap hero-in">
+    <div class="avatar" id="avatar"></div>
+    <div class="who">
+      <h1 id="name"></h1>
+      <p id="headline"></p>
+      <p class="loc" id="location"></p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn light" id="contactBtn" href="#about">+ Contact</a>
+      <a class="btn light" href="#resume">Resume</a>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar">
+  <div class="wrap tabs">
+    <a href="#about" data-tab="about">About</a>
+    <a href="#portfolio" data-tab="portfolio">Portfolio</a>
+    <a href="#resume" data-tab="resume">Resume</a>
+  </div>
+</nav>
+
+<main class="wrap layout">
+  <aside class="side">
+    <div class="card">
+      <h3>Overview</h3>
+      <div id="overview"></div>
+    </div>
+    <div class="card">
+      <h3>Skills</h3>
+      <input id="skillSearch" type="search" placeholder="Search skills…">
+      <div id="skillList"></div>
+      <div class="skill-foot" id="skillFoot"></div>
+    </div>
+  </aside>
+
+  <section>
+    <div id="view-portfolio">
+      <div class="toolbar">
+        <label>Show <select id="showSel"></select></label>
+        <label>Sort by <select id="sortSel">
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+          <option value="az">A–Z</option>
+        </select></label>
+        <input id="search" type="search" placeholder="Search projects…">
+        <span class="muted small" id="count"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div id="view-about" class="card hidden">
+      <h2>About me</h2>
+      <div class="prose" id="aboutText"></div>
+      <div class="link-list" id="aboutLinks"></div>
+    </div>
+
+    <div id="view-resume" class="card hidden">
+      <div class="row between" style="margin-bottom:12px">
+        <h2>Resume</h2>
+        <a class="btn ghost small hidden" id="resumeDl" download>Download PDF</a>
+      </div>
+      <div id="resumeBody"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© <span id="year"></span> <span id="footName"></span></footer>
+
+<script src="js/common.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>

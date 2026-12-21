@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Portfolio Studio</span></a>
+    <nav class="topnav-links"><a href="index.html">View site</a></nav>
+  </div>
+</header>
+
+<main class="wrap studio">
+
+  <!-- GitHub connection -->
+  <section class="card">
+    <div id="connectedView" class="connect-row hidden">
+      <div><span class="ok">● Connected</span> <span class="muted">to AidanSalamander/Portfolio. Saves publish to your live site.</span></div>
+      <button class="btn ghost small" id="disconnectBtn">Disconnect</button>
+    </div>
+    <div id="connectForm">
+      <h2>Connect GitHub</h2>
+      <p class="muted small">Paste a fine-grained token limited to the Portfolio repo with <strong>Contents: Read and write</strong>. It is stored only in this browser.</p>
+      <div class="row wrap">
+        <input id="tokenInput" class="grow" type="password" placeholder="github_pat_…">
+        <button class="btn" id="connectBtn">Connect</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stabs">
+    <button class="stab active" data-stab="projects">Projects</button>
+    <button class="stab" data-stab="profile">Profile & photos</button>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="tab-projects" class="studio-grid">
+    <div class="card list-card">
+      <div class="row between" style="margin-bottom:6px">
+        <h2>Your projects</h2>
+        <button class="btn small" id="newBtn">+ New</button>
+      </div>
+      <div id="projectList"></div>
+    </div>
+
+    <div class="card" id="editor">
+      <div class="row between wrap" style="margin-bottom:14px">
+        <h2 id="editorTitle">New project</h2>
+        <div class="row">
+          <button class="btn ghost small" id="previewBtn" type="button">Preview</button>
+          <button class="btn danger small hidden" id="deleteBtn" type="button">Delete</button>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="p-title">Project title</label>
+          <input id="p-title" placeholder="e.g. Designing and Manufacturing a Robot">
+        </div>
+        <div class="field">
+          <label for="p-category">Category</label>
+          <input id="p-category" list="catList" placeholder="Mechanical Engineering">
+          <datalist id="catList"></datalist>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="p-date">Date</label>
+          <input id="p-date" type="date">
+        </div>
+        <div class="field">
+          <label>Visibility</label>
+          <div class="row wrap" style="height:40px">
+            <label class="radio"><input type="radio" name="status" value="published" checked> Publish</label>
+            <label class="radio"><input type="radio" name="status" value="draft"> Draft</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-summary">Short summary <span class="muted" id="sumCount"></span></label>
+        <textarea id="p-summary" rows="2" maxlength="200" placeholder="One or two sentences shown on the project card."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="p-desc">Long description</label>
+        <div class="md-tools">
+          <button type="button" data-md="h">Heading</button>
+          <button type="button" data-md="b"><b>Bold</b></button>
+          <button type="button" data-md="i"><i>Italic</i></button>
+          <button type="button" data-md="ul">Bullet</button>
+          <button type="button" data-md="link">Link</button>
+        </div>
+        <textarea id="p-desc" rows="9" placeholder="Describe the project, your role, the process, and the results."></textarea>
+        <span class="hint">Blank line = new paragraph. Use <code>## Heading</code>, <code>- bullet</code>, <code>**bold**</code>.</span>
+      </div>
+
+      <div class="field">
+        <label>Photos <span class="muted" style="font-weight:400">(first box is the cover; click any box to add or replace)</span></label>
+        <div class="slots" id="slots"></div>
+        <input type="file" id="photoInput" accept="image/*">
+      </div>
+
+      <div class="field">
+        <label>Project file <span class="muted" style="font-weight:400">(optional PDF, poster, or report)</span></label>
+        <div id="fileSlot"></div>
+        <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.zip,.docx,.pptx">
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label for="skillInput">Skills & tools</label>
+          <div class="chips" id="skillChips"></div>
+          <input id="skillInput" class="chip-in" placeholder="Type a skill and press Enter">
+        </div>
+        <div class="field">
+          <label for="p-tags">Tags (comma separated)</label>
+          <input id="p-tags" placeholder="CAD, Mechanical, Robotics">
+          <label for="p-team" style="margin-top:14px">Teammates (comma separated)</label>
+          <input id="p-team" placeholder="Jane Doe, John Smith">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="p-links">Links (one per line: Label | URL)</label>
+        <textarea id="p-links" rows="3" placeholder="Source code | https://github.com/…"></textarea>
+      </div>
+
+      <button class="btn" id="saveProject" type="button">Save project</button>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="tab-profile" class="card hidden">
+    <h2>Profile</h2>
+    <div class="row2">
+      <div class="field"><label for="s-name">Full name</label><input id="s-name"></div>
+      <div class="field"><label for="s-headline">Headline</label><input id="s-headline" placeholder="Mechanical Engineering · MIT"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="s-location">Location</label><input id="s-location"></div>
+      <div class="field"><label for="s-email">Email</label><input id="s-email"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="s-edu">Education (Overview)</label><input id="s-edu" placeholder="Engineering (2025) at MIT"></div>
+      <div class="field"><label for="s-work">Work experience (Overview)</label><input id="s-work" placeholder="Undergraduate Researcher at …"></div>
+    </div>
+    <div class="field">
+      <label for="s-about">About me (blank line = new paragraph)</label>
+      <textarea id="s-about" rows="6"></textarea>
+    </div>
+    <div class="field">
+      <label for="s-links">Links (one per line: Label | URL)</label>
+      <textarea id="s-links" rows="3" placeholder="LinkedIn | https://linkedin.com/in/…"></textarea>
+    </div>
+    <button class="btn" id="saveProfile" type="button">Save profile</button>
+
+    <h3 style="margin:26px 0 12px;padding-top:20px;border-top:1px solid #e3e9ef">Photos & resume</h3>
+    <div class="profile-slots" id="profileSlots">
+      <div>
+        <label>Cover banner</label>
+        <div class="slot banner-slot" id="bannerSlot" data-pick="banner"></div>
+      </div>
+      <div>
+        <label>Headshot</label>
+        <div class="slot avatar-slot" id="avatarSlot" data-pick="avatar"></div>
+      </div>
+      <div>
+        <label>Resume (PDF)</label>
+        <div class="slot resume-slot" id="resumeSlot" data-pick="resume"></div>
+      </div>
+    </div>
+    <input type="file" id="profileFile" hidden>
+  </section>
+
+</main>
+
+<!-- Preview -->
+<div class="modal hidden" id="previewModal">
+  <div class="modal-box">
+    <button class="close" id="closePreview" aria-label="Close">&times;</button>
+    <div id="previewBody"></div>
+  </div>
+</div>
+
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

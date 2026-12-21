@@ -1,0 +1,18 @@
+{
+  "name": "Aidan Salazar",
+  "headline": "Mechanical Engineering · MIT",
+  "location": "Cambridge, MA",
+  "email": "aidansal@mit.edu",
+  "avatar": "",
+  "banner": "",
+  "resume": "",
+  "about": "Write a short introduction about yourself here.\n\nAdd a second paragraph about your interests and what you're looking for next.",
+  "overview": {
+    "education": "Engineering (2025) at Massachusetts Institute of Technology",
+    "work": "Undergraduate Researcher at MIT Portela Research Group"
+  },
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/AidanSalamander" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/YOUR-PROFILE" }
+  ]
+}
