@@ -22,7 +22,7 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(10,25,45,.72));z-index:1}
 .hero-tools{position:absolute;top:14px;right:20px;z-index:3;display:flex;gap:8px}
 .hero-in{position:absolute;left:0;right:0;bottom:26px;max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:flex-end;gap:22px;color:#fff;z-index:2}
-.avatar{width:128px;height:128px;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-size:2.2rem;font-weight:700;overflow:hidden;flex-shrink:0;cursor:default}
+.avatar{width:128px;height:128px;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-size:2.2rem;font-weight:700;overflow:hidden;flex-shrink:0}
 .avatar[data-action]{cursor:pointer}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .who{min-width:0;flex:1}
@@ -46,22 +46,23 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
 .cimg{aspect-ratio:4/3;background:#dfe9f3;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
-.cimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cimg img,.cimg video{width:100%;height:100%;object-fit:cover;display:block}
 .cbody{padding:12px 14px 14px}
 .ctitle{font-weight:700;color:var(--blue);margin-bottom:4px}
 .csum{font-size:.88rem;color:#44556a}
 .cmeta{font-size:.8rem;color:var(--muted);margin-top:8px}
 .draft-tag{background:#fdf1d8;color:#8a5a00;border-radius:5px;padding:1px 6px;font-weight:700;font-size:.72rem;text-transform:uppercase;margin-left:4px}
 .mini{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.95);border:1px solid #c9d6e2;border-radius:6px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--blue);z-index:2}
+.badge-video{position:absolute;left:8px;bottom:8px;background:rgba(15,30,50,.8);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;z-index:2}
 
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:200px;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:200px;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-align:center;padding:10px}
 .tile:hover{background:#f3f8fc;border-color:var(--blue)}
 .tile .plus{font-size:44px;line-height:1;font-weight:300}
 .tile.sq{aspect-ratio:1;min-height:0}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#dfe9f3}
-.ph img{width:100%;height:100%;object-fit:cover;display:block}
-.rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,30,50,.8);color:#fff;font-size:16px;cursor:pointer;line-height:1}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.rm{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(15,30,50,.8);color:#fff;font-size:16px;cursor:pointer;line-height:1;z-index:2}
 .pdf{width:100%;height:720px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .about{background:#fff;border-radius:8px;padding:20px 22px;box-shadow:0 1px 3px rgba(20,40,60,.08)}
 .about p{margin:0 0 12px}
@@ -79,18 +80,20 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:30px;color:var(--muted);cursor:pointer}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
-.thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
-.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dfe9f3}
+.thumb-box img,.thumb-box video{width:100%;height:100%;object-fit:cover;display:block}
 .thumb-box .rm{top:4px;right:4px}
-.thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1}
+.thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1;text-align:center}
 .thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
-.actions{display:flex;gap:10px;align-items:center;margin-top:22px}
+.actions{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .grow{flex:1}
-.big img{width:100%;border-radius:8px;margin-bottom:10px;display:block}
+.big{display:grid;gap:10px;margin-top:14px}
+.big img,.big video{width:100%;border-radius:8px;display:block;background:#000}
 .chip{display:inline-block;background:#e7f0f8;color:#1f4f7a;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
 .sum{font-size:1.02rem;color:#44556a}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem;display:block;margin-top:4px}
 
 @media (max-width:600px){
   .row2{grid-template-columns:1fr}
@@ -127,7 +130,7 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
   </section>
 
   <section class="section" id="photosSection">
-    <h2>Photos</h2>
+    <h2>Photos & videos</h2>
     <div class="photos" id="photos"></div>
   </section>
 
@@ -149,8 +152,8 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 <input type="file" id="inCover" accept="image/*" hidden>
 <input type="file" id="inAvatar" accept="image/*" hidden>
 <input type="file" id="inResume" accept="application/pdf" hidden>
-<input type="file" id="inGallery" accept="image/*" multiple hidden>
-<input type="file" id="inDraft" accept="image/*" multiple hidden>
+<input type="file" id="inGallery" accept="image/*,video/*" multiple hidden>
+<input type="file" id="inDraft" accept="image/*,video/*" multiple hidden>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -158,14 +161,15 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 const REPO = { owner: "AidanSalamander", repo: "Portfolio", branch: "main" };
 const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
 const TOKEN_KEY = "portfolio_gh_token";
-const VER = Date.now();   // cache-busting for images on each page load
+const VER = Date.now();
+const MAX_VIDEO_MB = 50;
 
 /* ===== State ===== */
 let site = {}, projects = [];
-let editingId = null;     // project being edited, or null for a new one
-let draftPhotos = [];     // [{ src, blob? }] photos in the project form
+let editingId = null;
+let draftPhotos = [];   // [{ src, blob?, ext? }] media in the project form
 
-/* ===== Small helpers ===== */
+/* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -175,6 +179,19 @@ const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", {
 const paras = t => esc(t || "").split(/\n\s*\n/).filter(Boolean).map(x => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
 const token = () => localStorage.getItem(TOKEN_KEY);
 const isEditing = () => !!token();
+
+const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
+const isVideo = src => VIDEO_RE.test(src || "");
+const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
+
+// Shows a photo or a video. opts: { controls, muted }
+function media(src, opts = {}) {
+  if (!src) return "";
+  if (isVideo(src)) {
+    return `<video src="${esc(src)}" preload="metadata" playsinline ${opts.controls ? "controls" : ""} ${opts.muted ? "muted" : ""}></video>`;
+  }
+  return `<img src="${esc(src)}" alt="" loading="lazy">`;
+}
 
 function toast(msg, isError = false) {
   const t = $("#toast");
@@ -240,6 +257,7 @@ const saveJSON = (path, obj, msg) =>
   putFile(path, new TextEncoder().encode(JSON.stringify(obj, null, 2)), msg);
 
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
+const extOf = name => (name.match(/\.([a-z0-9]+)$/i)?.[1] || "mp4").toLowerCase();
 
 /* ===== Image shrinking (keeps the repo small) ===== */
 function shrink(file, max) {
@@ -263,6 +281,13 @@ function shrink(file, max) {
   });
 }
 
+// Videos are uploaded unchanged, so check the size first
+function checkVideo(f) {
+  if (f.size > MAX_VIDEO_MB * 1024 * 1024) {
+    throw new Error(`${f.name} is larger than ${MAX_VIDEO_MB} MB. Trim or compress it, or upload it to YouTube and add the link instead.`);
+  }
+}
+
 /* ===== Loading & rendering ===== */
 function applySite(d) { site = d || {}; render(); }
 function applyProjects(list) { projects = list || []; render(); }
@@ -270,9 +295,8 @@ function applyProjects(list) { projects = list || []; render(); }
 function render() {
   document.body.classList.toggle("editing", isEditing());
   $("#footBtn").textContent = isEditing() ? "Sign out" : "Owner sign-in";
-  $("#footBtn").dataset.action = "sign";
   $("#year").textContent = new Date().getFullYear();
-  document.title = `${site.name || "Portfolio"}`;
+  document.title = site.name || "Portfolio";
   renderHero();
   renderGrid();
   renderPhotos();
@@ -294,12 +318,17 @@ function renderHero() {
 }
 
 function card(p) {
-  const img = (p.photos || [])[0];
+  const first = (p.photos || [])[0];
   const draft = p.status !== "published" ? `<span class="draft-tag">Draft</span>` : "";
+  const videoBadge = isVideo(first) ? `<span class="badge-video">▶ Video</span>` : "";
+  const thumb = first
+    ? (isVideo(first) ? `<video src="${esc(first)}#t=0.5" preload="metadata" muted playsinline></video>`
+                      : `<img src="${esc(first)}" alt="" loading="lazy">`)
+    : "No photo yet";
   return `
   <div class="card" data-action="open" data-id="${esc(p.id)}">
     <button class="mini edit-only" data-action="edit" data-id="${esc(p.id)}">Edit</button>
-    <div class="cimg">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : "No photo yet"}</div>
+    <div class="cimg">${thumb}${videoBadge}</div>
     <div class="cbody">
       <div class="ctitle">${esc(p.title)}</div>
       <div class="csum">${esc(p.summary || "")}</div>
@@ -322,11 +351,13 @@ function renderGrid() {
 function renderPhotos() {
   const list = site.gallery || [];
   $("#photos").innerHTML =
-    `<button class="tile sq edit-only" data-action="add-photo"><span class="plus">+</span>Add photo</button>` +
+    `<button class="tile sq edit-only" data-action="add-photo"><span class="plus">+</span>Add photo or video</button>` +
     list.map((src, i) => `
       <div class="ph">
-        <a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>
-        <button class="rm edit-only" data-action="rm-gallery" data-i="${i}" aria-label="Remove photo">×</button>
+        ${isVideo(src)
+          ? `<video src="${esc(src)}" controls preload="metadata" playsinline></video>`
+          : `<a href="${esc(src)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="" loading="lazy"></a>`}
+        <button class="rm edit-only" data-action="rm-gallery" data-i="${i}" aria-label="Remove">×</button>
       </div>`).join("");
   $("#photosSection").classList.toggle("hidden", !list.length && !isEditing());
 }
@@ -361,8 +392,8 @@ function openProject(id) {
     <button class="x" data-action="close-modal" aria-label="Close">×</button>
     <h2>${esc(p.title)}</h2>
     <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-    <div class="big" style="margin-top:14px">
-      ${(p.photos || []).map(s => `<img src="${esc(s)}" alt="">`).join("")}
+    <div class="big">
+      ${(p.photos || []).map(s => media(s, { controls: true })).join("")}
     </div>
     <p class="sum">${esc(p.summary || "")}</p>
     <div>${paras(p.description)}</div>
@@ -398,8 +429,9 @@ function openEditor(id) {
       <div><label>Date</label><input id="f-date" type="date"></div>
     </div>
 
-    <label>Photos <span class="muted">(the first one is the cover)</span></label>
+    <label>Photos & videos <span class="muted">(the first one is the cover)</span></label>
     <div class="thumbs" id="f-photos"></div>
+    <span class="hint">Videos must be ${MAX_VIDEO_MB} MB or smaller. MP4 works best.</span>
 
     <label>Skills <span class="muted">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -431,10 +463,12 @@ function openEditor(id) {
 function drawPhotos() {
   $("#f-photos").innerHTML = draftPhotos.map((ph, i) => `
     <div class="thumb-box">
-      <img src="${esc(ph.src)}" alt="">
-      <button class="rm" data-action="rm-draft" data-i="${i}" aria-label="Remove photo">×</button>
+      ${isVideo(ph.src) || ph.isVideo
+        ? `<video src="${esc(ph.src)}#t=0.5" muted preload="metadata" playsinline></video>`
+        : `<img src="${esc(ph.src)}" alt="">`}
+      <button class="rm" data-action="rm-draft" data-i="${i}" aria-label="Remove">×</button>
     </div>`).join("") +
-    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Photo</button>`;
+    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Photo or video</button>`;
 }
 
 async function saveProject() {
@@ -448,17 +482,20 @@ async function saveProject() {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
 
-    // 1. Upload any new photos
+    // 1. Upload new photos and videos
     const photos = [];
     for (let i = 0; i < draftPhotos.length; i++) {
       const ph = draftPhotos[i];
-      if (ph.blob) {
-        const path = `images/projects/${id}/${i + 1}-${ts}.jpg`;
-        btn.textContent = `Uploading photo ${i + 1}…`;
-        await putFile(path, await bytesOf(ph.blob), `Add photo to ${title}`);
+      if (!ph.blob) { photos.push(ph.src); continue; }
+      btn.textContent = `Uploading ${i + 1} of ${draftPhotos.length}…`;
+      if (ph.isVideo) {
+        const path = `media/projects/${id}/${i + 1}-${ts}.${ph.ext}`;
+        await putFile(path, await bytesOf(ph.blob), `Add video to ${title}`);
         photos.push(path);
       } else {
-        photos.push(ph.src);
+        const path = `images/projects/${id}/${i + 1}-${ts}.jpg`;
+        await putFile(path, await bytesOf(ph.blob), `Add photo to ${title}`);
+        photos.push(path);
       }
     }
 
@@ -516,7 +553,7 @@ async function deleteProject() {
   }
 }
 
-/* ===== Intro editor (name, headline, about) ===== */
+/* ===== Intro editor ===== */
 function openIntroEditor() {
   if (!requireToken()) return;
   $("#sheet").innerHTML = `
@@ -577,7 +614,7 @@ async function saveIntro() {
   }
 }
 
-/* ===== Uploads: cover, headshot, gallery photos, resume ===== */
+/* ===== Uploads: cover, headshot, gallery, resume ===== */
 async function uploadImage(kind, file) {
   if (!requireToken()) return;
   const cfg = kind === "banner"
@@ -605,27 +642,35 @@ async function uploadGallery(files) {
     const s = data || {};
     s.gallery = s.gallery || [];
     for (const f of files) {
+      const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       toast(`Uploading ${f.name}…`);
-      const blob = await shrink(f, 1600);
-      const path = `images/gallery/${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}.jpg`;
-      await putFile(path, await bytesOf(blob), "Add photo");
-      s.gallery.push(path);
+      if (isVideoFile(f)) {
+        checkVideo(f);
+        const path = `media/gallery/${stamp}.${extOf(f.name)}`;
+        await putFile(path, await bytesOf(f), "Add video");
+        s.gallery.push(path);
+      } else {
+        const blob = await shrink(f, 1600);
+        const path = `images/gallery/${stamp}.jpg`;
+        await putFile(path, await bytesOf(blob), "Add photo");
+        s.gallery.push(path);
+      }
     }
-    await saveJSON("data/site.json", s, "Add gallery photos");
+    await saveJSON("data/site.json", s, "Add gallery items");
     applySite(s);
-    toast("Photos added! They appear on your site in about a minute.");
+    toast("Added! They appear on your site in about a minute.");
   } catch (err) {
     toast(err.message, true);
   }
 }
 
 async function removeGallery(i) {
-  if (!requireToken() || !confirm("Remove this photo from your Photos section?")) return;
+  if (!requireToken() || !confirm("Remove this from your Photos & videos section?")) return;
   try {
     const { data } = await readJSON("data/site.json");
     const s = data || {};
     (s.gallery || []).splice(i, 1);
-    await saveJSON("data/site.json", s, "Remove gallery photo");
+    await saveJSON("data/site.json", s, "Remove gallery item");
     applySite(s);
   } catch (err) {
     toast(err.message, true);
@@ -672,7 +717,7 @@ function signOut() {
   render();
 }
 
-/* ===== Click handling (one place for all buttons) ===== */
+/* ===== Click handling ===== */
 function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 document.addEventListener("click", async e => {
@@ -713,14 +758,28 @@ onFile("inResume", ([f]) => uploadResume(f));
 onFile("inGallery", files => uploadGallery(files));
 onFile("inDraft", files => {
   for (const f of files) {
-    shrink(f, 1600).then(blob => {
-      draftPhotos.push({ src: URL.createObjectURL(blob), blob });
-      drawPhotos();
-    }).catch(err => toast(err.message, true));
+    try {
+      if (isVideoFile(f)) {
+        checkVideo(f);
+        draftPhotos.push({
+          src: URL.createObjectURL(f),
+          blob: f,
+          ext: extOf(f.name),
+          isVideo: true
+        });
+        drawPhotos();
+      } else {
+        shrink(f, 1600).then(blob => {
+          draftPhotos.push({ src: URL.createObjectURL(blob), blob, isVideo: false });
+          drawPhotos();
+        }).catch(err => toast(err.message, true));
+      }
+    } catch (err) {
+      toast(err.message, true);
+    }
   }
 });
 
-// Close the pop-up with Escape
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
 /* ===== Start ===== */
