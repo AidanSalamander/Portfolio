@@ -4,13 +4,15 @@
     "title": "Desktop Lathe",
     "category": "Precision Machine Design",
     "date": "2026-05-13",
-    "summary": "",
+    "summary": "As part of the course Elements of Mechanical Design, I worked with a team to design and fabricate a desktop lathe that is precise within 2 microns and accurate within 4 microns.",
     "description": "",
     "skills": [
       "Mill",
       "Lathe",
       "Precision Machine Design",
-      "Homogenous Transform Matrices"
+      "Homogenous Transform Matrices",
+      "Stiffness Analysis",
+      "Thermal Analysis"
     ],
     "photos": [
       "images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg"
