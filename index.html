@@ -457,6 +457,70 @@ function renderAbout() {
 }
 
 /* ===== Project viewer ===== */
+/* ===== Project viewer (with two-tile photo carousel) ===== */
+function photoCarousel(photos) {
+  if (!photos.length) return "";
+  const pages = Math.ceil(photos.length / 2);
+  return `
+    <div class="car" data-page="0" data-pages="${pages}">
+      <div class="car-track">
+        ${photos.map(s => `<div class="car-tile">${media(s, { controls: true })}</div>`).join("")}
+      </div>
+      ${pages > 1 ? `
+        <button class="car-arrow prev" onclick="carStep(this, -1)" aria-label="Previous photos" disabled>‹</button>
+        <button class="car-arrow next" onclick="carStep(this, 1)" aria-label="Next photos">›</button>` : ""}
+    </div>
+    ${pages > 1 ? `<p class="car-count">1–${Math.min(2, photos.length)} of ${photos.length}</p>` : ""}`;
+}
+
+function carStep(btn, dir) {
+  const car = btn.closest(".car");
+  const pages = Number(car.dataset.pages);
+  let page = Number(car.dataset.page) + dir;
+  page = Math.max(0, Math.min(pages - 1, page));
+  car.dataset.page = page;
+  car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
+  car.querySelector(".prev").disabled = page === 0;
+  car.querySelector(".next").disabled = page === pages - 1;
+  const total = car.querySelectorAll(".car-tile").length;
+  const first = page * 2 + 1;
+  const last = Math.min(first + 1, total);
+  const count = car.parentElement.querySelector(".car-count");
+  if (count) count.textContent = `${first}–${last} of ${total}`;
+}
+
+/* ===== Project viewer (with two-tile photo carousel) ===== */
+function photoCarousel(photos) {
+  if (!photos.length) return "";
+  const pages = Math.ceil(photos.length / 2);
+  return `
+    <div class="car" data-page="0" data-pages="${pages}">
+      <div class="car-track">
+        ${photos.map(s => `<div class="car-tile">${media(s, { controls: true })}</div>`).join("")}
+      </div>
+      ${pages > 1 ? `
+        <button class="car-arrow prev" onclick="carStep(this, -1)" aria-label="Previous photos" disabled>‹</button>
+        <button class="car-arrow next" onclick="carStep(this, 1)" aria-label="Next photos">›</button>` : ""}
+    </div>
+    ${pages > 1 ? `<p class="car-count">1–${Math.min(2, photos.length)} of ${photos.length}</p>` : ""}`;
+}
+
+function carStep(btn, dir) {
+  const car = btn.closest(".car");
+  const pages = Number(car.dataset.pages);
+  let page = Number(car.dataset.page) + dir;
+  page = Math.max(0, Math.min(pages - 1, page));
+  car.dataset.page = page;
+  car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
+  car.querySelector(".prev").disabled = page === 0;
+  car.querySelector(".next").disabled = page === pages - 1;
+  const total = car.querySelectorAll(".car-tile").length;
+  const first = page * 2 + 1;
+  const last = Math.min(first + 1, total);
+  const count = car.parentElement.querySelector(".car-count");
+  if (count) count.textContent = `${first}–${last} of ${total}`;
+}
+
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
@@ -464,10 +528,8 @@ function openProject(id) {
     <button class="x" data-action="close-modal" aria-label="Close">×</button>
     <h2>${esc(p.title)}</h2>
     <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-    <div class="big">
-      ${(p.photos || []).map(s => media(s, { controls: true })).join("")}
-    </div>
-    <p class="sum">${esc(p.summary || "")}</p>
+    ${photoCarousel(p.photos || [])}
+    <p class="sum" style="margin-top:14px">${esc(p.summary || "")}</p>
     <div>${paras(p.description)}</div>
     <div style="margin-top:12px">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
     ${(p.links || []).map(l => `<p style="margin:8px 0 0"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
