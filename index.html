@@ -13,6 +13,7 @@ body.editing .public-only{display:none!important}
 .hidden{display:none!important}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
 .muted{color:var(--muted)}
+.small{font-size:.85rem}
 
 header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-items:center;padding:0 20px;position:sticky;top:0;z-index:10}
 .brand{font-weight:700;font-size:1.05rem}
@@ -36,6 +37,7 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .btn.light{background:#fff;color:var(--navy)}
 .btn.light:hover{background:#eef4fa}
 .btn.ghost{background:#fff;color:var(--blue);border:1px solid #c9d6e2}
+.btn.ghost:hover{background:#f3f8fc}
 .btn.danger{background:#c0392b}
 .btn.danger:hover{background:#962d22}
 .btn.small{padding:6px 12px;font-size:.85rem}
@@ -81,54 +83,75 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .footer button{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline}
 
 /* Pop-up windows */
-.modal{position:fixed;inset:0;background:rgba(15,30,50,.6);display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:40px 16px;z-index:50}
-.modal.open{display:flex}
+.modal,#pmodal{position:fixed;inset:0;background:rgba(15,30,50,.6);display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:40px 16px;z-index:50}
+#pmodal{z-index:55}
+.modal.open,#pmodal.open{display:flex}
 .sheet{background:#fff;border-radius:10px;width:100%;max-width:720px;padding:26px;position:relative}
 .sheet.wide{max-width:1000px;padding:30px 34px}
 .sheet h2{color:var(--navy);margin:0 0 6px;font-size:1.3rem}
 .sheet label{display:block;font-weight:600;color:var(--navy);margin:14px 0 6px;font-size:.92rem}
 .sheet input,.sheet textarea,.sheet select{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d6e2;border-radius:7px;background:#fff;color:var(--text)}
 .sheet textarea{resize:vertical}
-.x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:30px;color:var(--muted);cursor:pointer}
+.x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:30px;color:var(--muted);cursor:pointer;z-index:2}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
-.thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dfe9f3}
-.thumb-box img,.thumb-box video{width:100%;height:100%;object-fit:cover;display:block}
-.thumb-box .rm{top:4px;right:4px}
-.thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1;text-align:center}
-.thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
-.actions{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
+.row{display:flex;gap:8px;align-items:center}
 .grow{flex:1}
+.actions{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .chip{display:inline-block;background:#e7f0f8;color:#1f4f7a;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
 .sum{font-size:1.02rem;color:#44556a}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:90;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 .hint{font-weight:400;color:var(--muted);font-size:.82rem;display:block;margin-top:4px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 
-/* Photo carousel: two tiles at a time, arrows on the sides */
-.car{position:relative;overflow:hidden;border-radius:8px;background:#101a24;margin-top:14px}
-.car-track{display:flex;transition:transform .35s ease}
-.car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 70px;box-sizing:border-box}
-.car-tile{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden;min-width:0}
-.car-tile.zoomable{cursor:zoom-in}
-.car-tile.empty{background:transparent}
-.car-tile img,.car-tile video{width:100%;height:100%;object-fit:contain;display:block}
-.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:grid;place-items:center;padding:0}
-.car-arrow:hover{background:#fff}
-.car-arrow.prev{left:12px}
-.car-arrow.next{right:12px}
-.car-arrow:disabled{opacity:.3;cursor:default}
-.car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
-.car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
+/* Project page content (blocks) */
+.ptext p{margin:0 0 14px;line-height:1.6}
+.ptext ul,.ptext ol{margin:0 0 16px;padding-left:24px}
+.ptext li{margin-bottom:6px;line-height:1.55}
+.sheet .bh{color:var(--navy);margin:26px 0 10px;line-height:1.25}
+.sheet .bh2{font-size:1.35rem;border-bottom:2px solid #e3eef7;padding-bottom:6px}
+.sheet .bh3{font-size:1.1rem}
+.bimg{margin:18px auto;text-align:center}
+.bimg img,.bimg video{width:100%;border-radius:8px;display:block;background:#101a24}
+.bimg img{cursor:zoom-in}
+.bimg figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.sz-medium{max-width:70%}
+.sz-small{max-width:45%}
+hr.bdiv{border:0;border-top:1px solid var(--line);margin:26px 0}
+.mblock{margin:18px 0}
+.mv-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.mv{position:relative;height:380px;background:#eef3f8;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.mv-stage{position:absolute;inset:0}
+.mv-stage canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
+.mv-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;padding:20px}
+.mv-hint{font-size:.8rem;color:var(--muted);margin:6px 0 0;text-align:center}
+.chips-row{margin-top:14px}
 
-/* Full-screen viewer (one photo at a time) */
+/* Block editor */
+.blk{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:#fafcfe}
+.blk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.blk-tools{display:flex;gap:4px}
+.blk-tools button{background:#fff;border:1px solid #c9d6e2;border-radius:5px;padding:2px 8px;cursor:pointer;font:inherit;font-size:.8rem;color:var(--blue)}
+.blk-tools button:disabled{opacity:.35;cursor:default}
+.blk-tools button.del{color:#c0392b}
+.blk-media{display:flex;gap:12px;align-items:flex-start}
+.blk-media .fields{flex:1;min-width:0}
+.blk-thumb{width:120px;height:84px;object-fit:cover;border-radius:6px;background:#dfe9f3;flex-shrink:0}
+.blk-empty{border:2px dashed #cfdbe7;border-radius:8px;padding:22px;text-align:center;color:var(--muted);margin-bottom:10px}
+.add-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.add-bar button{background:#fff;border:1px solid #c9d6e2;border-radius:7px;padding:7px 12px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600;color:var(--blue)}
+.add-bar button:hover{background:#f3f8fc}
+
+/* Lightbox */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
-.lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px 50px}
+.lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px}
 .lb-stage img,.lb-stage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
-.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:2.2rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4);font-size:0;line-height:0}
 .lb-btn:hover{background:#fff}
+.lb-btn::before{content:"";width:13px;height:13px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);margin-left:-3px}
 .lb-prev{left:14px}
+.lb-prev::before{transform:rotate(-135deg);margin-left:3px}
 .lb-next{right:14px}
 .lb-btn.hidden{display:none}
 .lb-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
@@ -140,12 +163,14 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
   .avatar{width:96px;height:96px}
   .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
   .sheet.wide{padding:22px 16px}
-  .car-page{padding:14px 48px;gap:8px}
-  .car-arrow{width:36px;height:36px;font-size:1.4rem}
+  .sz-medium,.sz-small{max-width:100%}
   .lb-stage{padding:50px 10px}
-  .lb-btn{width:44px;height:44px;font-size:1.8rem}
+  .lb-btn{width:44px;height:44px}
   .lb-prev{left:6px}
   .lb-next{right:6px}
+  .mv{height:300px}
+  .blk-media{flex-direction:column}
+  .blk-thumb{width:100%;height:160px}
 }
 </style>
 </head>
@@ -199,12 +224,13 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 <footer class="footer">© <span id="year"></span> · <button id="footBtn" data-action="sign">Owner sign-in</button></footer>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="modal" id="pmodal"><div class="sheet wide" id="psheet"></div></div>
 
 <div id="lightbox">
   <button class="lb-close" data-action="lb-close" aria-label="Close">×</button>
-  <button class="lb-btn lb-prev" data-action="lb-prev" aria-label="Previous">‹</button>
+  <button class="lb-btn lb-prev" data-action="lb-prev" aria-label="Previous"></button>
   <div class="lb-stage" id="lbStage"></div>
-  <button class="lb-btn lb-next" data-action="lb-next" aria-label="Next">›</button>
+  <button class="lb-btn lb-next" data-action="lb-next" aria-label="Next"></button>
   <div class="lb-count" id="lbCount"></div>
 </div>
 
@@ -212,7 +238,9 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 <input type="file" id="inAvatar" accept="image/*" hidden>
 <input type="file" id="inResume" accept="application/pdf,.pdf" hidden>
 <input type="file" id="inGallery" accept="image/*,video/*" multiple hidden>
-<input type="file" id="inDraft" accept="image/*,video/*" multiple hidden>
+<input type="file" id="inBlockImg" accept="image/*" multiple hidden>
+<input type="file" id="inBlockVideo" accept="video/*" multiple hidden>
+<input type="file" id="inBlockModel" accept=".stl,.step,.stp" multiple hidden>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -222,19 +250,22 @@ const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
 const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
 const MAX_VIDEO_MB = 50;
+const MAX_MODEL_MB = 50;
 const MAX_RETRIES = 5;
 
 /* ===== State ===== */
 let site = {}, projects = [];
 let editingId = null;
-let draftPhotos = [];     // [{ src, blob?, ext?, isVideo? }]
-let viewPhotos = [];      // photos of the project currently open
-let lbIndex = 0;          // which photo the full-screen viewer shows
+let blocks = [];          // blocks in the project editor
+let viewImages = [];      // image sources for the full-screen viewer
+let lbIndex = 0;
+const activeViewers = [];
 
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const safeName = n => n.replace(/[^a-zA-Z0-9._-]+/g, "-");
 const splitList = s => String(s || "").split(",").map(x => x.trim()).filter(Boolean);
 const lines = s => String(s || "").split("\n").map(x => x.trim()).filter(Boolean);
 const initials = n => (n || "P").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
@@ -245,15 +276,16 @@ const isEditing = () => !!token();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const asList = v => Array.isArray(v) ? v.filter(Boolean) : lines(v);
 
+// Bold, italic, and links. Applied after escaping, so pasted text is safe.
+const inline = s => s
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\*(.+?)\*/g, "<em>$1</em>")
+  .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
 const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
 const isVideo = src => VIDEO_RE.test(src || "");
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
-
-function media(src) {
-  if (!src) return "";
-  if (isVideo(src)) return `<video src="${esc(src)}" preload="metadata" playsinline></video>`;
-  return `<img src="${esc(src)}" alt="" loading="lazy">`;
-}
+const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || "mp4").toLowerCase();
 
 function toast(msg, isError = false) {
   const t = $("#toast");
@@ -273,7 +305,15 @@ function openModal(wide = false) {
   $("#sheet").className = "sheet" + (wide ? " wide" : "");
   $("#modal").classList.add("open");
 }
-function closeModal() { $("#modal").classList.remove("open"); }
+function closeModal() {
+  $("#modal").classList.remove("open");
+  $("#sheet").innerHTML = "";
+  activeViewers.length = 0;
+}
+function closePreview() {
+  $("#pmodal").classList.remove("open");
+  $("#psheet").innerHTML = "";
+}
 
 /* ===== GitHub helpers ===== */
 async function gh(url, opt = {}) {
@@ -341,7 +381,6 @@ const saveJSON = (path, obj, msg) =>
   putFile(path, new TextEncoder().encode(JSON.stringify(obj, null, 2)), msg);
 
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
-const extOf = name => (name.match(/\.([a-z0-9]+)$/i)?.[1] || "mp4").toLowerCase();
 
 /* ===== Image shrinking ===== */
 function shrink(file, max) {
@@ -369,6 +408,98 @@ function checkVideo(f) {
   if (f.size > MAX_VIDEO_MB * 1024 * 1024) {
     throw new Error(`${f.name} is larger than ${MAX_VIDEO_MB} MB. Trim or compress it, or upload it to YouTube and add the link instead.`);
   }
+}
+
+/* ===== Project content: blocks ===== */
+// Projects made before blocks existed are converted here, so they still display
+function blocksOf(p) {
+  if (Array.isArray(p.blocks)) return p.blocks;
+  const out = [];
+  (p.photos || []).forEach(src => out.push({ type: isVideo(src) ? "video" : "image", src, caption: "", size: "large" }));
+  if (p.description) out.push({ type: "text", text: p.description });
+  (p.models || []).forEach(m => out.push({ type: "model", name: m.name, src: m.src }));
+  return out;
+}
+
+function coverOf(p) {
+  const b = blocksOf(p).find(x => x.type === "image" || x.type === "video");
+  return b ? b.src : "";
+}
+
+function modelExt(name) {
+  return String(name || "").split(".").pop().toLowerCase();
+}
+
+function modelHTML(b) {
+  return `
+    <div class="mblock">
+      <div class="mv-head">
+        <strong>${esc(b.name || "3D model")}</strong>
+        <button class="btn ghost small" data-action="mv-reset">Reset view</button>
+      </div>
+      <div class="mv" data-src="${esc(b.src || "")}" data-ext="${esc(modelExt(b.name))}">
+        <div class="mv-stage"></div>
+        <div class="mv-status">Loading 3D model…</div>
+      </div>
+      <p class="mv-hint">Drag to rotate · Scroll to zoom · Right-drag (or two fingers) to pan</p>
+    </div>`;
+}
+
+// Builds the project page from its blocks, in order
+function projectHTML(p, includeEdit = true) {
+  const bl = blocksOf(p);
+  viewImages = bl.filter(b => b.type === "image").map(b => b.src);
+  let imgIdx = 0;
+
+  const body = bl.map(b => {
+    switch (b.type) {
+      case "heading": {
+        const lvl = b.level === 3 ? 3 : 2;
+        return `<h${lvl} class="bh bh${lvl}">${esc(b.text)}</h${lvl}>`;
+      }
+      case "text":
+        return `<div class="ptext">${esc(b.text).split(/\n\s*\n/).filter(Boolean)
+          .map(x => `<p>${inline(x.replace(/\n/g, "<br>"))}</p>`).join("")}</div>`;
+      case "list": {
+        const tag = b.style === "number" ? "ol" : "ul";
+        const items = lines(b.text).map(x => `<li>${inline(esc(x))}</li>`).join("");
+        return `<${tag} class="ptext">${items}</${tag}>`;
+      }
+      case "image": {
+        const i = imgIdx++;
+        return `
+          <figure class="bimg sz-${b.size || "large"}">
+            <img src="${esc(b.src)}" alt="${esc(b.caption || "")}" loading="lazy" data-action="zoom" data-idx="${i}">
+            ${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}
+          </figure>`;
+      }
+      case "video":
+        return `
+          <figure class="bimg sz-${b.size || "large"}">
+            <video src="${esc(b.src)}" controls playsinline preload="metadata"></video>
+            ${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}
+          </figure>`;
+      case "model":
+        return modelHTML(b);
+      case "divider":
+        return `<hr class="bdiv">`;
+      default:
+        return "";
+    }
+  }).join("");
+
+  const links = (p.links || []).map(l => `<p style="margin:8px 0 0"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("");
+  const files = (p.files || []).map(f => `<p style="margin:8px 0 0"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("");
+
+  return `
+    <h2>${esc(p.title)}</h2>
+    <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
+    <div style="margin-top:18px">${body}</div>
+    ${p.summary ? `<p class="sum" style="margin-top:18px">${esc(p.summary)}</p>` : ""}
+    <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+    ${links}
+    ${files}
+    ${includeEdit ? `<div class="actions edit-only"><button class="btn" data-action="edit" data-id="${esc(p.id)}">Edit project</button></div>` : ""}`;
 }
 
 /* ===== Loading & rendering ===== */
@@ -402,13 +533,14 @@ function renderHero() {
 }
 
 function card(p) {
-  const first = (p.photos || [])[0];
+  const first = coverOf(p);
   const draft = p.status !== "published" ? `<span class="draft-tag">Draft</span>` : "";
   const videoBadge = isVideo(first) ? `<span class="badge-video">▶ Video</span>` : "";
+  const hasModel = blocksOf(p).some(b => b.type === "model");
   const thumb = first
     ? (isVideo(first) ? `<video src="${esc(first)}#t=0.5" preload="metadata" muted playsinline></video>`
                       : `<img src="${esc(first)}" alt="" loading="lazy">`)
-    : "No photo yet";
+    : (hasModel ? "3D model" : "No photo yet");
   return `
   <div class="card" data-action="open" data-id="${esc(p.id)}">
     <button class="mini edit-only" data-action="edit" data-id="${esc(p.id)}">Edit</button>
@@ -487,50 +619,7 @@ function renderAbout() {
   $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
 }
 
-/* ===== Photo carousel (two per page, click a photo to enlarge) ===== */
-function photoCarousel(photos) {
-  if (!photos.length) return "";
-  const pages = [];
-  for (let i = 0; i < photos.length; i += 2) pages.push(photos.slice(i, i + 2));
-  const multi = pages.length > 1;
-  let k = 0;   // running index across all photos
-  return `
-    <div class="car" data-page="0" data-pages="${pages.length}">
-      <div class="car-track">
-        ${pages.map(pg => `
-          <div class="car-page">
-            ${pg.map(s => {
-              const idx = k++;
-              return isVideo(s)
-                ? `<div class="car-tile"><video src="${esc(s)}" controls preload="metadata" playsinline></video></div>`
-                : `<div class="car-tile zoomable" data-action="zoom" data-idx="${idx}"><img src="${esc(s)}" alt="" loading="lazy"></div>`;
-            }).join("")}
-            ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
-          </div>`).join("")}
-      </div>
-      ${multi ? `
-        <button class="car-arrow prev" data-action="car" data-dir="-1" aria-label="Previous photos" disabled>‹</button>
-        <button class="car-arrow next" data-action="car" data-dir="1" aria-label="Next photos">›</button>` : ""}
-    </div>
-    ${multi ? `<p class="car-count">1–2 of ${photos.length}</p>` : ""}
-    ${photos.length ? `<p class="car-hint">Click any photo to view it full size.</p>` : ""}`;
-}
-
-function carStep(car, dir) {
-  const pages = Number(car.dataset.pages);
-  const page = Math.max(0, Math.min(pages - 1, Number(car.dataset.page) + dir));
-  car.dataset.page = page;
-  car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
-  car.querySelector(".prev").disabled = page === 0;
-  car.querySelector(".next").disabled = page === pages - 1;
-  const total = car.querySelectorAll(".car-tile:not(.empty)").length;
-  const first = page * 2 + 1;
-  const last = Math.min(first + 1, total);
-  const count = car.nextElementSibling;
-  if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
-}
-
-/* ===== Full-screen viewer (one photo at a time) ===== */
+/* ===== Full-screen photo viewer ===== */
 function openLightbox(idx) {
   lbIndex = idx;
   $("#lightbox").classList.add("open");
@@ -538,49 +627,185 @@ function openLightbox(idx) {
 }
 function closeLightbox() {
   $("#lightbox").classList.remove("open");
-  $("#lbStage").innerHTML = "";   // stops any playing video
+  $("#lbStage").innerHTML = "";
 }
 function lbStep(dir) {
-  if (!viewPhotos.length) return;
-  lbIndex = (lbIndex + dir + viewPhotos.length) % viewPhotos.length;
+  if (!viewImages.length) return;
+  lbIndex = (lbIndex + dir + viewImages.length) % viewImages.length;
   drawLightbox();
 }
 function drawLightbox() {
-  const src = viewPhotos[lbIndex];
-  $("#lbStage").innerHTML = isVideo(src)
-    ? `<video src="${esc(src)}" controls autoplay playsinline></video>`
-    : `<img src="${esc(src)}" alt="">`;
-  const many = viewPhotos.length > 1;
+  $("#lbStage").innerHTML = `<img src="${esc(viewImages[lbIndex])}" alt="">`;
+  const many = viewImages.length > 1;
   document.querySelector(".lb-prev").classList.toggle("hidden", !many);
   document.querySelector(".lb-next").classList.toggle("hidden", !many);
-  $("#lbCount").textContent = `${lbIndex + 1} of ${viewPhotos.length}`;
+  $("#lbCount").textContent = `${lbIndex + 1} of ${viewImages.length}`;
 }
+
+/* ===== 3D model viewer (STL and STEP, files stored in /vendor) ===== */
+const scriptCache = {};
+function loadScript(src) {
+  if (!scriptCache[src]) {
+    scriptCache[src] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error(`${src} is missing from the vendor folder`));
+      document.head.appendChild(s);
+    });
+  }
+  return scriptCache[src];
+}
+
+async function ensureThree() {
+  await loadScript("vendor/three.min.js");
+  await loadScript("vendor/OrbitControls.js");
+  await loadScript("vendor/STLLoader.js");
+}
+
+function ensureOcct() {
+  if (!ensureOcct.p) {
+    ensureOcct.p = loadScript("vendor/occt-import-js.js")
+      .then(() => occtimportjs({ locateFile: f => "vendor/" + f }));
+  }
+  return ensureOcct.p;
+}
+
+async function buildModel(ext, buffer) {
+  const material = color => new THREE.MeshStandardMaterial({
+    color, metalness: 0.15, roughness: 0.45, side: THREE.DoubleSide
+  });
+
+  if (ext === "stl") {
+    const geo = new THREE.STLLoader().parse(buffer);
+    return new THREE.Mesh(geo, material(0x457b9d));
+  }
+
+  const occt = await ensureOcct();
+  const result = occt.ReadStepFile(new Uint8Array(buffer), null);
+  const group = new THREE.Group();
+  for (const m of result.meshes) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
+    if (m.attributes.normal) geo.setAttribute("normal", new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
+    else geo.computeVertexNormals();
+    if (m.index) geo.setIndex(new THREE.Uint32BufferAttribute(m.index.array, 1));
+    const c = m.color ? new THREE.Color(m.color[0], m.color[1], m.color[2]) : new THREE.Color(0x457b9d);
+    group.add(new THREE.Mesh(geo, material(c)));
+  }
+  return group;
+}
+
+function createViewer(el, obj) {
+  const stage = el.querySelector(".mv-stage");
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xeef3f8);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.9));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.7);
+  sun.position.set(1, 2, 3);
+  scene.add(sun);
+
+  const box = new THREE.Box3().setFromObject(obj);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  obj.position.sub(center);
+  scene.add(obj);
+  const maxDim = Math.max(size.x, size.y, size.z) || 1;
+
+  const camera = new THREE.PerspectiveCamera(40, 1, maxDim / 100, maxDim * 100);
+  const home = new THREE.Vector3(maxDim * 1.2, maxDim * 0.9, maxDim * 1.5);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+
+  const reset = () => {
+    camera.position.copy(home);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  };
+  const resize = () => {
+    const w = stage.clientWidth || 600, h = stage.clientHeight || 380;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  };
+  reset();
+  resize();
+
+  const tick = () => {
+    if (!el.isConnected) {
+      controls.dispose();
+      renderer.dispose();
+      return;
+    }
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  };
+  tick();
+
+  return { resize, reset };
+}
+
+function initModelViewers(root) {
+  root.querySelectorAll(".mv").forEach(async el => {
+    if (el.dataset.loaded) return;
+    el.dataset.loaded = "1";
+    const status = el.querySelector(".mv-status");
+    try {
+      await ensureThree();
+      const src = String(el.dataset.src || "");
+      if (!src) throw new Error("the file hasn't been saved yet");
+      const url = src.startsWith("blob:") ? src : `${src}?v=${VER}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("the file couldn't be found");
+      const obj = await buildModel(el.dataset.ext || "stl", await res.arrayBuffer());
+      if (!el.isConnected) return;
+      const viewer = createViewer(el, obj);
+      el.__reset = viewer.reset;
+      activeViewers.push(viewer);
+      status.remove();
+    } catch (err) {
+      status.textContent = `Couldn't show this 3D model: ${err.message}.`;
+    }
+  });
+}
+
+window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
 /* ===== Project viewer ===== */
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
-  viewPhotos = p.photos || [];
-  $("#sheet").innerHTML = `
-    <button class="x" data-action="close-modal" aria-label="Close">×</button>
-    <h2>${esc(p.title)}</h2>
-    <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-    ${photoCarousel(viewPhotos)}
-    <p class="sum" style="margin-top:14px">${esc(p.summary || "")}</p>
-    <div>${paras(p.description)}</div>
-    <div style="margin-top:12px">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-    ${(p.links || []).map(l => `<p style="margin:8px 0 0"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
-    ${(p.files || []).map(f => `<p style="margin:8px 0 0"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("")}
-    <div class="actions edit-only"><button class="btn" data-action="edit" data-id="${esc(id)}">Edit project</button></div>`;
+  $("#sheet").innerHTML = `<button class="x" data-action="close-modal" aria-label="Close">×</button>` + projectHTML(p, true);
   openModal(true);
+  initModelViewers($("#sheet"));
 }
 
-/* ===== Project editor ===== */
+/* ===== Project editor (block-based) ===== */
+const BLOCK_NAMES = {
+  heading: "Heading", text: "Text", list: "List", image: "Photo",
+  video: "Video", model: "3D model", divider: "Divider"
+};
+
+function parseLinks(text) {
+  return String(text || "").split("\n").map(line => {
+    const [a, b] = line.split("|").map(s => s.trim());
+    if (b && /^(https?:\/\/|mailto:)/.test(b)) return { label: a || b, url: b };
+    if (a && /^(https?:\/\/|mailto:)/.test(a)) return { label: a, url: a };
+    return null;
+  }).filter(Boolean);
+}
+
 function openEditor(id) {
   if (!requireToken()) return;
   editingId = id;
   const p = id ? projects.find(x => x.id === id) : null;
-  draftPhotos = (p?.photos || []).map(src => ({ src }));
+  blocks = p ? blocksOf(p).map(b => ({ ...b })) : [];
 
   $("#sheet").innerHTML = `
     <button class="x" data-action="close-modal" aria-label="Close">×</button>
@@ -592,20 +817,30 @@ function openEditor(id) {
     <label>Short summary <span class="muted">(shows on the card)</span></label>
     <textarea id="f-sum" rows="2" maxlength="200"></textarea>
 
-    <label>Full description <span class="muted">(blank line = new paragraph)</span></label>
-    <textarea id="f-desc" rows="8"></textarea>
-
     <div class="row2">
       <div><label>Category</label><input id="f-cat" placeholder="Mechanical Engineering"></div>
       <div><label>Date</label><input id="f-date" type="date"></div>
     </div>
 
-    <label>Photos & videos <span class="muted">(the first one is the cover)</span></label>
-    <div class="thumbs" id="f-photos"></div>
-    <span class="hint">You can pick several at once. Videos must be ${MAX_VIDEO_MB} MB or smaller. MP4 works best.</span>
+    <label>Project page content</label>
+    <span class="hint">Build the page from top to bottom. Use headings to divide it into sections, and add photos between paragraphs. In text blocks, a blank line starts a new paragraph. You can also use **bold**, *italic*, and [link text](https://…).</span>
+    <div style="margin-top:10px" id="blkList"></div>
+    <div class="add-bar">
+      <button data-action="blk-add" data-type="heading">+ Heading</button>
+      <button data-action="blk-add" data-type="text">+ Text</button>
+      <button data-action="blk-add" data-type="list-bullet">+ Bullet list</button>
+      <button data-action="blk-add" data-type="list-number">+ Numbered list</button>
+      <button data-action="pick" data-pick="inBlockImg">+ Photo</button>
+      <button data-action="pick" data-pick="inBlockVideo">+ Video</button>
+      <button data-action="pick" data-pick="inBlockModel">+ 3D model</button>
+      <button data-action="blk-add" data-type="divider">+ Divider</button>
+    </div>
 
     <label>Skills <span class="muted">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
+
+    <label>Links <span class="muted">(one per line: Label | URL)</span></label>
+    <textarea id="f-links" rows="2" placeholder="GitHub | https://github.com/…"></textarea>
 
     <label>Show on the public site?</label>
     <select id="f-status">
@@ -616,30 +851,120 @@ function openEditor(id) {
     <div class="actions">
       ${p ? `<button class="btn danger" data-action="delete-project">Delete</button>` : ""}
       <span class="grow"></span>
+      <button class="btn ghost" data-action="preview-project">Preview</button>
       <button class="btn ghost" data-action="close-modal">Cancel</button>
       <button class="btn" id="f-save" data-action="save-project">Save project</button>
     </div>`;
 
   $("#f-title").value = p?.title || "";
   $("#f-sum").value = p?.summary || "";
-  $("#f-desc").value = p?.description || "";
   $("#f-cat").value = p?.category || "";
   $("#f-date").value = p?.date || "";
   $("#f-skills").value = (p?.skills || []).join(", ");
+  $("#f-links").value = (p?.links || []).map(l => `${l.label} | ${l.url}`).join("\n");
   $("#f-status").value = p?.status || "published";
-  drawPhotos();
-  openModal(false);
+  drawBlocks();
+  openModal(true);
 }
 
-function drawPhotos() {
-  $("#f-photos").innerHTML = draftPhotos.map((ph, i) => `
-    <div class="thumb-box">
-      ${isVideo(ph.src) || ph.isVideo
-        ? `<video src="${esc(ph.src)}#t=0.5" muted preload="metadata" playsinline></video>`
-        : `<img src="${esc(ph.src)}" alt="">`}
-      <button class="rm" data-action="rm-draft" data-i="${i}" aria-label="Remove">×</button>
-    </div>`).join("") +
-    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Add</button>`;
+function blockFields(b, i) {
+  switch (b.type) {
+    case "heading":
+      return `<div class="row2">
+        <input data-i="${i}" data-k="text" value="${esc(b.text || "")}" placeholder="Section title">
+        <select data-i="${i}" data-k="level" data-num>
+          <option value="2" ${b.level !== 3 ? "selected" : ""}>Large heading</option>
+          <option value="3" ${b.level === 3 ? "selected" : ""}>Small heading</option>
+        </select></div>`;
+    case "text":
+      return `<textarea rows="4" data-i="${i}" data-k="text" placeholder="Write a paragraph. Leave a blank line to start another.">${esc(b.text || "")}</textarea>`;
+    case "list":
+      return `<textarea rows="3" data-i="${i}" data-k="text" placeholder="One item per line">${esc(b.text || "")}</textarea>
+        <select style="margin-top:8px" data-i="${i}" data-k="style">
+          <option value="bullet" ${b.style !== "number" ? "selected" : ""}>Bullets</option>
+          <option value="number" ${b.style === "number" ? "selected" : ""}>Numbers</option>
+        </select>`;
+    case "image":
+    case "video":
+      return `<div class="blk-media">
+        ${b.type === "image"
+          ? `<img class="blk-thumb" src="${esc(b.src)}" alt="">`
+          : `<video class="blk-thumb" src="${esc(b.src)}" muted preload="metadata"></video>`}
+        <div class="fields">
+          <input data-i="${i}" data-k="caption" value="${esc(b.caption || "")}" placeholder="Caption (optional)">
+          <select style="margin-top:8px" data-i="${i}" data-k="size">
+            <option value="large" ${(b.size || "large") === "large" ? "selected" : ""}>Full width</option>
+            <option value="medium" ${b.size === "medium" ? "selected" : ""}>Medium</option>
+            <option value="small" ${b.size === "small" ? "selected" : ""}>Small</option>
+          </select>
+        </div></div>`;
+    case "model":
+      return `<p class="muted small" style="margin:0">${esc(b.name || "3D model")} ${b.blob ? "(uploads on save)" : ""}</p>`;
+    case "divider":
+      return `<p class="muted small" style="margin:0">Horizontal line between sections</p>`;
+    default:
+      return "";
+  }
+}
+
+function drawBlocks() {
+  const list = $("#blkList");
+  if (!blocks.length) {
+    list.innerHTML = `<div class="blk-empty">Your page is empty. Use the buttons below to add a heading, text, or photo.</div>`;
+    return;
+  }
+  list.innerHTML = blocks.map((b, i) => `
+    <div class="blk">
+      <div class="blk-top">
+        <span>${esc(BLOCK_NAMES[b.type] || b.type)}${b.type === "list" ? (b.style === "number" ? " (numbered)" : " (bullets)") : ""}</span>
+        <span class="blk-tools">
+          <button data-action="blk-up" data-i="${i}" ${i === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+          <button data-action="blk-down" data-i="${i}" ${i === blocks.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+          <button class="del" data-action="blk-del" data-i="${i}">Remove</button>
+        </span>
+      </div>
+      ${blockFields(b, i)}
+    </div>`).join("");
+}
+
+// Keeps the block objects in sync as you type (no redraw, so the cursor stays put)
+function onBlockEdit(e) {
+  const el = e.target;
+  if (!el.dataset.k || el.dataset.i === undefined) return;
+  const b = blocks[Number(el.dataset.i)];
+  if (!b) return;
+  let v = el.value;
+  if (el.dataset.num) v = Number(v);
+  b[el.dataset.k] = v;
+}
+
+function moveBlock(i, dir) {
+  const j = i + dir;
+  if (j < 0 || j >= blocks.length) return;
+  [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+  drawBlocks();
+}
+
+function addBlock(type) {
+  const templates = {
+    heading: { type: "heading", text: "", level: 2 },
+    text: { type: "text", text: "" },
+    "list-bullet": { type: "list", style: "bullet", text: "" },
+    "list-number": { type: "list", style: "number", text: "" },
+    divider: { type: "divider" }
+  };
+  blocks.push({ ...templates[type] });
+  drawBlocks();
+  const last = $("#blkList").lastElementChild;
+  const field = last && last.querySelector("input,textarea");
+  if (field) { field.focus(); last.scrollIntoView({ behavior: "smooth", block: "center" }); }
+}
+
+// Removes the upload-only fields and sets the final file path
+function cleanBlock(b, src) {
+  const { blob, ext, ...rest } = b;
+  if (src !== undefined) rest.src = src;
+  return rest;
 }
 
 async function saveProject() {
@@ -652,21 +977,22 @@ async function saveProject() {
   try {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
+    const out = [];
+    let n = 0;
 
-    const photos = [];
-    for (let i = 0; i < draftPhotos.length; i++) {
-      const ph = draftPhotos[i];
-      if (!ph.blob) { photos.push(ph.src); continue; }
-      btn.textContent = `Uploading ${i + 1} of ${draftPhotos.length}…`;
-      if (ph.isVideo) {
-        const path = `media/projects/${id}/${i + 1}-${ts}.${ph.ext}`;
-        await putFile(path, await bytesOf(ph.blob), `Add video to ${title}`);
-        photos.push(path);
-      } else {
-        const path = `images/projects/${id}/${i + 1}-${ts}.jpg`;
-        await putFile(path, await bytesOf(ph.blob), `Add photo to ${title}`);
-        photos.push(path);
+    for (const b of blocks) {
+      if (!b.blob) {
+        out.push(cleanBlock(b, b.src));
+        continue;
       }
+      n++;
+      btn.textContent = `Uploading ${n}…`;
+      let path;
+      if (b.type === "image") path = `images/projects/${id}/${n}-${ts}.jpg`;
+      else if (b.type === "video") path = `media/projects/${id}/${n}-${ts}.${b.ext || "mp4"}`;
+      else path = `models/projects/${id}/${ts}-${safeName(b.name || "model")}`;
+      await putFile(path, await bytesOf(b.blob), `Add ${b.type} to ${title}`);
+      out.push(cleanBlock(b, path));
       await sleep(800);
     }
 
@@ -680,14 +1006,15 @@ async function saveProject() {
       category: $("#f-cat").value.trim(),
       date: $("#f-date").value,
       summary: $("#f-sum").value.trim(),
-      description: $("#f-desc").value.trim(),
+      description: "",
       skills: splitList($("#f-skills").value),
-      photos,
-      status: $("#f-status").value,
+      links: parseLinks($("#f-links").value),
+      files: old.files || [],
       tags: old.tags || [],
       teammates: old.teammates || [],
-      files: old.files || [],
-      links: old.links || []
+      status: $("#f-status").value,
+      photos: out.filter(b => b.type === "image" || b.type === "video").map(b => b.src),
+      blocks: out
     };
     const idx = list.findIndex(p => p.id === id);
     if (idx >= 0) list[idx] = record; else list.push(record);
@@ -705,6 +1032,25 @@ async function saveProject() {
     btn.disabled = false;
     btn.textContent = "Save project";
   }
+}
+
+// Shows the page as visitors will see it, without saving
+function previewProject() {
+  const rec = {
+    id: "preview",
+    title: $("#f-title").value.trim() || "Untitled project",
+    category: $("#f-cat").value.trim(),
+    date: $("#f-date").value,
+    summary: $("#f-sum").value.trim(),
+    skills: splitList($("#f-skills").value),
+    links: parseLinks($("#f-links").value),
+    files: [],
+    status: "published",
+    blocks: blocks.map(b => ({ ...b }))
+  };
+  $("#psheet").innerHTML = `<button class="x" data-action="close-preview" aria-label="Close">×</button>` + projectHTML(rec, false);
+  $("#pmodal").classList.add("open");
+  initModelViewers($("#psheet"));
 }
 
 async function deleteProject() {
@@ -791,7 +1137,7 @@ async function saveIntro() {
   }
 }
 
-/* ===== Uploads ===== */
+/* ===== Uploads: cover, headshot, gallery, resume ===== */
 async function uploadImage(kind, file) {
   if (!requireToken()) return;
   const cfg = kind === "banner"
@@ -903,6 +1249,7 @@ function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 document.addEventListener("click", async e => {
   if (e.target.id === "modal") return closeModal();
+  if (e.target.id === "pmodal") return closePreview();
   if (e.target.id === "lightbox") return closeLightbox();
   const el = e.target.closest("[data-action]");
   if (!el || !el.dataset.action) return;
@@ -911,27 +1258,36 @@ document.addEventListener("click", async e => {
   switch (a) {
     case "open": return openProject(id);
     case "zoom": return openLightbox(Number(el.dataset.idx));
-    case "car": return carStep(el.closest(".car"), Number(el.dataset.dir));
+    case "mv-reset": return el.closest(".mblock").querySelector(".mv").__reset?.();
     case "lb-prev": return lbStep(-1);
     case "lb-next": return lbStep(1);
     case "lb-close": return closeLightbox();
     case "edit": closeModal(); return openEditor(id);
     case "add-project": return openEditor(null);
     case "save-project": return saveProject();
+    case "preview-project": return previewProject();
+    case "close-preview": return closePreview();
     case "delete-project": return deleteProject();
     case "close-modal": return closeModal();
+    case "blk-add": return addBlock(el.dataset.type);
+    case "blk-up": return moveBlock(i, -1);
+    case "blk-down": return moveBlock(i, 1);
+    case "blk-del": blocks.splice(i, 1); return drawBlocks();
+    case "pick": return pick(el.dataset.pick);
     case "sign": return isEditing() ? signOut() : signIn();
     case "cover": return pick("inCover");
     case "avatar": return pick("inAvatar");
     case "resume": return pick("inResume");
     case "add-photo": return pick("inGallery");
-    case "add-draft": return pick("inDraft");
-    case "rm-draft": draftPhotos.splice(i, 1); return drawPhotos();
     case "rm-gallery": return removeGallery(i);
     case "edit-intro": return openIntroEditor();
     case "save-intro": return saveIntro();
   }
 });
+
+// Text edits inside the editor (delegated, so they survive redraws)
+$("#sheet").addEventListener("input", onBlockEdit);
+$("#sheet").addEventListener("change", onBlockEdit);
 
 const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
   const files = [...e.target.files];
@@ -942,31 +1298,62 @@ onFile("inCover", ([f]) => uploadImage("banner", f));
 onFile("inAvatar", ([f]) => uploadImage("avatar", f));
 onFile("inResume", ([f]) => uploadResume(f));
 onFile("inGallery", files => uploadGallery(files));
-onFile("inDraft", files => {
+
+// Photos placed into the project page (shrunk now, uploaded on save)
+onFile("inBlockImg", async files => {
   for (const f of files) {
     try {
-      if (isVideoFile(f)) {
-        checkVideo(f);
-        draftPhotos.push({ src: URL.createObjectURL(f), blob: f, ext: extOf(f.name), isVideo: true });
-        drawPhotos();
-      } else {
-        shrink(f, 1600).then(blob => {
-          draftPhotos.push({ src: URL.createObjectURL(blob), blob, isVideo: false });
-          drawPhotos();
-        }).catch(err => toast(err.message, true));
-      }
+      const blob = await shrink(f, 1600);
+      blocks.push({ type: "image", blob, src: URL.createObjectURL(blob), caption: "", size: "large" });
     } catch (err) {
       toast(err.message, true);
     }
   }
+  drawBlocks();
 });
 
-// Keyboard: arrows move through the full-screen viewer; Escape closes the top window
+onFile("inBlockVideo", files => {
+  for (const f of files) {
+    try {
+      checkVideo(f);
+      blocks.push({ type: "video", blob: f, ext: extOf(f.name), src: URL.createObjectURL(f), caption: "", size: "large" });
+    } catch (err) {
+      toast(err.message, true);
+    }
+  }
+  drawBlocks();
+});
+
+onFile("inBlockModel", files => {
+  for (const f of files) {
+    const ext = extOf(f.name);
+    if (["sldprt", "sldasm", "ipt", "f3d", "x_t"].includes(ext)) {
+      toast(`${f.name} can't be shown in a browser. In SolidWorks, choose File → Save As, pick STEP or STL, then upload that file.`, true);
+      continue;
+    }
+    if (!["stl", "step", "stp"].includes(ext)) {
+      toast(`${f.name} isn't a supported 3D file. Use STL or STEP.`, true);
+      continue;
+    }
+    if (f.size > MAX_MODEL_MB * 1024 * 1024) {
+      toast(`${f.name} is larger than ${MAX_MODEL_MB} MB. Export a lighter STL, or simplify the model.`, true);
+      continue;
+    }
+    blocks.push({ type: "model", name: f.name, blob: f, src: URL.createObjectURL(f) });
+  }
+  drawBlocks();
+});
+
+// Keyboard: arrows and Escape for the full-screen viewer; Escape closes pop-ups
 document.addEventListener("keydown", e => {
   if ($("#lightbox").classList.contains("open")) {
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowRight") lbStep(1);
     if (e.key === "ArrowLeft") lbStep(-1);
+    return;
+  }
+  if ($("#pmodal").classList.contains("open")) {
+    if (e.key === "Escape") closePreview();
     return;
   }
   if (e.key === "Escape") closeModal();
