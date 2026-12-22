@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume</title>
+<style>
+:root{--navy:#1b3a5c;--blue:#2e6fb0;--blue-d:#245a92;--teal:#2a9d8f;--bg:#f1f4f7;--muted:#6c7a89;--line:#dfe6ee}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:#22313f;display:flex;flex-direction:column}
+header{background:var(--navy);color:#fff;padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+header a.brand{color:#fff;text-decoration:none;font-weight:700;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{display:flex;gap:8px;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);border:0;padding:8px 14px;border-radius:7px;font:inherit;font-weight:600;font-size:.9rem;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#eef4fa}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:#21867a}
+main{flex:1;display:flex;flex-direction:column;padding:16px;min-height:0}
+.viewer{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 3px rgba(20,40,60,.08);overflow:hidden;min-height:70vh}
+iframe{width:100%;height:100%;border:0;display:block}
+.fallback{display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;height:100%;padding:30px;text-align:center;color:var(--muted)}
+.fallback h2{color:var(--navy);margin:0;font-size:1.2rem}
+.empty{margin:auto;text-align:center;color:var(--muted);padding:40px}
+.empty a{color:var(--blue);font-weight:600}
+.hidden{display:none!important}
+@media (max-width:600px){
+  header{padding:0 12px}
+  .actions .btn.hide-mobile{display:none}
+  main{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" id="brand" href="index.html">Portfolio</a>
+  <div class="actions">
+    <a class="btn hide-mobile" href="index.html">← Back to portfolio</a>
+    <a class="btn primary" id="download" href="#" download>Download PDF</a>
+  </div>
+</header>
+
+<main>
+  <div class="viewer" id="viewer">
+    <iframe id="frame" title="Resume" class="hidden"></iframe>
+    <div class="fallback" id="fallback">
+      <h2>Your phone may not show the PDF here.</h2>
+      <p>Tap below to open the resume in a new tab.</p>
+      <a class="btn primary" id="openTab" href="#" target="_blank" rel="noopener">Open resume</a>
+    </div>
+  </div>
+  <div class="empty hidden" id="empty">
+    <p>No resume has been uploaded yet.</p>
+    <p><a href="index.html">Go back to the portfolio</a> and sign in to upload one.</p>
+  </div>
+</main>
+
+<script>
+(async function () {
+  const $ = s => document.getElementById(s);
+  try {
+    const r = await fetch(`data/site.json?v=${Date.now()}`);
+    const site = await r.json();
+    $("brand").textContent = site.name ? `${site.name} · Resume` : "Resume";
+    document.title = site.name ? `${site.name} · Resume` : "Resume";
+
+    if (!site.resume) {
+      $("viewer").classList.add("hidden");
+      $("empty").classList.remove("hidden");
+      return;
+    }
+
+    const url = `${site.resume}?v=${Date.now()}`;
+    $("download").href = site.resume;
+    $("download").setAttribute("download", "resume.pdf");
+    $("openTab").href = url;
+    $("frame").src = url;
+    $("frame").classList.remove("hidden");
+
+    // Phones often can't display PDFs inside a page, so show the open button there
+    if (/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+      $("frame").classList.add("hidden");
+      $("fallback").style.display = "flex";
+    }
+  } catch (err) {
+    $("viewer").innerHTML = `<div class="empty">Could not load the resume: ${err.message}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
