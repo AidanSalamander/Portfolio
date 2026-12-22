@@ -113,7 +113,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Project carousel (top of the page) */
+/* Project carousel */
 .car{position:relative;overflow:hidden;border-radius:8px;background:#101a24}
 .car-track{display:flex;transition:transform .35s ease}
 .car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 60px;box-sizing:border-box}
@@ -143,7 +143,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .body code{background:#eef3f7;padding:1px 6px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
 .body a{color:var(--blue)}
 
-/* Photos, videos, and models placed in the text */
+/* Photos, videos, models, and files placed in the text */
 .rimg{position:relative;display:block;margin:18px auto;max-width:100%}
 .rimg img,.rimg video{width:100%;height:auto;display:block;border-radius:8px;background:#101a24}
 .rimg img{cursor:zoom-in}
@@ -158,8 +158,18 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .mv-reset{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 .body::after{content:"";display:table;clear:both}
 
+/* Documents (PDF and PowerPoint) */
+.rfile iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;font-size:.92rem;color:var(--navy)}
+.rfile-bar a{color:var(--blue);font-weight:600;white-space:nowrap}
+.rfile-box{background:#f5f8fb;border:1px solid var(--line);border-radius:8px;padding:28px 20px;text-align:center}
+.rfile-box .ico{font-size:2.2rem;line-height:1}
+.rfile-box strong{display:block;color:var(--navy);margin:8px 0 4px;word-break:break-word}
+.rfile-box a{color:var(--blue);font-weight:600}
+
 /* Resize handles (editor only) */
 #editor .rimg img{cursor:grab}
+#editor .rfile iframe,#editor .rfile a{pointer-events:none}
 .rh{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);border-radius:2px;display:none;z-index:3;touch-action:none;box-sizing:border-box}
 .rimg.sel .rh{display:block}
 .rh.nw{left:-7px;top:-7px;cursor:nwse-resize}
@@ -186,7 +196,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .tb .sep{width:1px;height:22px;background:#c9d6e2;margin:0 4px}
 .ed-frame{padding:28px 40px}
 #editor{min-height:460px;outline:none}
-#editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, and 3D models.";color:#9aa8b6}
+#editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, files, and 3D models.";color:#9aa8b6}
 
 /* Full-screen photo viewer */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
@@ -221,6 +231,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .lb-next{right:6px}
   .rimg.wl,.rimg.wr{float:none!important;margin:18px auto!important;width:100%!important}
   .rmodel .mv{height:280px}
+  .rfile iframe{height:420px}
 }
 </style>
 </head>
@@ -370,6 +381,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <span class="sep"></span>
         <button type="button" data-cmd="photo">+ Photo</button>
         <button type="button" data-cmd="video">+ Video</button>
+        <button type="button" data-cmd="file">+ PDF / PowerPoint</button>
         <button type="button" data-cmd="model">+ 3D model</button>
         <span class="sep"></span>
         <button type="button" data-cmd="wl" title="Select a photo first">Wrap text left</button>
@@ -384,7 +396,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <div class="body" id="editor" contenteditable="true" spellcheck="true"></div>
       </div>
     </div>
-    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected photo.</span>
+    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item. PDFs display on the page. PowerPoint files appear as a download.</span>
 
     <label>Skills <span class="muted" style="font-weight:400">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -418,6 +430,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <input type="file" id="inGallery" accept="image/*,video/*" multiple hidden>
 <input type="file" id="inEdPhoto" accept="image/*" multiple hidden>
 <input type="file" id="inEdVideo" accept="video/*" multiple hidden>
+<input type="file" id="inEdFile" accept=".pdf,.pptx,.ppt,application/pdf" multiple hidden>
 <input type="file" id="inEdModel" accept=".stl,.step,.stp" multiple hidden>
 <div class="toast hidden" id="toast"></div>
 
@@ -429,6 +442,7 @@ const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
 const MAX_VIDEO_MB = 50;
 const MAX_MODEL_MB = 50;
+const MAX_FILE_MB = 25;
 const MAX_RETRIES = 5;
 
 /* ===== State ===== */
@@ -594,6 +608,24 @@ const modelFig = (src, name, ext, w = 100) => `
     </div>
     <figcaption>${esc(name)} · Drag to rotate · Scroll to zoom · <button class="mv-reset" data-action="mv-reset">Reset view</button></figcaption>
   </figure>`;
+
+// PDFs show inline with a download link. PowerPoint files show a download card.
+const fileFig = (src, name, ext, w = 100) => {
+  if (ext === "pdf") return `
+    <figure class="rimg rfile" style="width:${w}%" data-name="${esc(name)}">
+      <iframe src="${esc(src)}" title="${esc(name)}"></iframe>
+      <div class="rfile-bar"><span>📄 ${esc(name)}</span><a href="${esc(src)}" download="${esc(name)}">Download PDF</a></div>
+    </figure>`;
+  return `
+    <figure class="rimg rfile" style="width:${w}%" data-name="${esc(name)}">
+      <div class="rfile-box">
+        <div class="ico">📊</div>
+        <strong>${esc(name)}</strong>
+        <div class="muted small" style="margin-bottom:8px">PowerPoint files can't be previewed in a browser. Visitors can download it.</div>
+        <a href="${esc(src)}" download="${esc(name)}">Download presentation</a>
+      </div>
+    </figure>`;
+};
 
 function mdToHTML(text) {
   return String(text || "").split(/\n\s*\n/).filter(Boolean).map(par => {
@@ -1024,7 +1056,7 @@ function closeEditor() {
   savedRange = null;
 }
 
-// Adds resize handles to every photo, video, and 3D model in the editor
+// Adds resize handles to every photo, video, document, and 3D model in the editor
 function decorate() {
   const ed = $("#editor");
   ed.querySelectorAll(".rimg").forEach(f => {
@@ -1141,7 +1173,6 @@ function styleBlocks(value) {
   const r = s.getRangeAt(0);
   const ed = $("#editor");
 
-  // Wrap loose text at the top level in a block so it can take spacing
   for (const child of [...ed.childNodes]) {
     if (child.nodeType === 3 && child.nodeValue.trim()) {
       const d = document.createElement("div");
@@ -1179,13 +1210,14 @@ const CMDS = {
   wc: () => setWrap(""),
   photo: () => $("#inEdPhoto").click(),
   video: () => $("#inEdVideo").click(),
+  file: () => $("#inEdFile").click(),
   model: () => $("#inEdModel").click()
 };
 
-// Wrap text around the selected photo, or center it
+// Wrap text around the selected item, or center it
 function setWrap(mode) {
   const f = $("#editor").querySelector(".rimg.sel");
-  if (!f) return toast("Click a photo first, then choose how text should sit around it.", true);
+  if (!f) return toast("Click a photo or document first, then choose how text should sit around it.", true);
   f.classList.remove("wl", "wr");
   if (mode) f.classList.add(mode);
   if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
@@ -1203,7 +1235,7 @@ async function saveProject() {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
-    const attrs = el => ["src", "data-src"].filter(a => el.hasAttribute(a));
+    const attrs = el => ["src", "data-src", "href"].filter(a => el.hasAttribute(a));
 
     const urls = new Set();
     clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
@@ -1219,6 +1251,7 @@ async function saveProject() {
       btn.textContent = `Uploading ${n} of ${urls.size}…`;
       const path = entry.kind === "image" ? `images/projects/${id}/${n}-${ts}.jpg`
         : entry.kind === "video" ? `media/projects/${id}/${n}-${ts}.${entry.ext}`
+        : entry.kind === "file" ? `files/projects/${id}/${n}-${ts}-${safeName(entry.name)}`
         : `models/projects/${id}/${ts}-${safeName(entry.name)}`;
       await putFile(path, await bytesOf(entry.blob), `Add ${entry.kind} to ${title}`);
       clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
@@ -1529,7 +1562,6 @@ $("#fmt").addEventListener("change", e => {
   e.target.value = "p";
 });
 
-// Font, size, and line spacing dropdowns
 $("#ffont").addEventListener("change", e => {
   if (e.target.value) styleText(`font-family:${e.target.value}`);
   e.target.value = "";
@@ -1543,7 +1575,6 @@ $("#flh").addEventListener("change", e => {
   e.target.value = "";
 });
 
-// Remember the cursor position while typing
 document.addEventListener("selectionchange", () => {
   const s = getSelection();
   if (s.rangeCount && edEl.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
@@ -1556,7 +1587,7 @@ edEl.addEventListener("paste", e => {
 });
 edEl.addEventListener("dragstart", e => e.preventDefault());
 
-// Select, resize, remove, and start moving photos
+// Select, resize, remove, and start moving photos and documents
 edEl.addEventListener("pointerdown", e => {
   const h = e.target.closest(".rh");
   if (h) {
@@ -1575,7 +1606,7 @@ edEl.addEventListener("pointerdown", e => {
   const f = e.target.closest(".rimg");
   if (f) {
     f.classList.add("sel");
-    if (e.target.tagName === "IMG") {
+    if (e.target.tagName === "IMG" || f.classList.contains("rfile")) {
       e.preventDefault();
       mvState = { f, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moving: false };
     }
@@ -1616,7 +1647,6 @@ document.addEventListener("pointercancel", () => {
   if (mvState) { mvState.f.classList.remove("moving"); mvState = null; }
 });
 
-// Moves a photo to the spot under the pointer
 function dropPhoto(f, x, y) {
   let range = null;
   if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
@@ -1636,7 +1666,6 @@ function dropPhoto(f, x, y) {
   decorate();
 }
 
-// Clicking outside the editor and its toolbar clears the photo selection
 document.addEventListener("pointerdown", e => {
   if (!e.target.closest("#editor, #tb")) edEl.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
 });
@@ -1648,7 +1677,6 @@ edEl.addEventListener("keydown", e => {
   }
 });
 
-// Inserting files from the toolbar
 const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
   const files = [...e.target.files];
   e.target.value = "";
@@ -1686,6 +1714,23 @@ onFile("inEdVideo", files => {
   }
 });
 
+onFile("inEdFile", files => {
+  for (const f of files) {
+    const ext = extOf(f.name);
+    if (!["pdf", "pptx", "ppt"].includes(ext)) {
+      toast(`${f.name} isn't supported. Use PDF or PowerPoint (.pptx).`, true);
+      continue;
+    }
+    if (f.size > MAX_FILE_MB * 1024 * 1024) {
+      toast(`${f.name} is larger than ${MAX_FILE_MB} MB. Export a smaller PDF, or compress the file.`, true);
+      continue;
+    }
+    const url = URL.createObjectURL(f);
+    blobMap.set(url, { blob: f, kind: "file", name: f.name, ext });
+    insertHTML(fileFig(url, f.name, ext, 100) + "<p><br></p>");
+  }
+});
+
 onFile("inEdModel", files => {
   for (const f of files) {
     const ext = extOf(f.name);
@@ -1707,7 +1752,6 @@ onFile("inEdModel", files => {
   }
 });
 
-// Keyboard
 document.addEventListener("keydown", e => {
   if ($("#lightbox").classList.contains("open")) {
     if (e.key === "Escape") closeLightbox();
