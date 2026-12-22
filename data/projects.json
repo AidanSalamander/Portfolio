@@ -5,7 +5,6 @@
     "category": "Precision Machine Design",
     "date": "2026-05-13",
     "summary": "As part of the course Elements of Mechanical Design, I worked with a team to design and fabricate a desktop lathe that is precise within 2 microns and accurate within 4 microns.",
-    "description": "",
     "skills": [
       "Mill",
       "Lathe",
@@ -24,34 +23,7 @@
       "images/projects/desktop-lathe-mxxqhci4/2-mxz6r5b1.jpg",
       "media/projects/desktop-lathe-mxxqhci4/3-mxz7qwm7.mp4"
     ],
-    "blocks": [
-      {
-        "type": "text",
-        "text": "In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers."
-      },
-      {
-        "type": "image",
-        "src": "images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg",
-        "caption": "",
-        "size": "large"
-      },
-      {
-        "type": "text",
-        "text": "Over the course of a semester, my team and I "
-      },
-      {
-        "type": "image",
-        "src": "images/projects/desktop-lathe-mxxqhci4/2-mxz6r5b1.jpg",
-        "caption": "",
-        "size": "large"
-      },
-      {
-        "type": "video",
-        "src": "media/projects/desktop-lathe-mxxqhci4/3-mxz7qwm7.mp4",
-        "caption": "",
-        "size": "large"
-      }
-    ]
+    "content": "<p>In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers.</p><figure class=\"rimg\" style=\"width: 58.7%;\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg\" alt=\"\"></figure><p>Over the course of a semester, my team and I</p><figure class=\"rimg\" style=\"width:100%\"><img src=\"images/projects/desktop-lathe-mxxqhci4/2-mxz6r5b1.jpg\" alt=\"\"></figure><figure class=\"rimg\" style=\"width:100%\"><video src=\"media/projects/desktop-lathe-mxxqhci4/3-mxz7qwm7.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></figure>"
   },
   {
     "id": "stirling-engine-mxz8t6i7",
