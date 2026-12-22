@@ -6,8 +6,15 @@
     "date": "2026-05-13",
     "summary": "",
     "description": "",
-    "skills": [],
-    "photos": [],
+    "skills": [
+      "Mill",
+      "Lathe",
+      "Precision Machine Design",
+      "Homogenous Transform Matrices"
+    ],
+    "photos": [
+      "images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg"
+    ],
     "status": "published",
     "tags": [],
     "teammates": [],
