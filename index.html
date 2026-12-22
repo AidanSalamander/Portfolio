@@ -432,7 +432,7 @@ function eduGroup(title, items) {
 function renderEducation() {
   const edu = asList(site.overview?.education);
   const work = asList(site.overview?.work);
-  const html = eduGroup("Education", edu) + eduGroup("Work experience", work);
+  const html = eduGroup("Education: Massachusetts Institute of Technology (MIT)", edu) + eduGroup("Work experience", work);
   $("#edu").innerHTML = html
     ? `<div class="edu">${html}</div>`
     : (isEditing() ? `<p class="muted">Click “✎ Edit intro” to add your degrees and work experience.</p>` : "");
