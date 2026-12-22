@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio</title>
+/* Photo carousel: two tiles at a time */
+.car{position:relative;overflow:hidden;border-radius:8px;background:#101a24;margin-top:14px}
+.car-track{display:flex;transition:transform .35s ease}
+.car-tile{flex:0 0 50%;aspect-ratio:4/3;padding:6px;box-sizing:border-box}
+.car-tile>img,.car-tile>video{width:100%;height:100%;object-fit:contain;background:#101a24;border-radius:6px;display:block}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:grid;place-items:center}
+.car-arrow:hover{background:#fff}
+.car-arrow.prev{left:10px}
+.car-arrow.next{right:10px}
+.car-arrow:disabled{opacity:.3;cursor:default}
+.car-count{text-align:center;font-size:.8rem;color:var(--muted);margin:6px 0 0}
 <style>
 :root{--navy:#1b3a5c;--blue:#2e6fb0;--blue-d:#245a92;--teal:#2a9d8f;--green:#3fa876;--bg:#f1f4f7;--line:#dfe6ee;--muted:#6c7a89;--text:#22313f}
 *{box-sizing:border-box}
