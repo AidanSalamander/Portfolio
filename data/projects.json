@@ -19,11 +19,9 @@
     "teammates": [],
     "status": "published",
     "photos": [
-      "images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg",
-      "images/projects/desktop-lathe-mxxqhci4/2-mxz6r5b1.jpg",
-      "media/projects/desktop-lathe-mxxqhci4/3-mxz7qwm7.mp4"
+      "images/projects/desktop-lathe-mxxqhci4/1-mxzb1l75.jpg"
     ],
-    "content": "<p>In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers.</p><figure class=\"rimg\" style=\"width: 58.7%;\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxz66rh0.jpg\" alt=\"\"></figure><p>Over the course of a semester, my team and I</p><figure class=\"rimg\" style=\"width:100%\"><img src=\"images/projects/desktop-lathe-mxxqhci4/2-mxz6r5b1.jpg\" alt=\"\"></figure><figure class=\"rimg\" style=\"width:100%\"><video src=\"media/projects/desktop-lathe-mxxqhci4/3-mxz7qwm7.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></figure>"
+    "content": "<p><span style=\"font-size: 1.02rem;\"></span></p><h2>Project Overview</h2><figure class=\"rimg\" style=\"width: 72.3%;\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxzb1l75.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.02rem;\">In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers.</span></p><p>Over the course of a semester, my team and I</p><h2>Spindle</h2>"
   },
   {
     "id": "stirling-engine-mxz8t6i7",
