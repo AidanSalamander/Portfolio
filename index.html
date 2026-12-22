@@ -143,7 +143,7 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
   </section>
 
   <section class="section" id="photosSection">
-    <h2>Photos & videos</h2>
+    <h2>Photos & Videos</h2>
     <div class="photos" id="photos"></div>
   </section>
 
@@ -490,7 +490,7 @@ function openEditor(id) {
       <div><label>Date</label><input id="f-date" type="date"></div>
     </div>
 
-    <label>Photos & videos <span class="muted">(the first one is the cover)</span></label>
+    <label>Photos & Videos <span class="muted">(the first one is the cover)</span></label>
     <div class="thumbs" id="f-photos"></div>
     <span class="hint">You can pick several at once. Videos must be ${MAX_VIDEO_MB} MB or smaller. MP4 works best.</span>
 
@@ -735,7 +735,7 @@ async function uploadGallery(files) {
 }
 
 async function removeGallery(i) {
-  if (!requireToken() || !confirm("Remove this from your Photos & videos section?")) return;
+  if (!requireToken() || !confirm("Remove this from your Photos & Videos section?")) return;
   try {
     const { data } = await readJSON("data/site.json");
     const s = data || {};
