@@ -49,11 +49,17 @@
   {
     "id": "yo-yo-mass-manufacturing-mxz9mxhw",
     "title": "Yo-Yo Mass Manufacturing",
-    "category": "",
-    "date": "",
+    "category": "Manufacturing",
+    "date": "2023-12-22",
     "summary": "As part of Design and Manufacturing II, my team and I manufactured 100 yo-yos using injection molded and thermoformed parts using custom machined and 3D printed molds.",
-    "description": "",
-    "skills": [],
+    "description": "For this project, my lab team and I were tasked with designing and manufacturing 100 yo-yos, each consisting of two injection-molded parts, one thermoformed part, and a press-fit assembly. This challenge required us to navigate the entire manufacturing process, from initial design to high-volume production.\n\nWe began by brainstorming various themes, considering designs inspired by space, food, and other creative concepts. Ultimately, we settled on a nautical theme, designing our yo-yo to resemble a ship’s porthole. With the theme established, we determined which components to manufacture using injection molding and thermoforming. We chose to injection mold the main body and rim while thermoforming a dome-shaped plastic sheet to resemble a window. To assemble the parts, we designed a press-fit connection where the rim would securely snap over the main body.\n\nUsing Fusion 360, we developed a 3D model of the yo-yo and designed the necessary molds for production. We then used Fusion 360’s CAM software to generate toolpaths for CNC machining. Once our molds were fabricated, we began the injection molding and thermoforming processes.\n\nI took the lead on injection molding for my team, helping design molds, tune process parameters, and ensure that our manufacturing process was well-controlled. To verify part consistency, I determined our parts' Cp and Cpk values, which measure how closely the dimensions of our parts followed a normal distribution and how well they aligned with the target specifications. My most euphoric experience in the lab came when I watched the injection molder run in automatic mode—the culmination of a week-long effort to fine-tune injection pressure, material injection volume, and hold time. Over the semester, I gained a deep appreciation for high-volume manufacturing and its role in making products affordable and scalable.\n\nBy the end of the semester, my team and I successfully manufactured 100 fully assembled yo-yos. Through this project, I gained hands-on experience in CNC machining, injection molding, and process optimization. More importantly, it reinforced the importance of design for manufacturability.",
+    "skills": [
+      "Injection Molding",
+      "Thermoforming",
+      "CNC Mill",
+      "CAD",
+      "CAM"
+    ],
     "photos": [
       "images/projects/yo-yo-mass-manufacturing-mxz9mxhw/1-mxz9mxhw.jpg"
     ],
