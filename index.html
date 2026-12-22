@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfolio</title>
 <style>
-:root{--navy:#1b3a5c;--blue:#2e6fb0;--blue-d:#245a92;--teal:#2a9d8f;--green:#3fa876;--bg:#f1f4f7;--line:#dfe6ee;--muted:#6c7a89;--text:#22313f}
+:root{--navy:#1b3a5c;--blue:#2e6fb0;--blue-d:#245a92;--teal:#2a9d8f;--bg:#f1f4f7;--line:#dfe6ee;--muted:#6c7a89;--text:#22313f}
 *{box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
 body:not(.editing) .edit-only{display:none!important}
@@ -98,7 +98,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .x{position:absolute;top:8px;right:14px;border:0;background:none;font-size:30px;color:var(--muted);cursor:pointer;z-index:2}
 .actions{display:flex;gap:10px;align-items:center;margin-top:22px;flex-wrap:wrap}
 .chip{display:inline-block;background:#e7f0f8;color:#1f4f7a;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:90;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 
 /* Full-page project viewer */
@@ -113,7 +113,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Project carousel */
+/* Carousel */
 .car{position:relative;overflow:hidden;border-radius:8px;background:#101a24}
 .car-track{display:flex;transition:transform .35s ease}
 .car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 60px;box-sizing:border-box}
@@ -131,7 +131,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
 .car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
 
-/* Page content (shared by the viewer and the editor) */
+/* Page content (viewer and editor) */
 .body{font-size:1.02rem;color:var(--text)}
 .body p{margin:0 0 14px;line-height:1.7}
 .body h2{font-size:1.5rem;color:var(--navy);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #e3eef7;line-height:1.25}
@@ -142,8 +142,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .body hr{border:0;border-top:1px solid var(--line);margin:28px 0;clear:both}
 .body code{background:#eef3f7;padding:1px 6px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
 .body a{color:var(--blue)}
+.body::after{content:"";display:table;clear:both}
 
-/* Photos, videos, models, and files placed in the text */
 .rimg{position:relative;display:block;margin:18px auto;max-width:100%}
 .rimg img,.rimg video{width:100%;height:auto;display:block;border-radius:8px;background:#101a24}
 .rimg img{cursor:zoom-in}
@@ -151,25 +151,29 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rimg.wl{float:left;margin:6px 22px 12px 0}
 .rimg.wr{float:right;margin:6px 0 12px 22px}
 .rimg.moving{opacity:.45}
+
+/* 3D models */
 .rmodel .mv{position:relative;height:380px;background:#eef3f8;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .mv-stage{position:absolute;inset:0}
 .mv-stage canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
 .mv-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;padding:16px}
 .mv-reset{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-.body::after{content:"";display:table;clear:both}
 
-/* Documents (PDF and PowerPoint) */
-.rfile iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
-.rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 2px;font-size:.92rem;color:var(--navy)}
+/* PDFs and PowerPoint files */
+.rfile iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px;font-size:.92rem;color:var(--navy)}
 .rfile-bar a{color:var(--blue);font-weight:600;white-space:nowrap}
+.fs-btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.fs-btn:hover{background:var(--blue-d)}
 .rfile-box{background:#f5f8fb;border:1px solid var(--line);border-radius:8px;padding:28px 20px;text-align:center}
 .rfile-box .ico{font-size:2.2rem;line-height:1}
 .rfile-box strong{display:block;color:var(--navy);margin:8px 0 4px;word-break:break-word}
 .rfile-box a{color:var(--blue);font-weight:600}
 
-/* Resize handles (editor only) */
+/* Editor handles */
 #editor .rimg img{cursor:grab}
-#editor .rfile iframe,#editor .rfile a{pointer-events:none}
+#editor .rfile iframe{pointer-events:none}
+#editor .fs-btn{display:none}
 .rh{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);border-radius:2px;display:none;z-index:3;touch-action:none;box-sizing:border-box}
 .rimg.sel .rh{display:block}
 .rh.nw{left:-7px;top:-7px;cursor:nwse-resize}
@@ -198,7 +202,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 #editor{min-height:460px;outline:none}
 #editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, files, and 3D models.";color:#9aa8b6}
 
-/* Full-screen photo viewer */
+/* Lightbox (photos) */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
 .lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px}
@@ -212,6 +216,15 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .lb-btn.hidden{display:none}
 .lb-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
 .lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;background:rgba(0,0,0,.5);padding:4px 14px;border-radius:999px}
+
+/* Full-screen PDF */
+#pdfFs{position:fixed;inset:0;background:#1b2a3a;z-index:90;display:none;flex-direction:column}
+#pdfFs.open{display:flex}
+.fs-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--navy);color:#fff}
+.fs-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.fs-acts{display:flex;gap:8px;flex-shrink:0}
+.fs-acts a,.fs-acts button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:7px 12px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
+#pdfFsFrame{flex:1;width:100%;border:0;background:#fff}
 
 @media (max-width:600px){
   .row2{grid-template-columns:1fr}
@@ -231,7 +244,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .lb-next{right:6px}
   .rimg.wl,.rimg.wr{float:none!important;margin:18px auto!important;width:100%!important}
   .rmodel .mv{height:280px}
-  .rfile iframe{height:420px}
+  .rfile iframe{height:75vh}
+  .fs-name{max-width:45vw}
 }
 </style>
 </head>
@@ -312,7 +326,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
     <label>Short summary <span class="muted" style="font-weight:400">(shows under the carousel and on the project card)</span></label>
     <textarea id="f-sum" rows="2" maxlength="200"></textarea>
 
-    <label>Project page <span class="muted" style="font-weight:400">(this is your page, like a Word document)</span></label>
+    <label>Project page <span class="muted" style="font-weight:400">(works like a Word document)</span></label>
     <div class="ed-box">
       <div class="tb" id="tb">
         <select id="fmt" title="Text style">
@@ -321,53 +335,9 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
           <option value="h3">Subheading</option>
           <option value="blockquote">Quote</option>
         </select>
-        <select id="ffont" title="Font">
-          <option value="">Font</option>
-          <option value="Arial, Helvetica, sans-serif" style="font-family:Arial">Arial</option>
-          <option value="'Arial Black', Gadget, sans-serif" style="font-family:'Arial Black'">Arial Black</option>
-          <option value="'Book Antiqua', Palatino, serif" style="font-family:'Book Antiqua'">Book Antiqua</option>
-          <option value="'Calibri', Carlito, sans-serif" style="font-family:Calibri">Calibri</option>
-          <option value="Cambria, Georgia, serif" style="font-family:Cambria">Cambria</option>
-          <option value="Candara, Calibri, sans-serif" style="font-family:Candara">Candara</option>
-          <option value="'Century Gothic', Futura, sans-serif" style="font-family:'Century Gothic'">Century Gothic</option>
-          <option value="'Comic Sans MS', cursive" style="font-family:'Comic Sans MS'">Comic Sans MS</option>
-          <option value="Consolas, 'Courier New', monospace" style="font-family:Consolas">Consolas</option>
-          <option value="'Courier New', Courier, monospace" style="font-family:'Courier New'">Courier New</option>
-          <option value="Garamond, 'Times New Roman', serif" style="font-family:Garamond">Garamond</option>
-          <option value="Georgia, 'Times New Roman', serif" style="font-family:Georgia">Georgia</option>
-          <option value="Helvetica, Arial, sans-serif" style="font-family:Helvetica">Helvetica</option>
-          <option value="'Lucida Sans', 'Lucida Sans Unicode', sans-serif" style="font-family:'Lucida Sans'">Lucida Sans</option>
-          <option value="'Palatino Linotype', Palatino, serif" style="font-family:'Palatino Linotype'">Palatino</option>
-          <option value="'Segoe UI', Tahoma, sans-serif" style="font-family:'Segoe UI'">Segoe UI</option>
-          <option value="Tahoma, Geneva, sans-serif" style="font-family:Tahoma">Tahoma</option>
-          <option value="'Times New Roman', Times, serif" style="font-family:'Times New Roman'">Times New Roman</option>
-          <option value="'Trebuchet MS', Helvetica, sans-serif" style="font-family:'Trebuchet MS'">Trebuchet MS</option>
-          <option value="Verdana, Geneva, sans-serif" style="font-family:Verdana">Verdana</option>
-          <option value="system-ui, -apple-system, sans-serif">Default (system)</option>
-        </select>
-        <select id="fsize" title="Font size">
-          <option value="">Size</option>
-          <option value="8">8</option>
-          <option value="9">9</option>
-          <option value="10">10</option>
-          <option value="11">11</option>
-          <option value="12">12</option>
-          <option value="14">14</option>
-          <option value="16">16</option>
-          <option value="18">18</option>
-          <option value="20">20</option>
-          <option value="24">24</option>
-          <option value="28">28</option>
-          <option value="32">32</option>
-          <option value="36">36</option>
-        </select>
-        <select id="flh" title="Line spacing">
-          <option value="">Line spacing</option>
-          <option value="1">1.0</option>
-          <option value="1.15">1.15</option>
-          <option value="1.5">1.5</option>
-          <option value="2">2.0</option>
-        </select>
+        <select id="ffont" title="Font"></select>
+        <select id="fsize" title="Font size"></select>
+        <select id="flh" title="Line spacing"></select>
         <span class="sep"></span>
         <button type="button" data-cmd="bold"><b>B</b></button>
         <button type="button" data-cmd="italic"><i>I</i></button>
@@ -384,9 +354,9 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <button type="button" data-cmd="file">+ PDF / PowerPoint</button>
         <button type="button" data-cmd="model">+ 3D model</button>
         <span class="sep"></span>
-        <button type="button" data-cmd="wl" title="Select a photo first">Wrap text left</button>
-        <button type="button" data-cmd="wr" title="Select a photo first">Wrap text right</button>
-        <button type="button" data-cmd="wc" title="Select a photo first">Center</button>
+        <button type="button" data-cmd="wl">Wrap text left</button>
+        <button type="button" data-cmd="wr">Wrap text right</button>
+        <button type="button" data-cmd="wc">Center</button>
         <span class="sep"></span>
         <button type="button" data-cmd="undo">Undo</button>
         <button type="button" data-cmd="redo">Redo</button>
@@ -396,7 +366,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <div class="body" id="editor" contenteditable="true" spellcheck="true"></div>
       </div>
     </div>
-    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item. PDFs display on the page. PowerPoint files appear as a download.</span>
+    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item.</span>
 
     <label>Skills <span class="muted" style="font-weight:400">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -416,12 +386,25 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   </div>
 </div>
 
+<!-- Photo lightbox -->
 <div id="lightbox">
   <button class="lb-close" data-action="lb-close" aria-label="Close">×</button>
   <button class="lb-btn lb-prev" data-action="lb-prev" aria-label="Previous"></button>
   <div class="lb-stage" id="lbStage"></div>
   <button class="lb-btn lb-next" data-action="lb-next" aria-label="Next"></button>
   <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- Full-screen PDF -->
+<div id="pdfFs">
+  <div class="fs-top">
+    <span class="fs-name" id="pdfFsName"></span>
+    <div class="fs-acts">
+      <a id="pdfFsDl" href="#" download>Download</a>
+      <button type="button" data-action="pdf-close">Close ✕</button>
+    </div>
+  </div>
+  <iframe id="pdfFsFrame" title="PDF"></iframe>
 </div>
 
 <input type="file" id="inCover" accept="image/*" hidden>
@@ -435,27 +418,50 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <div class="toast hidden" id="toast"></div>
 
 <script>
-/* ===== Settings ===== */
+/* ============ Settings ============ */
 const REPO = { owner: "AidanSalamander", repo: "Portfolio", branch: "main" };
 const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
 const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
-const MAX_VIDEO_MB = 50;
-const MAX_MODEL_MB = 50;
-const MAX_FILE_MB = 25;
+const LIMITS = { videoMB: 50, modelMB: 50, fileMB: 25, resumeMB: 10 };
 const MAX_RETRIES = 5;
 
-/* ===== State ===== */
+const FONTS = [
+  ["Arial", "Arial, Helvetica, sans-serif"],
+  ["Arial Black", "'Arial Black', Gadget, sans-serif"],
+  ["Book Antiqua", "'Book Antiqua', Palatino, serif"],
+  ["Calibri", "Calibri, Carlito, sans-serif"],
+  ["Cambria", "Cambria, Georgia, serif"],
+  ["Candara", "Candara, Calibri, sans-serif"],
+  ["Century Gothic", "'Century Gothic', Futura, sans-serif"],
+  ["Comic Sans MS", "'Comic Sans MS', cursive"],
+  ["Consolas", "Consolas, 'Courier New', monospace"],
+  ["Courier New", "'Courier New', Courier, monospace"],
+  ["Garamond", "Garamond, 'Times New Roman', serif"],
+  ["Georgia", "Georgia, 'Times New Roman', serif"],
+  ["Helvetica", "Helvetica, Arial, sans-serif"],
+  ["Lucida Sans", "'Lucida Sans', 'Lucida Sans Unicode', sans-serif"],
+  ["Palatino", "'Palatino Linotype', Palatino, serif"],
+  ["Segoe UI", "'Segoe UI', Tahoma, sans-serif"],
+  ["Tahoma", "Tahoma, Geneva, sans-serif"],
+  ["Times New Roman", "'Times New Roman', Times, serif"],
+  ["Trebuchet MS", "'Trebuchet MS', Helvetica, sans-serif"],
+  ["Verdana", "Verdana, Geneva, sans-serif"]
+];
+const SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36];
+const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
+
+/* ============ State ============ */
 let site = {}, projects = [];
 let editingId = null;
 let viewImages = [], lbIndex = 0;
 let savedRange = null;
-const blobMap = new Map();      // temporary files: blob URL -> { blob, kind, ext, name }
+const blobMap = new Map();     // temporary files: blob URL -> { blob, kind, ext, name }
 const activeViewers = [];
-let drag = null;                // photo being resized
-let mvState = null;             // photo being moved
+let resizing = null;           // photo being resized
+let moving = null;             // photo being moved
 
-/* ===== Helpers ===== */
+/* ============ Helpers ============ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const slugify = s => String(s).toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -473,11 +479,10 @@ const inline = s => s
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
   .replace(/\*(.+?)\*/g, "<em>$1</em>")
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-
 const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
 const isVideo = src => VIDEO_RE.test(src || "");
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
-const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || "mp4").toLowerCase();
+const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
 const modelExt = name => String(name || "").split(".").pop().toLowerCase();
 
 function toast(msg, isError = false) {
@@ -497,7 +502,7 @@ function requireToken() {
 function openModal() { $("#modal").classList.add("open"); }
 function closeModal() { $("#modal").classList.remove("open"); $("#sheet").innerHTML = ""; }
 
-/* ===== GitHub helpers ===== */
+/* ============ GitHub ============ */
 async function gh(url, opt = {}) {
   const res = await fetch(url, {
     ...opt,
@@ -533,6 +538,7 @@ async function readJSON(path) {
   return { data: JSON.parse(text) };
 }
 
+// Saves a file, retrying when GitHub reports a conflict or is briefly busy
 async function putFile(path, bytes, message) {
   let lastErr;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
@@ -585,13 +591,13 @@ function shrink(file, max) {
   });
 }
 
-function checkVideo(f) {
-  if (f.size > MAX_VIDEO_MB * 1024 * 1024) {
-    throw new Error(`${f.name} is larger than ${MAX_VIDEO_MB} MB. Trim or compress it, or upload it to YouTube instead.`);
+function checkSize(f, limitMB, what) {
+  if (f.size > limitMB * 1024 * 1024) {
+    throw new Error(`${f.name} is larger than ${limitMB} MB. ${what}`);
   }
 }
 
-/* ===== Page content: HTML pieces ===== */
+/* ============ Page content HTML ============ */
 const sizeW = s => s === "medium" ? 70 : s === "small" ? 45 : 100;
 
 const imgFig = (src, w = 80) =>
@@ -609,19 +615,25 @@ const modelFig = (src, name, ext, w = 100) => `
     <figcaption>${esc(name)} · Drag to rotate · Scroll to zoom · <button class="mv-reset" data-action="mv-reset">Reset view</button></figcaption>
   </figure>`;
 
-// PDFs show inline with a download link. PowerPoint files show a download card.
+// PDFs show a large preview with a full-screen button. PowerPoint files show a download card.
 const fileFig = (src, name, ext, w = 100) => {
   if (ext === "pdf") return `
     <figure class="rimg rfile" style="width:${w}%" data-name="${esc(name)}">
       <iframe src="${esc(src)}" title="${esc(name)}"></iframe>
-      <div class="rfile-bar"><span>📄 ${esc(name)}</span><a href="${esc(src)}" download="${esc(name)}">Download PDF</a></div>
+      <div class="rfile-bar">
+        <span>📄 ${esc(name)}</span>
+        <span>
+          <button type="button" class="fs-btn" data-action="pdf-open" data-src="${esc(src)}" data-name="${esc(name)}">⛶ Full screen</button>
+          <a href="${esc(src)}" download="${esc(name)}">Download</a>
+        </span>
+      </div>
     </figure>`;
   return `
     <figure class="rimg rfile" style="width:${w}%" data-name="${esc(name)}">
       <div class="rfile-box">
         <div class="ico">📊</div>
         <strong>${esc(name)}</strong>
-        <div class="muted small" style="margin-bottom:8px">PowerPoint files can't be previewed in a browser. Visitors can download it.</div>
+        <div class="muted small" style="margin-bottom:8px">PowerPoint files can't be previewed in a browser. Export as PDF to show slides inline.</div>
         <a href="${esc(src)}" download="${esc(name)}">Download presentation</a>
       </div>
     </figure>`;
@@ -636,7 +648,7 @@ function mdToHTML(text) {
   }).join("");
 }
 
-// Returns a project's page as HTML. Older projects are converted here.
+// Returns a project's page as HTML. Older project formats are converted here.
 function legacyHTML(p) {
   if (typeof p.content === "string") return p.content;
   let h = "";
@@ -661,18 +673,17 @@ function legacyHTML(p) {
   return h;
 }
 
-// A clean copy of the editor's content, without editing handles
+// A clean copy of the editor content, without editing handles
 function cleanEditor() {
   const c = $("#editor").cloneNode(true);
-  c.querySelectorAll(".rh, .rdel").forEach(n => n.remove());
+  c.querySelectorAll(".rh, .rdel, .mk").forEach(n => n.remove());
   c.querySelectorAll(".sel, .moving").forEach(n => n.classList.remove("sel", "moving"));
   c.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
-  c.querySelectorAll(".mk").forEach(n => n.remove());
   c.querySelectorAll(".mv").forEach(m => { m.innerHTML = `<div class="mv-stage"></div><div class="mv-status">Loading 3D model…</div>`; });
   return c;
 }
 
-/* ===== Loading & rendering (portfolio page) ===== */
+/* ============ Portfolio page ============ */
 function applySite(d) { site = d || {}; render(); }
 function applyProjects(list) { projects = list || []; render(); }
 
@@ -755,6 +766,7 @@ function renderResume() {
     box.innerHTML = `
       <iframe class="pdf" src="${esc(site.resume)}?v=${VER}" title="Resume"></iframe>
       <p style="margin:10px 0 0">
+        <button class="btn ghost small" style="margin-right:10px" data-action="pdf-open" data-src="${esc(site.resume)}" data-name="Resume.pdf">⛶ Full screen</button>
         <a href="${esc(site.resume)}" download>Download PDF</a>
         <button class="btn ghost small edit-only" style="margin-left:10px" data-action="resume">Replace PDF</button>
       </p>`;
@@ -790,7 +802,7 @@ function renderAbout() {
   $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
 }
 
-/* ===== Full-screen photo viewer ===== */
+/* ============ Lightbox (photos) ============ */
 function openLightbox(idx) {
   if (idx < 0) return;
   lbIndex = idx;
@@ -814,7 +826,20 @@ function drawLightbox() {
   $("#lbCount").textContent = `${lbIndex + 1} of ${viewImages.length}`;
 }
 
-/* ===== 3D model viewer (files in /vendor) ===== */
+/* ============ Full-screen PDF ============ */
+function openPdfFs(src, name) {
+  $("#pdfFsFrame").src = src;
+  $("#pdfFsName").textContent = name;
+  $("#pdfFsDl").href = src;
+  $("#pdfFsDl").setAttribute("download", name);
+  $("#pdfFs").classList.add("open");
+}
+function closePdfFs() {
+  $("#pdfFs").classList.remove("open");
+  $("#pdfFsFrame").src = "about:blank";
+}
+
+/* ============ 3D model viewer (files in /vendor) ============ */
 const scriptCache = {};
 function loadScript(src) {
   if (!scriptCache[src]) {
@@ -942,7 +967,7 @@ function initModelViewers(root) {
 
 window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
-/* ===== Project carousel (two per page) ===== */
+/* ============ Carousel ============ */
 function carouselHTML(items) {
   if (!items.length) return "";
   const pages = [];
@@ -981,7 +1006,7 @@ function carStep(car, dir) {
   if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
 }
 
-/* ===== Full-page project viewer ===== */
+/* ============ Project viewer ============ */
 function openView(p, preview = false) {
   if (!p) return;
   const html = legacyHTML(p);
@@ -991,7 +1016,6 @@ function openView(p, preview = false) {
   const items = [...tmp.querySelectorAll("img, video")]
     .filter(el => el.getAttribute("src"))
     .map(el => ({ video: el.tagName === "VIDEO", src: el.getAttribute("src") }));
-
   viewImages = [...new Set(items.filter(i => !i.video).map(i => i.src))];
 
   const v = $("#viewPage");
@@ -1011,7 +1035,6 @@ function openView(p, preview = false) {
       <div class="body">${html}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
-      ${(p.files || []).map(f => `<p class="plink"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("")}
     </article>`;
   v.classList.add("open");
   v.scrollTop = 0;
@@ -1025,7 +1048,7 @@ function closeView() {
   activeViewers.length = 0;
 }
 
-/* ===== Full-page editor ===== */
+/* ============ Project editor ============ */
 function openEditor(id) {
   if (!requireToken()) return;
   editingId = id;
@@ -1056,10 +1079,9 @@ function closeEditor() {
   savedRange = null;
 }
 
-// Adds resize handles to every photo, video, document, and 3D model in the editor
+// Adds resize handles and a remove button to each photo, document, and model
 function decorate() {
-  const ed = $("#editor");
-  ed.querySelectorAll(".rimg").forEach(f => {
+  $("#editor").querySelectorAll(".rimg").forEach(f => {
     f.contentEditable = "false";
     if (!f.querySelector(".rh")) {
       const handles = ["nw", "ne", "sw", "se", "w", "e"]
@@ -1067,7 +1089,7 @@ function decorate() {
       f.insertAdjacentHTML("beforeend", handles + `<span class="rdel" title="Remove">×</span>`);
     }
   });
-  ed.querySelectorAll(".mv-status").forEach(s => s.textContent = "3D model · drag to rotate on your live page");
+  $("#editor").querySelectorAll(".mv-status").forEach(s => s.textContent = "3D model · drag to rotate on your live page");
 }
 
 function restoreSel() {
@@ -1123,14 +1145,13 @@ function addLink() {
   else exec("createLink", url);
 }
 
-// Font family or size: wraps each selected piece of text in a styled span
+// Font or size: wraps each selected piece of text in a styled span
 function styleText(css) {
   restoreSel();
   const s = getSelection();
   if (!s.rangeCount || s.isCollapsed) return toast("Select some text first, then choose a font or size.", true);
   const r = s.getRangeAt(0).cloneRange();
-  const ed = $("#editor");
-  const walker = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT);
+  const walker = document.createTreeWalker($("#editor"), NodeFilter.SHOW_TEXT);
   const targets = [];
   let n;
   while ((n = walker.nextNode())) {
@@ -1156,7 +1177,6 @@ function styleText(css) {
     if (!first) first = span;
     last = span;
   }
-
   const nr = document.createRange();
   nr.setStartBefore(first);
   nr.setEndAfter(last);
@@ -1165,7 +1185,7 @@ function styleText(css) {
   rememberSel();
 }
 
-// Line spacing: sets the spacing on each paragraph, list, or heading that the selection touches
+// Line spacing for each paragraph, list, or heading the selection touches
 function styleBlocks(value) {
   restoreSel();
   const s = getSelection();
@@ -1180,17 +1200,22 @@ function styleBlocks(value) {
       d.appendChild(child);
     }
   }
-
   let count = 0;
   for (const child of [...ed.children]) {
     if (child.classList.contains("rimg")) continue;
-    if (r.intersectsNode(child)) {
-      child.style.lineHeight = value;
-      count++;
-    }
+    if (r.intersectsNode(child)) { child.style.lineHeight = value; count++; }
   }
   if (!count) toast("Click inside a paragraph first.", true);
   rememberSel();
+}
+
+// Wraps text around the selected item, or centers it
+function setWrap(mode) {
+  const f = $("#editor").querySelector(".rimg.sel");
+  if (!f) return toast("Click a photo or document first, then choose how text should sit around it.", true);
+  f.classList.remove("wl", "wr");
+  if (mode) f.classList.add(mode);
+  if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
 }
 
 const CMDS = {
@@ -1214,16 +1239,29 @@ const CMDS = {
   model: () => $("#inEdModel").click()
 };
 
-// Wrap text around the selected item, or center it
-function setWrap(mode) {
-  const f = $("#editor").querySelector(".rimg.sel");
-  if (!f) return toast("Click a photo or document first, then choose how text should sit around it.", true);
-  f.classList.remove("wl", "wr");
-  if (mode) f.classList.add(mode);
-  if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
+// Returns every temporary (blob:) address used in the content
+function tempUrls(root) {
+  const out = new Set();
+  root.querySelectorAll("*").forEach(el => ["src", "data-src", "href"].forEach(a => {
+    const v = el.getAttribute(a);
+    if (v && v.startsWith("blob:")) out.add(v);
+  }));
+  return [...out];
 }
 
-// Builds the page from the editor, uploads any new files, and saves
+function replaceUrl(root, from, to) {
+  root.querySelectorAll("*").forEach(el => ["src", "data-src", "href"].forEach(a => {
+    if (el.getAttribute(a) === from) el.setAttribute(a, to);
+  }));
+}
+
+function repoPathFor(entry, id, n, ts) {
+  if (entry.kind === "image") return `images/projects/${id}/${n}-${ts}.jpg`;
+  if (entry.kind === "video") return `media/projects/${id}/${n}-${ts}.${entry.ext}`;
+  if (entry.kind === "file") return `files/projects/${id}/${n}-${ts}-${safeName(entry.name)}`;
+  return `models/projects/${id}/${ts}-${safeName(entry.name)}`;
+}
+
 async function saveProject() {
   if (!requireToken()) return;
   const title = $("#f-title").value.trim();
@@ -1235,28 +1273,16 @@ async function saveProject() {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
-    const attrs = el => ["src", "data-src", "href"].filter(a => el.hasAttribute(a));
 
-    const urls = new Set();
-    clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
-      const v = el.getAttribute(a);
-      if (v && v.startsWith("blob:")) urls.add(v);
-    }));
-
-    let n = 0;
-    for (const url of urls) {
-      const entry = blobMap.get(url);
+    // Upload new files, then point the page at their repo paths
+    const urls = tempUrls(clone);
+    for (let n = 1; n <= urls.length; n++) {
+      const entry = blobMap.get(urls[n - 1]);
       if (!entry) continue;
-      n++;
-      btn.textContent = `Uploading ${n} of ${urls.size}…`;
-      const path = entry.kind === "image" ? `images/projects/${id}/${n}-${ts}.jpg`
-        : entry.kind === "video" ? `media/projects/${id}/${n}-${ts}.${entry.ext}`
-        : entry.kind === "file" ? `files/projects/${id}/${n}-${ts}-${safeName(entry.name)}`
-        : `models/projects/${id}/${ts}-${safeName(entry.name)}`;
+      btn.textContent = `Uploading ${n} of ${urls.length}…`;
+      const path = repoPathFor(entry, id, n, ts);
       await putFile(path, await bytesOf(entry.blob), `Add ${entry.kind} to ${title}`);
-      clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
-        if (el.getAttribute(a) === url) el.setAttribute(a, path);
-      }));
+      replaceUrl(clone, urls[n - 1], path);
       await sleep(800);
     }
 
@@ -1264,7 +1290,6 @@ async function saveProject() {
     const { data } = await readJSON("data/projects.json");
     const list = data || [];
     const old = list.find(p => p.id === id) || {};
-    const photos = [...clone.querySelectorAll("img, video")].map(el => el.getAttribute("src")).filter(Boolean);
     const record = {
       id,
       title,
@@ -1277,13 +1302,14 @@ async function saveProject() {
       tags: old.tags || [],
       teammates: old.teammates || [],
       status: $("#f-status").value,
-      photos,
+      photos: [...clone.querySelectorAll("img, video")].map(el => el.getAttribute("src")).filter(Boolean),
       content: clone.innerHTML
     };
     const idx = list.findIndex(p => p.id === id);
     if (idx >= 0) list[idx] = record; else list.push(record);
     await saveJSON("data/projects.json", list, `Save project: ${title}`);
 
+    editingId = id;
     applyProjects(list);
     closeEditor();
     toast(record.status === "published"
@@ -1307,7 +1333,6 @@ function parseLinks(text) {
 }
 
 function previewProject() {
-  const clone = cleanEditor();
   openView({
     id: "preview",
     title: $("#f-title").value.trim() || "Untitled project",
@@ -1316,8 +1341,7 @@ function previewProject() {
     summary: $("#f-sum").value.trim(),
     skills: splitList($("#f-skills").value),
     links: parseLinks($("#f-links").value),
-    files: [],
-    content: clone.innerHTML
+    content: cleanEditor().innerHTML
   }, true);
 }
 
@@ -1337,7 +1361,191 @@ async function deleteProject() {
   }
 }
 
-/* ===== Intro editor ===== */
+/* ============ Editor setup ============ */
+function buildToolbarOptions() {
+  $("#ffont").innerHTML = `<option value="">Font</option>` +
+    FONTS.map(([name, css]) => `<option value="${esc(css)}">${esc(name)}</option>`).join("");
+  $("#fsize").innerHTML = `<option value="">Size</option>` +
+    SIZES.map(s => `<option value="${s}">${s}</option>`).join("");
+  $("#flh").innerHTML = `<option value="">Line spacing</option>` +
+    SPACING.map(([v, label]) => `<option value="${v}">${label}</option>`).join("");
+}
+
+// Moves a photo or document to the spot under the pointer
+function dropAt(f, x, y) {
+  let range = null;
+  if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
+  else if (document.caretPositionFromPoint) {
+    const pos = document.caretPositionFromPoint(x, y);
+    if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); }
+  }
+  const ed = $("#editor");
+  if (!range || !ed.contains(range.startContainer) || f.contains(range.startContainer)) return;
+  const marker = document.createElement("span");
+  marker.className = "mk";
+  range.collapse(true);
+  range.insertNode(marker);
+  f.remove();
+  marker.parentNode.insertBefore(f, marker);
+  marker.remove();
+  decorate();
+}
+
+function wireEditor() {
+  const ed = $("#editor");
+
+  $("#tb").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
+  $("#tb").addEventListener("click", e => {
+    const b = e.target.closest("[data-cmd]");
+    if (b && CMDS[b.dataset.cmd]) CMDS[b.dataset.cmd]();
+  });
+  $("#fmt").addEventListener("change", e => { exec("formatBlock", e.target.value); e.target.value = "p"; });
+  $("#ffont").addEventListener("change", e => { if (e.target.value) styleText(`font-family:${e.target.value}`); e.target.value = ""; });
+  $("#fsize").addEventListener("change", e => { if (e.target.value) styleText(`font-size:${e.target.value}pt`); e.target.value = ""; });
+  $("#flh").addEventListener("change", e => { if (e.target.value) styleBlocks(e.target.value); e.target.value = ""; });
+
+  document.addEventListener("selectionchange", () => {
+    const s = getSelection();
+    if (s.rangeCount && ed.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
+  });
+
+  // Paste as plain text so web formatting doesn't break the layout
+  ed.addEventListener("paste", e => {
+    e.preventDefault();
+    document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
+  });
+  ed.addEventListener("dragstart", e => e.preventDefault());
+
+  ed.addEventListener("pointerdown", e => {
+    const h = e.target.closest(".rh");
+    if (h) {
+      e.preventDefault();
+      const f = h.closest(".rimg");
+      resizing = { f, dir: Number(h.dataset.dir), x0: e.clientX, w0: f.getBoundingClientRect().width };
+      return;
+    }
+    const d = e.target.closest(".rdel");
+    if (d) { e.preventDefault(); d.closest(".rimg").remove(); return; }
+
+    ed.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
+    const f = e.target.closest(".rimg");
+    if (f) {
+      f.classList.add("sel");
+      e.preventDefault();
+      moving = { f, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false };
+    }
+  });
+
+  document.addEventListener("pointermove", e => {
+    if (resizing) {
+      const W = ed.clientWidth;
+      const w = Math.max(60, Math.min(W, resizing.w0 + resizing.dir * (e.clientX - resizing.x0)));
+      resizing.f.style.width = (w / W * 100).toFixed(1) + "%";
+      return;
+    }
+    if (moving) {
+      moving.x = e.clientX;
+      moving.y = e.clientY;
+      if (!moving.active && Math.hypot(e.clientX - moving.x0, e.clientY - moving.y0) > 6) {
+        moving.active = true;
+        moving.f.classList.add("moving");
+      }
+    }
+  });
+
+  document.addEventListener("pointerup", () => {
+    resizing = null;
+    if (moving) {
+      const m = moving;
+      moving = null;
+      m.f.classList.remove("moving");
+      if (m.active) dropAt(m.f, m.x, m.y);
+    }
+  });
+  document.addEventListener("pointercancel", () => {
+    resizing = null;
+    if (moving) { moving.f.classList.remove("moving"); moving = null; }
+  });
+
+  document.addEventListener("pointerdown", e => {
+    if (!e.target.closest("#editor, #tb")) ed.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
+  });
+
+  ed.addEventListener("keydown", e => {
+    if (e.key === "Backspace" || e.key === "Delete") {
+      const f = ed.querySelector(".rimg.sel");
+      if (f) { e.preventDefault(); f.remove(); }
+    }
+  });
+
+  // Files chosen from the toolbar
+  const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
+    const files = [...e.target.files];
+    e.target.value = "";
+    if (files.length) fn(files);
+  });
+
+  onFile("inEdPhoto", async files => {
+    for (const f of files) {
+      try {
+        const blob = await shrink(f, 1800);
+        const url = URL.createObjectURL(blob);
+        blobMap.set(url, { blob, kind: "image" });
+        insertHTML(imgFig(url, 60) + "<p><br></p>");
+      } catch (err) { toast(err.message, true); }
+    }
+  });
+
+  onFile("inEdVideo", files => {
+    for (const f of files) {
+      try {
+        checkSize(f, LIMITS.videoMB, "Trim or compress it, or upload it to YouTube instead.");
+        const url = URL.createObjectURL(f);
+        const ext = extOf(f.name) || "mp4";
+        blobMap.set(url, { blob: f, kind: "video", ext });
+        insertHTML(vidFig(url, 60) + "<p><br></p>");
+      } catch (err) { toast(err.message, true); }
+    }
+  });
+
+  onFile("inEdFile", files => {
+    for (const f of files) {
+      const ext = extOf(f.name);
+      if (!["pdf", "pptx", "ppt"].includes(ext)) {
+        toast(`${f.name} isn't supported. Use PDF or PowerPoint.`, true);
+        continue;
+      }
+      try {
+        checkSize(f, LIMITS.fileMB, "Export a smaller PDF, or compress the file.");
+      } catch (err) { toast(err.message, true); continue; }
+      const url = URL.createObjectURL(f);
+      blobMap.set(url, { blob: f, kind: "file", name: f.name, ext });
+      insertHTML(fileFig(url, f.name, ext, 100) + "<p><br></p>");
+    }
+  });
+
+  onFile("inEdModel", files => {
+    for (const f of files) {
+      const ext = extOf(f.name);
+      if (["sldprt", "sldasm", "ipt", "f3d", "x_t"].includes(ext)) {
+        toast(`${f.name} can't be shown in a browser. In SolidWorks, choose File → Save As, pick STEP or STL, then upload that file.`, true);
+        continue;
+      }
+      if (!["stl", "step", "stp"].includes(ext)) {
+        toast(`${f.name} isn't a supported 3D file. Use STL or STEP.`, true);
+        continue;
+      }
+      try {
+        checkSize(f, LIMITS.modelMB, "Export a lighter STL.");
+      } catch (err) { toast(err.message, true); continue; }
+      const url = URL.createObjectURL(f);
+      blobMap.set(url, { blob: f, kind: "model", name: f.name });
+      insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
+    }
+  });
+}
+
+/* ============ Intro editor ============ */
 function openIntroEditor() {
   if (!requireToken()) return;
   $("#sheet").innerHTML = `
@@ -1398,7 +1606,7 @@ async function saveIntro() {
   }
 }
 
-/* ===== Uploads: cover, headshot, gallery, resume ===== */
+/* ============ Uploads: cover, headshot, gallery, resume ============ */
 async function uploadImage(kind, file) {
   if (!requireToken()) return;
   const cfg = kind === "banner"
@@ -1428,8 +1636,8 @@ async function uploadGallery(files) {
       const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       toast(`Uploading ${n + 1} of ${files.length}: ${f.name}`);
       if (isVideoFile(f)) {
-        checkVideo(f);
-        const path = `media/gallery/${stamp}.${extOf(f.name)}`;
+        checkSize(f, LIMITS.videoMB, "Trim or compress it, or upload it to YouTube instead.");
+        const path = `media/gallery/${stamp}.${extOf(f.name) || "mp4"}`;
         await putFile(path, await bytesOf(f), "Add video");
         added.push(path);
       } else {
@@ -1468,7 +1676,7 @@ async function uploadResume(file) {
   if (!requireToken()) return;
   const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
   if (!isPdf) return toast("The resume must be a PDF file.", true);
-  if (file.size > 10 * 1024 * 1024) return toast("The resume must be under 10 MB.", true);
+  if (file.size > LIMITS.resumeMB * 1024 * 1024) return toast(`The resume must be under ${LIMITS.resumeMB} MB.`, true);
   try {
     toast("Uploading resume…");
     await putFile("files/resume.pdf", await bytesOf(file), "Update resume");
@@ -1483,7 +1691,7 @@ async function uploadResume(file) {
   }
 }
 
-/* ===== Sign in / out ===== */
+/* ============ Sign in / out ============ */
 async function signIn() {
   const t = prompt("Paste your GitHub token (it starts with github_pat_).\nThis stays only in this browser.");
   if (!t) return;
@@ -1507,10 +1715,15 @@ function signOut() {
 
 function pick(id) { if (requireToken()) $("#" + id).click(); }
 
-/* ===== Click handling ===== */
-document.addEventListener("click", async e => {
+/* ============ Clicks ============ */
+document.addEventListener("click", e => {
   if (e.target.id === "modal") return closeModal();
   if (e.target.id === "lightbox") return closeLightbox();
+
+  // Any photo on a project page opens full screen
+  const pageImg = e.target.closest("#viewPage .car img, #viewPage .body img");
+  if (pageImg) return openLightbox(viewImages.indexOf(pageImg.getAttribute("src")));
+
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const a = el.dataset.action, id = el.dataset.id, i = Number(el.dataset.i);
@@ -1521,6 +1734,8 @@ document.addEventListener("click", async e => {
     case "edit": closeView(); return openEditor(id);
     case "car": return carStep(el.closest(".car"), Number(el.dataset.dir));
     case "mv-reset": return el.closest(".rmodel")?.querySelector(".mv")?.__reset?.();
+    case "pdf-open": return openPdfFs(el.dataset.src, el.dataset.name || "Document.pdf");
+    case "pdf-close": return closePdfFs();
     case "lb-prev": return lbStep(-1);
     case "lb-next": return lbStep(1);
     case "lb-close": return closeLightbox();
@@ -1541,233 +1756,35 @@ document.addEventListener("click", async e => {
   }
 });
 
-// Clicking any photo on a project page (carousel or text) opens it full screen
-$("#viewPage").addEventListener("click", e => {
-  const img = e.target.closest("img");
-  if (!img) return;
-  openLightbox(viewImages.indexOf(img.getAttribute("src")));
-});
-
-/* ===== Editor setup ===== */
-const edEl = $("#editor");
-
-// Toolbar buttons keep the cursor in the editor
-$("#tb").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
-$("#tb").addEventListener("click", e => {
-  const b = e.target.closest("[data-cmd]");
-  if (b && CMDS[b.dataset.cmd]) CMDS[b.dataset.cmd]();
-});
-$("#fmt").addEventListener("change", e => {
-  exec("formatBlock", e.target.value);
-  e.target.value = "p";
-});
-
-$("#ffont").addEventListener("change", e => {
-  if (e.target.value) styleText(`font-family:${e.target.value}`);
-  e.target.value = "";
-});
-$("#fsize").addEventListener("change", e => {
-  if (e.target.value) styleText(`font-size:${e.target.value}pt`);
-  e.target.value = "";
-});
-$("#flh").addEventListener("change", e => {
-  if (e.target.value) styleBlocks(e.target.value);
-  e.target.value = "";
-});
-
-document.addEventListener("selectionchange", () => {
-  const s = getSelection();
-  if (s.rangeCount && edEl.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
-});
-
-// Paste as plain text so web formatting doesn't break the layout
-edEl.addEventListener("paste", e => {
-  e.preventDefault();
-  document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
-});
-edEl.addEventListener("dragstart", e => e.preventDefault());
-
-// Select, resize, remove, and start moving photos and documents
-edEl.addEventListener("pointerdown", e => {
-  const h = e.target.closest(".rh");
-  if (h) {
-    e.preventDefault();
-    const f = h.closest(".rimg");
-    drag = { f, dir: Number(h.dataset.dir), x0: e.clientX, w0: f.getBoundingClientRect().width };
-    return;
-  }
-  const d = e.target.closest(".rdel");
-  if (d) {
-    e.preventDefault();
-    d.closest(".rimg").remove();
-    return;
-  }
-  edEl.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
-  const f = e.target.closest(".rimg");
-  if (f) {
-    f.classList.add("sel");
-    if (e.target.tagName === "IMG" || f.classList.contains("rfile")) {
-      e.preventDefault();
-      mvState = { f, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moving: false };
-    }
-  }
-});
-
-document.addEventListener("pointermove", e => {
-  if (drag) {
-    const W = edEl.clientWidth;
-    let w = drag.w0 + drag.dir * (e.clientX - drag.x0);
-    w = Math.max(60, Math.min(W, w));
-    drag.f.style.width = (w / W * 100).toFixed(1) + "%";
-    return;
-  }
-  if (mvState) {
-    mvState.x = e.clientX;
-    mvState.y = e.clientY;
-    if (!mvState.moving && Math.hypot(e.clientX - mvState.x0, e.clientY - mvState.y0) > 6) {
-      mvState.moving = true;
-      mvState.f.classList.add("moving");
-    }
-  }
-});
-
-document.addEventListener("pointerup", () => {
-  drag = null;
-  if (mvState) {
-    const s = mvState;
-    mvState = null;
-    if (s.moving) {
-      s.f.classList.remove("moving");
-      dropPhoto(s.f, s.x, s.y);
-    }
-  }
-});
-document.addEventListener("pointercancel", () => {
-  drag = null;
-  if (mvState) { mvState.f.classList.remove("moving"); mvState = null; }
-});
-
-function dropPhoto(f, x, y) {
-  let range = null;
-  if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
-  else if (document.caretPositionFromPoint) {
-    const pos = document.caretPositionFromPoint(x, y);
-    if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); }
-  }
-  if (!range || !edEl.contains(range.startContainer) || f.contains(range.startContainer)) return;
-
-  const marker = document.createElement("span");
-  marker.className = "mk";
-  range.collapse(true);
-  range.insertNode(marker);
-  f.remove();
-  marker.parentNode.insertBefore(f, marker);
-  marker.remove();
-  decorate();
-}
-
-document.addEventListener("pointerdown", e => {
-  if (!e.target.closest("#editor, #tb")) edEl.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
-});
-
-edEl.addEventListener("keydown", e => {
-  if (e.key === "Backspace" || e.key === "Delete") {
-    const f = edEl.querySelector(".rimg.sel");
-    if (f) { e.preventDefault(); f.remove(); }
-  }
-});
-
-const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
-  const files = [...e.target.files];
-  e.target.value = "";
-  if (files.length) fn(files);
-});
-
-onFile("inCover", ([f]) => uploadImage("banner", f));
-onFile("inAvatar", ([f]) => uploadImage("avatar", f));
-onFile("inResume", ([f]) => uploadResume(f));
-onFile("inGallery", files => uploadGallery(files));
-
-onFile("inEdPhoto", async files => {
-  for (const f of files) {
-    try {
-      const blob = await shrink(f, 1800);
-      const url = URL.createObjectURL(blob);
-      blobMap.set(url, { blob, kind: "image" });
-      insertHTML(imgFig(url, 60) + "<p><br></p>");
-    } catch (err) {
-      toast(err.message, true);
-    }
-  }
-});
-
-onFile("inEdVideo", files => {
-  for (const f of files) {
-    try {
-      checkVideo(f);
-      const url = URL.createObjectURL(f);
-      blobMap.set(url, { blob: f, kind: "video", ext: extOf(f.name) });
-      insertHTML(vidFig(url, 60) + "<p><br></p>");
-    } catch (err) {
-      toast(err.message, true);
-    }
-  }
-});
-
-onFile("inEdFile", files => {
-  for (const f of files) {
-    const ext = extOf(f.name);
-    if (!["pdf", "pptx", "ppt"].includes(ext)) {
-      toast(`${f.name} isn't supported. Use PDF or PowerPoint (.pptx).`, true);
-      continue;
-    }
-    if (f.size > MAX_FILE_MB * 1024 * 1024) {
-      toast(`${f.name} is larger than ${MAX_FILE_MB} MB. Export a smaller PDF, or compress the file.`, true);
-      continue;
-    }
-    const url = URL.createObjectURL(f);
-    blobMap.set(url, { blob: f, kind: "file", name: f.name, ext });
-    insertHTML(fileFig(url, f.name, ext, 100) + "<p><br></p>");
-  }
-});
-
-onFile("inEdModel", files => {
-  for (const f of files) {
-    const ext = extOf(f.name);
-    if (["sldprt", "sldasm", "ipt", "f3d", "x_t"].includes(ext)) {
-      toast(`${f.name} can't be shown in a browser. In SolidWorks, choose File → Save As, pick STEP or STL, then upload that file.`, true);
-      continue;
-    }
-    if (!["stl", "step", "stp"].includes(ext)) {
-      toast(`${f.name} isn't a supported 3D file. Use STL or STEP.`, true);
-      continue;
-    }
-    if (f.size > MAX_MODEL_MB * 1024 * 1024) {
-      toast(`${f.name} is larger than ${MAX_MODEL_MB} MB. Export a lighter STL.`, true);
-      continue;
-    }
-    const url = URL.createObjectURL(f);
-    blobMap.set(url, { blob: f, kind: "model", name: f.name });
-    insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
-  }
-});
-
 document.addEventListener("keydown", e => {
+  if ($("#pdfFs").classList.contains("open")) { if (e.key === "Escape") closePdfFs(); return; }
   if ($("#lightbox").classList.contains("open")) {
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowRight") lbStep(1);
     if (e.key === "ArrowLeft") lbStep(-1);
     return;
   }
-  if ($("#viewPage").classList.contains("open")) {
-    if (e.key === "Escape") closeView();
-    return;
-  }
+  if ($("#viewPage").classList.contains("open")) { if (e.key === "Escape") closeView(); return; }
   if (e.key === "Escape") closeModal();
 });
 
-/* ===== Start ===== */
+/* ============ Start ============ */
+function wireUploads() {
+  const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
+    const files = [...e.target.files];
+    e.target.value = "";
+    if (files.length) fn(files);
+  });
+  onFile("inCover", ([f]) => uploadImage("banner", f));
+  onFile("inAvatar", ([f]) => uploadImage("avatar", f));
+  onFile("inResume", ([f]) => uploadResume(f));
+  onFile("inGallery", files => uploadGallery(files));
+}
+
 async function start() {
+  buildToolbarOptions();
+  wireEditor();
+  wireUploads();
   try {
     const get = async p => {
       const r = await fetch(`${p}?v=${Date.now()}`);
