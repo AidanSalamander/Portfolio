@@ -80,9 +80,11 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
 .footer button{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline}
 
+/* Pop-up windows */
 .modal{position:fixed;inset:0;background:rgba(15,30,50,.6);display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:40px 16px;z-index:50}
 .modal.open{display:flex}
 .sheet{background:#fff;border-radius:10px;width:100%;max-width:720px;padding:26px;position:relative}
+.sheet.wide{max-width:1000px;padding:30px 34px}
 .sheet h2{color:var(--navy);margin:0 0 6px;font-size:1.3rem}
 .sheet label{display:block;font-weight:600;color:var(--navy);margin:14px 0 6px;font-size:.92rem}
 .sheet input,.sheet textarea,.sheet select{width:100%;font:inherit;padding:10px 12px;border:1px solid #c9d6e2;border-radius:7px;background:#fff;color:var(--text)}
@@ -99,31 +101,51 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 .grow{flex:1}
 .chip{display:inline-block;background:#e7f0f8;color:#1f4f7a;border-radius:999px;padding:3px 10px;font-size:.8rem;margin:0 6px 6px 0}
 .sum{font-size:1.02rem;color:#44556a}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:90;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 .hint{font-weight:400;color:var(--muted);font-size:.82rem;display:block;margin-top:4px}
 
 /* Photo carousel: two tiles at a time, arrows on the sides */
 .car{position:relative;overflow:hidden;border-radius:8px;background:#101a24;margin-top:14px}
 .car-track{display:flex;transition:transform .35s ease}
-.car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 56px;box-sizing:border-box}
+.car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 70px;box-sizing:border-box}
 .car-tile{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden;min-width:0}
+.car-tile.zoomable{cursor:zoom-in}
 .car-tile.empty{background:transparent}
 .car-tile img,.car-tile video{width:100%;height:100%;object-fit:contain;display:block}
-.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:1.6rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:grid;place-items:center;padding:0}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:grid;place-items:center;padding:0}
 .car-arrow:hover{background:#fff}
-.car-arrow.prev{left:8px}
-.car-arrow.next{right:8px}
+.car-arrow.prev{left:12px}
+.car-arrow.next{right:12px}
 .car-arrow:disabled{opacity:.3;cursor:default}
-.car-count{text-align:center;font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
+
+/* Full-screen viewer (one photo at a time) */
+#lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+#lightbox.open{display:flex}
+.lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px 50px}
+.lb-stage img,.lb-stage video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);font-size:2.2rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.lb-btn:hover{background:#fff}
+.lb-prev{left:14px}
+.lb-next{right:14px}
+.lb-btn.hidden{display:none}
+.lb-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
+.lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;background:rgba(0,0,0,.5);padding:4px 14px;border-radius:999px}
 
 @media (max-width:600px){
   .row2{grid-template-columns:1fr}
   .who h1{font-size:1.5rem}
   .avatar{width:96px;height:96px}
   .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
-  .car-page{padding:10px 44px;gap:6px}
-  .car-arrow{width:34px;height:34px;font-size:1.3rem}
+  .sheet.wide{padding:22px 16px}
+  .car-page{padding:14px 48px;gap:8px}
+  .car-arrow{width:36px;height:36px;font-size:1.4rem}
+  .lb-stage{padding:50px 10px}
+  .lb-btn{width:44px;height:44px;font-size:1.8rem}
+  .lb-prev{left:6px}
+  .lb-next{right:6px}
 }
 </style>
 </head>
@@ -178,6 +200,14 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
+<div id="lightbox">
+  <button class="lb-close" data-action="lb-close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" data-action="lb-prev" aria-label="Previous">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-btn lb-next" data-action="lb-next" aria-label="Next">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
 <input type="file" id="inCover" accept="image/*" hidden>
 <input type="file" id="inAvatar" accept="image/*" hidden>
 <input type="file" id="inResume" accept="application/pdf,.pdf" hidden>
@@ -197,7 +227,9 @@ const MAX_RETRIES = 5;
 /* ===== State ===== */
 let site = {}, projects = [];
 let editingId = null;
-let draftPhotos = [];   // [{ src, blob?, ext?, isVideo? }]
+let draftPhotos = [];     // [{ src, blob?, ext?, isVideo? }]
+let viewPhotos = [];      // photos of the project currently open
+let lbIndex = 0;          // which photo the full-screen viewer shows
 
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
@@ -217,7 +249,6 @@ const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
 const isVideo = src => VIDEO_RE.test(src || "");
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
 
-// Shows a photo or video for cards, the Photos section, and the editor
 function media(src) {
   if (!src) return "";
   if (isVideo(src)) return `<video src="${esc(src)}" preload="metadata" playsinline></video>`;
@@ -238,7 +269,10 @@ function requireToken() {
   return false;
 }
 
-function openModal() { $("#modal").classList.add("open"); }
+function openModal(wide = false) {
+  $("#sheet").className = "sheet" + (wide ? " wide" : "");
+  $("#modal").classList.add("open");
+}
 function closeModal() { $("#modal").classList.remove("open"); }
 
 /* ===== GitHub helpers ===== */
@@ -453,23 +487,24 @@ function renderAbout() {
   $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
 }
 
-/* ===== Photo carousel (two photos per page) ===== */
-function carMedia(src) {
-  if (isVideo(src)) return `<video src="${esc(src)}" controls preload="metadata" playsinline></video>`;
-  return `<img src="${esc(src)}" alt="" loading="lazy">`;
-}
-
+/* ===== Photo carousel (two per page, click a photo to enlarge) ===== */
 function photoCarousel(photos) {
   if (!photos.length) return "";
   const pages = [];
   for (let i = 0; i < photos.length; i += 2) pages.push(photos.slice(i, i + 2));
   const multi = pages.length > 1;
+  let k = 0;   // running index across all photos
   return `
     <div class="car" data-page="0" data-pages="${pages.length}">
       <div class="car-track">
         ${pages.map(pg => `
           <div class="car-page">
-            ${pg.map(s => `<div class="car-tile">${carMedia(s)}</div>`).join("")}
+            ${pg.map(s => {
+              const idx = k++;
+              return isVideo(s)
+                ? `<div class="car-tile"><video src="${esc(s)}" controls preload="metadata" playsinline></video></div>`
+                : `<div class="car-tile zoomable" data-action="zoom" data-idx="${idx}"><img src="${esc(s)}" alt="" loading="lazy"></div>`;
+            }).join("")}
             ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
           </div>`).join("")}
       </div>
@@ -477,7 +512,8 @@ function photoCarousel(photos) {
         <button class="car-arrow prev" data-action="car" data-dir="-1" aria-label="Previous photos" disabled>‹</button>
         <button class="car-arrow next" data-action="car" data-dir="1" aria-label="Next photos">›</button>` : ""}
     </div>
-    ${multi ? `<p class="car-count">1–${Math.min(2, photos.length)} of ${photos.length}</p>` : ""}`;
+    ${multi ? `<p class="car-count">1–2 of ${photos.length}</p>` : ""}
+    ${photos.length ? `<p class="car-hint">Click any photo to view it full size.</p>` : ""}`;
 }
 
 function carStep(car, dir) {
@@ -494,22 +530,49 @@ function carStep(car, dir) {
   if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
 }
 
+/* ===== Full-screen viewer (one photo at a time) ===== */
+function openLightbox(idx) {
+  lbIndex = idx;
+  $("#lightbox").classList.add("open");
+  drawLightbox();
+}
+function closeLightbox() {
+  $("#lightbox").classList.remove("open");
+  $("#lbStage").innerHTML = "";   // stops any playing video
+}
+function lbStep(dir) {
+  if (!viewPhotos.length) return;
+  lbIndex = (lbIndex + dir + viewPhotos.length) % viewPhotos.length;
+  drawLightbox();
+}
+function drawLightbox() {
+  const src = viewPhotos[lbIndex];
+  $("#lbStage").innerHTML = isVideo(src)
+    ? `<video src="${esc(src)}" controls autoplay playsinline></video>`
+    : `<img src="${esc(src)}" alt="">`;
+  const many = viewPhotos.length > 1;
+  document.querySelector(".lb-prev").classList.toggle("hidden", !many);
+  document.querySelector(".lb-next").classList.toggle("hidden", !many);
+  $("#lbCount").textContent = `${lbIndex + 1} of ${viewPhotos.length}`;
+}
+
 /* ===== Project viewer ===== */
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
+  viewPhotos = p.photos || [];
   $("#sheet").innerHTML = `
     <button class="x" data-action="close-modal" aria-label="Close">×</button>
     <h2>${esc(p.title)}</h2>
     <div class="cmeta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-    ${photoCarousel(p.photos || [])}
+    ${photoCarousel(viewPhotos)}
     <p class="sum" style="margin-top:14px">${esc(p.summary || "")}</p>
     <div>${paras(p.description)}</div>
     <div style="margin-top:12px">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
     ${(p.links || []).map(l => `<p style="margin:8px 0 0"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
     ${(p.files || []).map(f => `<p style="margin:8px 0 0"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("")}
     <div class="actions edit-only"><button class="btn" data-action="edit" data-id="${esc(id)}">Edit project</button></div>`;
-  openModal();
+  openModal(true);
 }
 
 /* ===== Project editor ===== */
@@ -565,7 +628,7 @@ function openEditor(id) {
   $("#f-skills").value = (p?.skills || []).join(", ");
   $("#f-status").value = p?.status || "published";
   drawPhotos();
-  openModal();
+  openModal(false);
 }
 
 function drawPhotos() {
@@ -696,7 +759,7 @@ function openIntroEditor() {
   $("#g-edu").value = asList(site.overview?.education).join("\n");
   $("#g-work").value = asList(site.overview?.work).join("\n");
   $("#g-about").value = site.about || "";
-  openModal();
+  openModal(false);
 }
 
 async function saveIntro() {
@@ -840,13 +903,18 @@ function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 document.addEventListener("click", async e => {
   if (e.target.id === "modal") return closeModal();
+  if (e.target.id === "lightbox") return closeLightbox();
   const el = e.target.closest("[data-action]");
   if (!el || !el.dataset.action) return;
   const a = el.dataset.action, id = el.dataset.id, i = Number(el.dataset.i);
 
   switch (a) {
     case "open": return openProject(id);
+    case "zoom": return openLightbox(Number(el.dataset.idx));
     case "car": return carStep(el.closest(".car"), Number(el.dataset.dir));
+    case "lb-prev": return lbStep(-1);
+    case "lb-next": return lbStep(1);
+    case "lb-close": return closeLightbox();
     case "edit": closeModal(); return openEditor(id);
     case "add-project": return openEditor(null);
     case "save-project": return saveProject();
@@ -893,7 +961,16 @@ onFile("inDraft", files => {
   }
 });
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+// Keyboard: arrows move through the full-screen viewer; Escape closes the top window
+document.addEventListener("keydown", e => {
+  if ($("#lightbox").classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowRight") lbStep(1);
+    if (e.key === "ArrowLeft") lbStep(-1);
+    return;
+  }
+  if (e.key === "Escape") closeModal();
+});
 
 /* ===== Start ===== */
 async function start() {
