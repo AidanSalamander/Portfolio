@@ -28,13 +28,17 @@
   {
     "id": "stirling-engine-mxz8t6i7",
     "title": "Stirling Engine",
-    "category": "",
+    "category": "Mechanical Engineering",
     "date": "",
     "summary": "As part of the Pappalardo Apprentice Program, I machined the parts for a beta-type Stirling engine using a mill and lathe.",
     "description": "",
-    "skills": [],
+    "skills": [
+      "Mill",
+      "Lathe"
+    ],
     "photos": [
-      "media/projects/stirling-engine-mxz8t6i7/1-mxz8t6i7.mp4"
+      "images/projects/stirling-engine-mxz8t6i7/1-mxz8zdgi.jpg",
+      "media/projects/stirling-engine-mxz8t6i7/2-mxz8zdgi.mp4"
     ],
     "status": "published",
     "tags": [],
