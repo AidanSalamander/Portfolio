@@ -151,7 +151,7 @@ header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-item
 
 <input type="file" id="inCover" accept="image/*" hidden>
 <input type="file" id="inAvatar" accept="image/*" hidden>
-<input type="file" id="inResume" accept="application/pdf" hidden>
+<input type="file" id="inResume" accept="application/pdf,.pdf" hidden>
 <input type="file" id="inGallery" accept="image/*,video/*" multiple hidden>
 <input type="file" id="inDraft" accept="image/*,video/*" multiple hidden>
 <div class="toast hidden" id="toast"></div>
@@ -163,11 +163,12 @@ const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
 const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
 const MAX_VIDEO_MB = 50;
+const MAX_RETRIES = 5;
 
 /* ===== State ===== */
 let site = {}, projects = [];
 let editingId = null;
-let draftPhotos = [];   // [{ src, blob?, ext? }] media in the project form
+let draftPhotos = [];   // [{ src, blob?, ext?, isVideo? }] media in the project form
 
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
@@ -179,16 +180,16 @@ const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", {
 const paras = t => esc(t || "").split(/\n\s*\n/).filter(Boolean).map(x => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
 const token = () => localStorage.getItem(TOKEN_KEY);
 const isEditing = () => !!token();
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
 const isVideo = src => VIDEO_RE.test(src || "");
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
 
-// Shows a photo or a video. opts: { controls, muted }
 function media(src, opts = {}) {
   if (!src) return "";
   if (isVideo(src)) {
-    return `<video src="${esc(src)}" preload="metadata" playsinline ${opts.controls ? "controls" : ""} ${opts.muted ? "muted" : ""}></video>`;
+    return `<video src="${esc(src)}" preload="metadata" playsinline ${opts.controls ? "controls" : ""}></video>`;
   }
   return `<img src="${esc(src)}" alt="" loading="lazy">`;
 }
@@ -198,7 +199,7 @@ function toast(msg, isError = false) {
   t.textContent = msg;
   t.className = "toast" + (isError ? " err" : "");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(() => t.classList.add("hidden"), 4500);
+  toast.timer = setTimeout(() => t.classList.add("hidden"), 5000);
 }
 
 function requireToken() {
@@ -211,6 +212,7 @@ function openModal() { $("#modal").classList.add("open"); }
 function closeModal() { $("#modal").classList.remove("open"); }
 
 /* ===== GitHub helpers ===== */
+// Throws an error that includes GitHub's real message and status code
 async function gh(url, opt = {}) {
   const res = await fetch(url, {
     ...opt,
@@ -223,7 +225,13 @@ async function gh(url, opt = {}) {
     }
   });
   if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`GitHub said ${res.status}. Check your sign-in token.`);
+  if (!res.ok) {
+    let detail = "";
+    try { detail = (await res.json()).message || ""; } catch (_) {}
+    const err = new Error(detail ? `GitHub: ${detail} (${res.status})` : `GitHub error ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
   return res.json();
 }
 
@@ -240,17 +248,32 @@ async function readJSON(path) {
   return { data: JSON.parse(text) };
 }
 
+// Saves a file. If GitHub reports a conflict (409) or a temporary error,
+// it waits and tries again, re-reading the file's latest version each time.
 async function putFile(path, bytes, message) {
-  const existing = await gh(`${API}${path}?ref=${REPO.branch}`);
-  await gh(`${API}${path}`, {
-    method: "PUT",
-    body: JSON.stringify({
-      message,
-      content: toB64(bytes),
-      branch: REPO.branch,
-      ...(existing ? { sha: existing.sha } : {})
-    })
-  });
+  let lastErr;
+  for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const existing = await gh(`${API}${path}?ref=${REPO.branch}`);
+      await gh(`${API}${path}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          message,
+          content: toB64(bytes),
+          branch: REPO.branch,
+          ...(existing ? { sha: existing.sha } : {})
+        })
+      });
+      return;
+    } catch (err) {
+      lastErr = err;
+      const retryable = [409, 422, 500, 502, 503].includes(err.status);
+      if (!retryable || attempt === MAX_RETRIES) throw err;
+      toast(`GitHub is busy. Retrying (${attempt} of ${MAX_RETRIES})…`);
+      await sleep(1500 * attempt);
+    }
+  }
+  throw lastErr;
 }
 
 const saveJSON = (path, obj, msg) =>
@@ -259,7 +282,7 @@ const saveJSON = (path, obj, msg) =>
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
 const extOf = name => (name.match(/\.([a-z0-9]+)$/i)?.[1] || "mp4").toLowerCase();
 
-/* ===== Image shrinking (keeps the repo small) ===== */
+/* ===== Image shrinking ===== */
 function shrink(file, max) {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -281,7 +304,6 @@ function shrink(file, max) {
   });
 }
 
-// Videos are uploaded unchanged, so check the size first
 function checkVideo(f) {
   if (f.size > MAX_VIDEO_MB * 1024 * 1024) {
     throw new Error(`${f.name} is larger than ${MAX_VIDEO_MB} MB. Trim or compress it, or upload it to YouTube and add the link instead.`);
@@ -351,7 +373,7 @@ function renderGrid() {
 function renderPhotos() {
   const list = site.gallery || [];
   $("#photos").innerHTML =
-    `<button class="tile sq edit-only" data-action="add-photo"><span class="plus">+</span>Add photo or video</button>` +
+    `<button class="tile sq edit-only" data-action="add-photo"><span class="plus">+</span>Add photos or videos</button>` +
     list.map((src, i) => `
       <div class="ph">
         ${isVideo(src)
@@ -384,7 +406,7 @@ function renderAbout() {
   $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
 }
 
-/* ===== Project viewer (public) ===== */
+/* ===== Project viewer ===== */
 function openProject(id) {
   const p = projects.find(x => x.id === id);
   if (!p) return;
@@ -404,7 +426,7 @@ function openProject(id) {
   openModal();
 }
 
-/* ===== Project editor (owner) ===== */
+/* ===== Project editor ===== */
 function openEditor(id) {
   if (!requireToken()) return;
   editingId = id;
@@ -431,7 +453,7 @@ function openEditor(id) {
 
     <label>Photos & videos <span class="muted">(the first one is the cover)</span></label>
     <div class="thumbs" id="f-photos"></div>
-    <span class="hint">Videos must be ${MAX_VIDEO_MB} MB or smaller. MP4 works best.</span>
+    <span class="hint">You can pick several at once. Videos must be ${MAX_VIDEO_MB} MB or smaller. MP4 works best.</span>
 
     <label>Skills <span class="muted">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -468,7 +490,7 @@ function drawPhotos() {
         : `<img src="${esc(ph.src)}" alt="">`}
       <button class="rm" data-action="rm-draft" data-i="${i}" aria-label="Remove">×</button>
     </div>`).join("") +
-    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Photo or video</button>`;
+    `<button class="thumb-plus" data-action="add-draft"><span class="plus">+</span>Add</button>`;
 }
 
 async function saveProject() {
@@ -482,7 +504,7 @@ async function saveProject() {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
 
-    // 1. Upload new photos and videos
+    // 1. Upload new photos and videos one at a time
     const photos = [];
     for (let i = 0; i < draftPhotos.length; i++) {
       const ph = draftPhotos[i];
@@ -497,9 +519,10 @@ async function saveProject() {
         await putFile(path, await bytesOf(ph.blob), `Add photo to ${title}`);
         photos.push(path);
       }
+      await sleep(800);   // pause so GitHub can finish each save
     }
 
-    // 2. Update projects.json using the latest copy on GitHub
+    // 2. Update projects.json with the latest copy
     btn.textContent = "Saving…";
     const { data } = await readJSON("data/projects.json");
     const list = data || [];
@@ -638,27 +661,31 @@ async function uploadImage(kind, file) {
 async function uploadGallery(files) {
   if (!requireToken()) return;
   try {
-    const { data } = await readJSON("data/site.json");
-    const s = data || {};
-    s.gallery = s.gallery || [];
-    for (const f of files) {
+    const added = [];
+    for (let n = 0; n < files.length; n++) {
+      const f = files[n];
       const stamp = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      toast(`Uploading ${f.name}…`);
+      toast(`Uploading ${n + 1} of ${files.length}: ${f.name}`);
       if (isVideoFile(f)) {
         checkVideo(f);
         const path = `media/gallery/${stamp}.${extOf(f.name)}`;
         await putFile(path, await bytesOf(f), "Add video");
-        s.gallery.push(path);
+        added.push(path);
       } else {
         const blob = await shrink(f, 1600);
         const path = `images/gallery/${stamp}.jpg`;
         await putFile(path, await bytesOf(blob), "Add photo");
-        s.gallery.push(path);
+        added.push(path);
       }
+      await sleep(800);
     }
+    // Read site.json only after uploads finish, so the list is up to date
+    const { data } = await readJSON("data/site.json");
+    const s = data || {};
+    s.gallery = [...(s.gallery || []), ...added];
     await saveJSON("data/site.json", s, "Add gallery items");
     applySite(s);
-    toast("Added! They appear on your site in about a minute.");
+    toast(`Added ${added.length} item${added.length === 1 ? "" : "s"}. They appear on your site in about a minute.`);
   } catch (err) {
     toast(err.message, true);
   }
@@ -679,7 +706,8 @@ async function removeGallery(i) {
 
 async function uploadResume(file) {
   if (!requireToken()) return;
-  if (file.type !== "application/pdf") return toast("The resume must be a PDF.", true);
+  const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+  if (!isPdf) return toast("The resume must be a PDF file.", true);
   if (file.size > 10 * 1024 * 1024) return toast("The resume must be under 10 MB.", true);
   try {
     toast("Uploading resume…");
@@ -746,7 +774,6 @@ document.addEventListener("click", async e => {
   }
 });
 
-// File inputs
 const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
   const files = [...e.target.files];
   e.target.value = "";
@@ -761,12 +788,7 @@ onFile("inDraft", files => {
     try {
       if (isVideoFile(f)) {
         checkVideo(f);
-        draftPhotos.push({
-          src: URL.createObjectURL(f),
-          blob: f,
-          ext: extOf(f.name),
-          isVideo: true
-        });
+        draftPhotos.push({ src: URL.createObjectURL(f), blob: f, ext: extOf(f.name), isVideo: true });
         drawPhotos();
       } else {
         shrink(f, 1600).then(blob => {
