@@ -181,7 +181,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .tb{position:sticky;top:56px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;background:#f7fafc;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
 .tb button{background:#fff;border:1px solid #c9d6e2;border-radius:6px;padding:5px 9px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy);white-space:nowrap}
 .tb button:hover{background:#eef4fa}
-.tb select{width:auto;padding:5px 8px;font-size:.85rem}
+.tb select{width:auto;padding:5px 8px;font-size:.85rem;color:var(--navy)}
+#ffont{width:165px}
 .tb .sep{width:1px;height:22px;background:#c9d6e2;margin:0 4px}
 .ed-frame{padding:28px 40px}
 #editor{min-height:460px;outline:none}
@@ -213,6 +214,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .car-arrow{width:36px;height:36px}
   .ed-frame{padding:16px}
   .tb{top:56px}
+  #ffont{width:130px}
   .lb-stage{padding:50px 10px}
   .lb-btn{width:44px;height:44px}
   .lb-prev{left:6px}
@@ -308,6 +310,53 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
           <option value="h3">Subheading</option>
           <option value="blockquote">Quote</option>
         </select>
+        <select id="ffont" title="Font">
+          <option value="">Font</option>
+          <option value="Arial, Helvetica, sans-serif" style="font-family:Arial">Arial</option>
+          <option value="'Arial Black', Gadget, sans-serif" style="font-family:'Arial Black'">Arial Black</option>
+          <option value="'Book Antiqua', Palatino, serif" style="font-family:'Book Antiqua'">Book Antiqua</option>
+          <option value="'Calibri', Carlito, sans-serif" style="font-family:Calibri">Calibri</option>
+          <option value="Cambria, Georgia, serif" style="font-family:Cambria">Cambria</option>
+          <option value="Candara, Calibri, sans-serif" style="font-family:Candara">Candara</option>
+          <option value="'Century Gothic', Futura, sans-serif" style="font-family:'Century Gothic'">Century Gothic</option>
+          <option value="'Comic Sans MS', cursive" style="font-family:'Comic Sans MS'">Comic Sans MS</option>
+          <option value="Consolas, 'Courier New', monospace" style="font-family:Consolas">Consolas</option>
+          <option value="'Courier New', Courier, monospace" style="font-family:'Courier New'">Courier New</option>
+          <option value="Garamond, 'Times New Roman', serif" style="font-family:Garamond">Garamond</option>
+          <option value="Georgia, 'Times New Roman', serif" style="font-family:Georgia">Georgia</option>
+          <option value="Helvetica, Arial, sans-serif" style="font-family:Helvetica">Helvetica</option>
+          <option value="'Lucida Sans', 'Lucida Sans Unicode', sans-serif" style="font-family:'Lucida Sans'">Lucida Sans</option>
+          <option value="'Palatino Linotype', Palatino, serif" style="font-family:'Palatino Linotype'">Palatino</option>
+          <option value="'Segoe UI', Tahoma, sans-serif" style="font-family:'Segoe UI'">Segoe UI</option>
+          <option value="Tahoma, Geneva, sans-serif" style="font-family:Tahoma">Tahoma</option>
+          <option value="'Times New Roman', Times, serif" style="font-family:'Times New Roman'">Times New Roman</option>
+          <option value="'Trebuchet MS', Helvetica, sans-serif" style="font-family:'Trebuchet MS'">Trebuchet MS</option>
+          <option value="Verdana, Geneva, sans-serif" style="font-family:Verdana">Verdana</option>
+          <option value="system-ui, -apple-system, sans-serif">Default (system)</option>
+        </select>
+        <select id="fsize" title="Font size">
+          <option value="">Size</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="11">11</option>
+          <option value="12">12</option>
+          <option value="14">14</option>
+          <option value="16">16</option>
+          <option value="18">18</option>
+          <option value="20">20</option>
+          <option value="24">24</option>
+          <option value="28">28</option>
+          <option value="32">32</option>
+          <option value="36">36</option>
+        </select>
+        <select id="flh" title="Line spacing">
+          <option value="">Line spacing</option>
+          <option value="1">1.0</option>
+          <option value="1.15">1.15</option>
+          <option value="1.5">1.5</option>
+          <option value="2">2.0</option>
+        </select>
         <span class="sep"></span>
         <button type="button" data-cmd="bold"><b>B</b></button>
         <button type="button" data-cmd="italic"><i>I</i></button>
@@ -335,7 +384,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <div class="body" id="editor" contenteditable="true" spellcheck="true"></div>
       </div>
     </div>
-    <span class="hint">Click a photo to select it, then drag it to a new spot. Use Wrap text left or right so text flows around it. Drag a corner or side to resize. Press Delete to remove a selected photo. The photos also appear in the carousel at the top of the page.</span>
+    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected photo.</span>
 
     <label>Skills <span class="muted" style="font-weight:400">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -907,12 +956,10 @@ function openView(p, preview = false) {
   const tmp = document.createElement("div");
   tmp.innerHTML = html;
 
-  // Carousel uses every photo and video on the page, in order
   const items = [...tmp.querySelectorAll("img, video")]
     .filter(el => el.getAttribute("src"))
     .map(el => ({ video: el.tagName === "VIDEO", src: el.getAttribute("src") }));
 
-  // Full-screen viewer uses every photo, in order
   viewImages = [...new Set(items.filter(i => !i.video).map(i => i.src))];
 
   const v = $("#viewPage");
@@ -925,10 +972,10 @@ function openView(p, preview = false) {
         : `<button class="btn small edit-only" data-action="edit" data-id="${esc(p.id)}">Edit project</button>`}
     </div>
     <article class="doc">
-      ${carouselHTML(items)}
-      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
       <h1>${esc(p.title)}</h1>
       <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
+      ${carouselHTML(items)}
+      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
       <div class="body">${html}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
@@ -1044,15 +1091,76 @@ function addLink() {
   else exec("createLink", url);
 }
 
-// Wrap text around the selected photo, or center it
-function setWrap(mode) {
-  const f = editor().querySelector(".rimg.sel");
-  if (!f) return toast("Click a photo first, then choose how text should sit around it.", true);
-  f.classList.remove("wl", "wr");
-  if (mode) f.classList.add(mode);
-  if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
+// Font family or size: wraps each selected piece of text in a styled span
+function styleText(css) {
+  restoreSel();
+  const s = getSelection();
+  if (!s.rangeCount || s.isCollapsed) return toast("Select some text first, then choose a font or size.", true);
+  const r = s.getRangeAt(0).cloneRange();
+  const ed = $("#editor");
+  const walker = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT);
+  const targets = [];
+  let n;
+  while ((n = walker.nextNode())) {
+    if (!n.nodeValue || (n.parentElement && n.parentElement.closest(".rimg"))) continue;
+    if (!r.intersectsNode(n)) continue;
+    let start = 0, end = n.nodeValue.length;
+    if (n === r.startContainer) start = r.startOffset;
+    if (n === r.endContainer) end = r.endOffset;
+    if (end > start) targets.push({ n, start, end });
+  }
+  if (!targets.length) return;
+
+  let first = null, last = null;
+  for (const t of targets) {
+    let node = t.n;
+    if (t.start > 0) node = node.splitText(t.start);
+    const len = t.end - t.start;
+    if (len < node.nodeValue.length) node.splitText(len);
+    const span = document.createElement("span");
+    span.style.cssText = css;
+    node.parentNode.insertBefore(span, node);
+    span.appendChild(node);
+    if (!first) first = span;
+    last = span;
+  }
+
+  const nr = document.createRange();
+  nr.setStartBefore(first);
+  nr.setEndAfter(last);
+  s.removeAllRanges();
+  s.addRange(nr);
+  rememberSel();
 }
-const editor = () => $("#editor");
+
+// Line spacing: sets the spacing on each paragraph, list, or heading that the selection touches
+function styleBlocks(value) {
+  restoreSel();
+  const s = getSelection();
+  if (!s.rangeCount) return toast("Click inside a paragraph first.", true);
+  const r = s.getRangeAt(0);
+  const ed = $("#editor");
+
+  // Wrap loose text at the top level in a block so it can take spacing
+  for (const child of [...ed.childNodes]) {
+    if (child.nodeType === 3 && child.nodeValue.trim()) {
+      const d = document.createElement("div");
+      child.parentNode.insertBefore(d, child);
+      d.appendChild(child);
+    }
+  }
+
+  let count = 0;
+  for (const child of [...ed.children]) {
+    if (child.classList.contains("rimg")) continue;
+    if (r.intersectsNode(child)) {
+      child.style.lineHeight = value;
+      count++;
+    }
+  }
+  if (!count) toast("Click inside a paragraph first.", true);
+  rememberSel();
+}
 
 const CMDS = {
   bold: () => exec("bold"),
@@ -1074,6 +1182,15 @@ const CMDS = {
   model: () => $("#inEdModel").click()
 };
 
+// Wrap text around the selected photo, or center it
+function setWrap(mode) {
+  const f = $("#editor").querySelector(".rimg.sel");
+  if (!f) return toast("Click a photo first, then choose how text should sit around it.", true);
+  f.classList.remove("wl", "wr");
+  if (mode) f.classList.add(mode);
+  if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
+}
+
 // Builds the page from the editor, uploads any new files, and saves
 async function saveProject() {
   if (!requireToken()) return;
@@ -1088,7 +1205,6 @@ async function saveProject() {
     const clone = cleanEditor();
     const attrs = el => ["src", "data-src"].filter(a => el.hasAttribute(a));
 
-    // Upload temporary files and point the page at the saved paths
     const urls = new Set();
     clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
       const v = el.getAttribute(a);
@@ -1411,6 +1527,20 @@ $("#tb").addEventListener("click", e => {
 $("#fmt").addEventListener("change", e => {
   exec("formatBlock", e.target.value);
   e.target.value = "p";
+});
+
+// Font, size, and line spacing dropdowns
+$("#ffont").addEventListener("change", e => {
+  if (e.target.value) styleText(`font-family:${e.target.value}`);
+  e.target.value = "";
+});
+$("#fsize").addEventListener("change", e => {
+  if (e.target.value) styleText(`font-size:${e.target.value}pt`);
+  e.target.value = "";
+});
+$("#flh").addEventListener("change", e => {
+  if (e.target.value) styleBlocks(e.target.value);
+  e.target.value = "";
 });
 
 // Remember the cursor position while typing
