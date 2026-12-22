@@ -6,8 +6,16 @@
   "email": "aidansal@mit.edu",
   "about": "",
   "overview": {
-    "education": "Engineering, MIT 2025",
-    "work": ""
+    "education": [
+      "B.S. Engineering, MIT May 2025",
+      "M.S. Mechanical Engineering, MIT exp. May 2027"
+    ],
+    "work": [
+      "Undergraduate Researcher, Portela Lab",
+      "Mechanical Design Intern, Tesla",
+      "Mechanical Design Intern, Thermeleon",
+      "Research Assistant, Precision Engineering Research Group"
+    ]
   },
   "avatar": "images/avatar.jpg",
   "resume": "files/resume.pdf"
