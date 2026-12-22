@@ -15,7 +15,6 @@ body.editing .public-only{display:none!important}
 .muted{color:var(--muted)}
 .small{font-size:.85rem}
 .grow{flex:1}
-.row{display:flex;gap:8px;align-items:center}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
 header.top{background:var(--navy);color:#fff;height:56px;display:flex;align-items:center;padding:0 20px;position:sticky;top:0;z-index:10}
@@ -106,15 +105,33 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 #viewPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
 #viewPage.open{display:block}
 .vbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:5}
-.doc{max-width:800px;margin:0 auto;padding:30px 40px 70px}
-.doc h1{font-size:2rem;color:var(--navy);margin:0 0 6px;line-height:1.2}
-.doc .meta{color:var(--muted);font-size:.92rem;margin-bottom:14px}
-.doc .lead{font-size:1.1rem;color:#44556a;margin:0 0 18px}
+.doc{max-width:800px;margin:0 auto;padding:26px 40px 70px}
+.doc h1{font-size:2rem;color:var(--navy);margin:22px 0 6px;line-height:1.2}
+.doc .meta{color:var(--muted);font-size:.92rem;margin-bottom:18px}
+.doc .lead{font-size:1.08rem;color:#44556a;margin:16px 0 0}
 .plink{margin:8px 0 0}
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Shared page-content styles (used by the viewer and the editor) */
+/* Project carousel (top of the page) */
+.car{position:relative;overflow:hidden;border-radius:8px;background:#101a24}
+.car-track{display:flex;transition:transform .35s ease}
+.car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 60px;box-sizing:border-box}
+.car-tile{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden;min-width:0}
+.car-tile.empty{background:transparent}
+.car-tile img,.car-tile video{width:100%;height:100%;object-fit:contain;display:block}
+.car-tile img{cursor:zoom-in}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:flex;align-items:center;justify-content:center;padding:0;font-size:0;line-height:0}
+.car-arrow:hover{background:#fff}
+.car-arrow::before{content:"";width:13px;height:13px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);margin-left:-3px}
+.car-arrow.prev{left:10px}
+.car-arrow.prev::before{transform:rotate(-135deg);margin-left:3px}
+.car-arrow.next{right:10px}
+.car-arrow:disabled{opacity:.3;cursor:default}
+.car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
+
+/* Page content (shared by the viewer and the editor) */
 .body{font-size:1.02rem;color:var(--text)}
 .body p{margin:0 0 14px;line-height:1.7}
 .body h2{font-size:1.5rem;color:var(--navy);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #e3eef7;line-height:1.25}
@@ -122,21 +139,27 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .body ul,.body ol{margin:0 0 16px;padding-left:26px}
 .body li{margin-bottom:6px;line-height:1.6}
 .body blockquote{margin:16px 0;padding:8px 16px;border-left:4px solid var(--teal);background:#f5f9fc;color:#44556a}
-.body hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.body hr{border:0;border-top:1px solid var(--line);margin:28px 0;clear:both}
 .body code{background:#eef3f7;padding:1px 6px;border-radius:4px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
 .body a{color:var(--blue)}
+
+/* Photos, videos, and models placed in the text */
 .rimg{position:relative;display:block;margin:18px auto;max-width:100%}
 .rimg img,.rimg video{width:100%;height:auto;display:block;border-radius:8px;background:#101a24}
 .rimg img{cursor:zoom-in}
 .rimg figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
-.rimg.sel{outline:2px solid var(--blue);outline-offset:3px}
+.rimg.wl{float:left;margin:6px 22px 12px 0}
+.rimg.wr{float:right;margin:6px 0 12px 22px}
+.rimg.moving{opacity:.45}
 .rmodel .mv{position:relative;height:380px;background:#eef3f8;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .mv-stage{position:absolute;inset:0}
 .mv-stage canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
 .mv-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;padding:16px}
 .mv-reset{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.body::after{content:"";display:table;clear:both}
 
 /* Resize handles (editor only) */
+#editor .rimg img{cursor:grab}
 .rh{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue);border-radius:2px;display:none;z-index:3;touch-action:none;box-sizing:border-box}
 .rimg.sel .rh{display:block}
 .rh.nw{left:-7px;top:-7px;cursor:nwse-resize}
@@ -145,6 +168,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rh.se{right:-7px;bottom:-7px;cursor:nwse-resize}
 .rh.w{left:-7px;top:50%;margin-top:-6px;cursor:ew-resize}
 .rh.e{right:-7px;top:50%;margin-top:-6px;cursor:ew-resize}
+.rimg.sel{outline:2px solid var(--blue);outline-offset:3px}
 .rdel{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;background:#c0392b;color:#fff;text-align:center;line-height:24px;font-size:16px;cursor:pointer;display:none;z-index:4}
 .rimg.sel .rdel{display:block}
 
@@ -154,7 +178,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .ewrap{max-width:860px;margin:0 auto;padding:24px 20px 70px}
 .ewrap input.big-in{font-size:1.3rem;font-weight:600;color:var(--navy)}
 .ed-box{background:#fff;border:1px solid #c9d6e2;border-radius:8px;margin-top:6px}
-.tb{position:sticky;top:60px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;background:#f7fafc;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
+.tb{position:sticky;top:56px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;background:#f7fafc;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
 .tb button{background:#fff;border:1px solid #c9d6e2;border-radius:6px;padding:5px 9px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy);white-space:nowrap}
 .tb button:hover{background:#eef4fa}
 .tb select{width:auto;padding:5px 8px;font-size:.85rem}
@@ -163,7 +187,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 #editor{min-height:460px;outline:none}
 #editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, and 3D models.";color:#9aa8b6}
 
-/* Side arrows and lightbox */
+/* Full-screen photo viewer */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
 .lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px}
@@ -183,14 +207,17 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .who h1{font-size:1.5rem}
   .avatar{width:96px;height:96px}
   .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
-  .doc{padding:22px 16px 60px}
+  .doc{padding:20px 16px 60px}
   .doc h1{font-size:1.6rem}
+  .car-page{padding:14px 46px;gap:8px}
+  .car-arrow{width:36px;height:36px}
   .ed-frame{padding:16px}
   .tb{top:56px}
   .lb-stage{padding:50px 10px}
   .lb-btn{width:44px;height:44px}
   .lb-prev{left:6px}
   .lb-next{right:6px}
+  .rimg.wl,.rimg.wr{float:none!important;margin:18px auto!important;width:100%!important}
   .rmodel .mv{height:280px}
 }
 </style>
@@ -269,7 +296,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
       <div><label>Date</label><input id="f-date" type="date"></div>
     </div>
 
-    <label>Short summary <span class="muted" style="font-weight:400">(shows on the project card)</span></label>
+    <label>Short summary <span class="muted" style="font-weight:400">(shows under the carousel and on the project card)</span></label>
     <textarea id="f-sum" rows="2" maxlength="200"></textarea>
 
     <label>Project page <span class="muted" style="font-weight:400">(this is your page, like a Word document)</span></label>
@@ -296,15 +323,19 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <button type="button" data-cmd="video">+ Video</button>
         <button type="button" data-cmd="model">+ 3D model</button>
         <span class="sep"></span>
+        <button type="button" data-cmd="wl" title="Select a photo first">Wrap text left</button>
+        <button type="button" data-cmd="wr" title="Select a photo first">Wrap text right</button>
+        <button type="button" data-cmd="wc" title="Select a photo first">Center</button>
+        <span class="sep"></span>
         <button type="button" data-cmd="undo">Undo</button>
         <button type="button" data-cmd="redo">Redo</button>
         <button type="button" data-cmd="clear">Clear format</button>
       </div>
       <div class="ed-frame">
-        <div class="body ed" id="editor" contenteditable="true" spellcheck="true"></div>
+        <div class="body" id="editor" contenteditable="true" spellcheck="true"></div>
       </div>
     </div>
-    <span class="hint">Drag the corners or sides of a photo to resize it. Click a photo and press Delete to remove it. Press Enter to start a new line.</span>
+    <span class="hint">Click a photo to select it, then drag it to a new spot. Use Wrap text left or right so text flows around it. Drag a corner or side to resize. Press Delete to remove a selected photo. The photos also appear in the carousel at the top of the page.</span>
 
     <label>Skills <span class="muted" style="font-weight:400">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -355,10 +386,11 @@ const MAX_RETRIES = 5;
 let site = {}, projects = [];
 let editingId = null;
 let viewImages = [], lbIndex = 0;
-let savedRange = null;          // where the cursor was in the editor
+let savedRange = null;
 const blobMap = new Map();      // temporary files: blob URL -> { blob, kind, ext, name }
 const activeViewers = [];
 let drag = null;                // photo being resized
+let mvState = null;             // photo being moved
 
 /* ===== Helpers ===== */
 const $ = s => document.querySelector(s);
@@ -514,7 +546,6 @@ const modelFig = (src, name, ext, w = 100) => `
     <figcaption>${esc(name)} · Drag to rotate · Scroll to zoom · <button class="mv-reset" data-action="mv-reset">Reset view</button></figcaption>
   </figure>`;
 
-// Turns plain text with **bold**, - bullets, and ## headings into HTML
 function mdToHTML(text) {
   return String(text || "").split(/\n\s*\n/).filter(Boolean).map(par => {
     const ls = par.split("\n").map(x => x.trim()).filter(Boolean);
@@ -549,12 +580,13 @@ function legacyHTML(p) {
   return h;
 }
 
-// Returns a clean copy of the editor's content, without editing handles
+// A clean copy of the editor's content, without editing handles
 function cleanEditor() {
   const c = $("#editor").cloneNode(true);
   c.querySelectorAll(".rh, .rdel").forEach(n => n.remove());
-  c.querySelectorAll(".sel").forEach(n => n.classList.remove("sel"));
+  c.querySelectorAll(".sel, .moving").forEach(n => n.classList.remove("sel", "moving"));
   c.querySelectorAll("[contenteditable]").forEach(n => n.removeAttribute("contenteditable"));
+  c.querySelectorAll(".mk").forEach(n => n.remove());
   c.querySelectorAll(".mv").forEach(m => { m.innerHTML = `<div class="mv-stage"></div><div class="mv-status">Loading 3D model…</div>`; });
   return c;
 }
@@ -679,6 +711,7 @@ function renderAbout() {
 
 /* ===== Full-screen photo viewer ===== */
 function openLightbox(idx) {
+  if (idx < 0) return;
   lbIndex = idx;
   $("#lightbox").classList.add("open");
   drawLightbox();
@@ -828,9 +861,60 @@ function initModelViewers(root) {
 
 window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
+/* ===== Project carousel (two per page) ===== */
+function carouselHTML(items) {
+  if (!items.length) return "";
+  const pages = [];
+  for (let i = 0; i < items.length; i += 2) pages.push(items.slice(i, i + 2));
+  const multi = pages.length > 1;
+  return `
+    <div class="car" data-page="0" data-pages="${pages.length}">
+      <div class="car-track">
+        ${pages.map(pg => `
+          <div class="car-page">
+            ${pg.map(it => it.video
+              ? `<div class="car-tile"><video src="${esc(it.src)}" controls playsinline preload="metadata"></video></div>`
+              : `<div class="car-tile"><img src="${esc(it.src)}" alt="" loading="lazy"></div>`).join("")}
+            ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
+          </div>`).join("")}
+      </div>
+      ${multi ? `
+        <button class="car-arrow prev" data-action="car" data-dir="-1" aria-label="Previous" disabled></button>
+        <button class="car-arrow next" data-action="car" data-dir="1" aria-label="Next"></button>` : ""}
+    </div>
+    ${multi ? `<p class="car-count">1–2 of ${items.length}</p>` : ""}
+    <p class="car-hint">Click a photo to view it full size.</p>`;
+}
+
+function carStep(car, dir) {
+  const pages = Number(car.dataset.pages);
+  const page = Math.max(0, Math.min(pages - 1, Number(car.dataset.page) + dir));
+  car.dataset.page = page;
+  car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
+  car.querySelector(".prev").disabled = page === 0;
+  car.querySelector(".next").disabled = page === pages - 1;
+  const total = car.querySelectorAll(".car-tile:not(.empty)").length;
+  const first = page * 2 + 1;
+  const last = Math.min(first + 1, total);
+  const count = car.nextElementSibling;
+  if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
+}
+
 /* ===== Full-page project viewer ===== */
 function openView(p, preview = false) {
   if (!p) return;
+  const html = legacyHTML(p);
+  const tmp = document.createElement("div");
+  tmp.innerHTML = html;
+
+  // Carousel uses every photo and video on the page, in order
+  const items = [...tmp.querySelectorAll("img, video")]
+    .filter(el => el.getAttribute("src"))
+    .map(el => ({ video: el.tagName === "VIDEO", src: el.getAttribute("src") }));
+
+  // Full-screen viewer uses every photo, in order
+  viewImages = [...new Set(items.filter(i => !i.video).map(i => i.src))];
+
   const v = $("#viewPage");
   v.innerHTML = `
     <div class="vbar">
@@ -841,10 +925,11 @@ function openView(p, preview = false) {
         : `<button class="btn small edit-only" data-action="edit" data-id="${esc(p.id)}">Edit project</button>`}
     </div>
     <article class="doc">
+      ${carouselHTML(items)}
+      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
       <h1>${esc(p.title)}</h1>
       <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-      ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
-      <div class="body">${legacyHTML(p)}</div>
+      <div class="body">${html}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
       ${(p.files || []).map(f => `<p class="plink"><a href="${esc(f.src)}" download>${esc(f.label)} ↓</a></p>`).join("")}
@@ -906,7 +991,6 @@ function decorate() {
   ed.querySelectorAll(".mv-status").forEach(s => s.textContent = "3D model · drag to rotate on your live page");
 }
 
-// Puts the cursor back where it was before a toolbar button was clicked
 function restoreSel() {
   const ed = $("#editor");
   ed.focus();
@@ -960,6 +1044,16 @@ function addLink() {
   else exec("createLink", url);
 }
 
+// Wrap text around the selected photo, or center it
+function setWrap(mode) {
+  const f = editor().querySelector(".rimg.sel");
+  if (!f) return toast("Click a photo first, then choose how text should sit around it.", true);
+  f.classList.remove("wl", "wr");
+  if (mode) f.classList.add(mode);
+  if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
+}
+const editor = () => $("#editor");
+
 const CMDS = {
   bold: () => exec("bold"),
   italic: () => exec("italic"),
@@ -972,12 +1066,15 @@ const CMDS = {
   undo: () => exec("undo"),
   redo: () => exec("redo"),
   clear: () => exec("removeFormat"),
+  wl: () => setWrap("wl"),
+  wr: () => setWrap("wr"),
+  wc: () => setWrap(""),
   photo: () => $("#inEdPhoto").click(),
   video: () => $("#inEdVideo").click(),
   model: () => $("#inEdModel").click()
 };
 
-// Builds the page content from the editor, uploads any new files, and saves
+// Builds the page from the editor, uploads any new files, and saves
 async function saveProject() {
   if (!requireToken()) return;
   const title = $("#f-title").value.trim();
@@ -989,10 +1086,10 @@ async function saveProject() {
     const id = editingId || slugify(title) + "-" + Date.now().toString(36);
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
-
-    // Find temporary files and upload them
-    const urls = new Set();
     const attrs = el => ["src", "data-src"].filter(a => el.hasAttribute(a));
+
+    // Upload temporary files and point the page at the saved paths
+    const urls = new Set();
     clone.querySelectorAll("*").forEach(el => attrs(el).forEach(a => {
       const v = el.getAttribute(a);
       if (v && v.startsWith("blob:")) urls.add(v);
@@ -1060,7 +1157,6 @@ function parseLinks(text) {
   }).filter(Boolean);
 }
 
-// Shows the page as visitors will see it, without saving
 function previewProject() {
   const clone = cleanEditor();
   openView({
@@ -1274,6 +1370,7 @@ document.addEventListener("click", async e => {
     case "open": return openView(projects.find(x => x.id === id));
     case "view-close": return closeView();
     case "edit": closeView(); return openEditor(id);
+    case "car": return carStep(el.closest(".car"), Number(el.dataset.dir));
     case "mv-reset": return el.closest(".rmodel")?.querySelector(".mv")?.__reset?.();
     case "lb-prev": return lbStep(-1);
     case "lb-next": return lbStep(1);
@@ -1295,10 +1392,17 @@ document.addEventListener("click", async e => {
   }
 });
 
-/* ===== Editor setup ===== */
-const editor = $("#editor");
+// Clicking any photo on a project page (carousel or text) opens it full screen
+$("#viewPage").addEventListener("click", e => {
+  const img = e.target.closest("img");
+  if (!img) return;
+  openLightbox(viewImages.indexOf(img.getAttribute("src")));
+});
 
-// Toolbar: keep the cursor in the editor when a button is clicked
+/* ===== Editor setup ===== */
+const edEl = $("#editor");
+
+// Toolbar buttons keep the cursor in the editor
 $("#tb").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
 $("#tb").addEventListener("click", e => {
   const b = e.target.closest("[data-cmd]");
@@ -1312,18 +1416,18 @@ $("#fmt").addEventListener("change", e => {
 // Remember the cursor position while typing
 document.addEventListener("selectionchange", () => {
   const s = getSelection();
-  if (s.rangeCount && editor.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
+  if (s.rangeCount && edEl.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
 });
 
-// Paste as plain text so pasted web styles don't break the page
-editor.addEventListener("paste", e => {
+// Paste as plain text so web formatting doesn't break the layout
+edEl.addEventListener("paste", e => {
   e.preventDefault();
   document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
 });
-editor.addEventListener("dragstart", e => e.preventDefault());
+edEl.addEventListener("dragstart", e => e.preventDefault());
 
-// Selecting, resizing, and removing photos
-editor.addEventListener("pointerdown", e => {
+// Select, resize, remove, and start moving photos
+edEl.addEventListener("pointerdown", e => {
   const h = e.target.closest(".rh");
   if (h) {
     e.preventDefault();
@@ -1337,28 +1441,79 @@ editor.addEventListener("pointerdown", e => {
     d.closest(".rimg").remove();
     return;
   }
-  editor.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
+  edEl.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
   const f = e.target.closest(".rimg");
-  if (f) f.classList.add("sel");
+  if (f) {
+    f.classList.add("sel");
+    if (e.target.tagName === "IMG") {
+      e.preventDefault();
+      mvState = { f, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, moving: false };
+    }
+  }
 });
 
 document.addEventListener("pointermove", e => {
-  if (!drag) return;
-  const W = editor.clientWidth;
-  let w = drag.w0 + drag.dir * (e.clientX - drag.x0);
-  w = Math.max(60, Math.min(W, w));
-  drag.f.style.width = (w / W * 100).toFixed(1) + "%";
+  if (drag) {
+    const W = edEl.clientWidth;
+    let w = drag.w0 + drag.dir * (e.clientX - drag.x0);
+    w = Math.max(60, Math.min(W, w));
+    drag.f.style.width = (w / W * 100).toFixed(1) + "%";
+    return;
+  }
+  if (mvState) {
+    mvState.x = e.clientX;
+    mvState.y = e.clientY;
+    if (!mvState.moving && Math.hypot(e.clientX - mvState.x0, e.clientY - mvState.y0) > 6) {
+      mvState.moving = true;
+      mvState.f.classList.add("moving");
+    }
+  }
 });
-document.addEventListener("pointerup", () => { drag = null; });
-document.addEventListener("pointercancel", () => { drag = null; });
 
+document.addEventListener("pointerup", () => {
+  drag = null;
+  if (mvState) {
+    const s = mvState;
+    mvState = null;
+    if (s.moving) {
+      s.f.classList.remove("moving");
+      dropPhoto(s.f, s.x, s.y);
+    }
+  }
+});
+document.addEventListener("pointercancel", () => {
+  drag = null;
+  if (mvState) { mvState.f.classList.remove("moving"); mvState = null; }
+});
+
+// Moves a photo to the spot under the pointer
+function dropPhoto(f, x, y) {
+  let range = null;
+  if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
+  else if (document.caretPositionFromPoint) {
+    const pos = document.caretPositionFromPoint(x, y);
+    if (pos) { range = document.createRange(); range.setStart(pos.offsetNode, pos.offset); }
+  }
+  if (!range || !edEl.contains(range.startContainer) || f.contains(range.startContainer)) return;
+
+  const marker = document.createElement("span");
+  marker.className = "mk";
+  range.collapse(true);
+  range.insertNode(marker);
+  f.remove();
+  marker.parentNode.insertBefore(f, marker);
+  marker.remove();
+  decorate();
+}
+
+// Clicking outside the editor and its toolbar clears the photo selection
 document.addEventListener("pointerdown", e => {
-  if (!e.target.closest("#editor")) editor.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
+  if (!e.target.closest("#editor, #tb")) edEl.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
 });
 
-editor.addEventListener("keydown", e => {
+edEl.addEventListener("keydown", e => {
   if (e.key === "Backspace" || e.key === "Delete") {
-    const f = editor.querySelector(".rimg.sel");
+    const f = edEl.querySelector(".rimg.sel");
     if (f) { e.preventDefault(); f.remove(); }
   }
 });
@@ -1381,7 +1536,7 @@ onFile("inEdPhoto", async files => {
       const blob = await shrink(f, 1800);
       const url = URL.createObjectURL(blob);
       blobMap.set(url, { blob, kind: "image" });
-      insertHTML(imgFig(url, 80) + "<p><br></p>");
+      insertHTML(imgFig(url, 60) + "<p><br></p>");
     } catch (err) {
       toast(err.message, true);
     }
@@ -1394,7 +1549,7 @@ onFile("inEdVideo", files => {
       checkVideo(f);
       const url = URL.createObjectURL(f);
       blobMap.set(url, { blob: f, kind: "video", ext: extOf(f.name) });
-      insertHTML(vidFig(url, 80) + "<p><br></p>");
+      insertHTML(vidFig(url, 60) + "<p><br></p>");
     } catch (err) {
       toast(err.message, true);
     }
@@ -1420,15 +1575,6 @@ onFile("inEdModel", files => {
     blobMap.set(url, { blob: f, kind: "model", name: f.name });
     insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
   }
-});
-
-// Clicking a photo on a project page opens it full screen
-$("#viewPage").addEventListener("click", e => {
-  const img = e.target.closest(".body img");
-  if (!img) return;
-  const imgs = [...$("#viewPage").querySelectorAll(".body img")];
-  viewImages = imgs.map(x => x.getAttribute("src"));
-  openLightbox(imgs.indexOf(img));
 });
 
 // Keyboard
