@@ -1816,6 +1816,70 @@ async function start() {
 start();
 </script>
 </body>
+<style>
+.car{position:relative;border-radius:8px;background:#101a24;overflow:hidden}
+.car-view{margin:16px 60px;overflow:hidden}
+.car-track{display:flex;transition:transform .35s ease}
+.car-tile{flex:0 0 calc(100% / var(--n));padding:0 6px;box-sizing:border-box;min-width:0}
+.car-media{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden}
+.car-media img,.car-media video{width:100%;height:100%;object-fit:contain;display:block}
+.car-media img{cursor:zoom-in}
+@media (max-width:600px){.car-view{margin:14px 46px}}
+</style>
+
+<script>
+// Builds the carousel. Two items per view for 3+ items, one per view for 2 items.
+carouselHTML = function (items) {
+  if (!items.length) return "";
+  const visible = items.length >= 3 ? 2 : 1;
+  const maxPage = items.length - visible;
+  const multi = items.length > 1;
+  const tiles = items.map(it => `
+    <div class="car-tile"><div class="car-media">
+      ${it.video
+        ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
+        : `<img src="${esc(it.src)}" alt="" loading="lazy">`}
+    </div></div>`).join("");
+  return `
+    <div class="car" data-page="0" data-max="${maxPage}" data-visible="${visible}" data-total="${items.length}">
+      <div class="car-view">
+        <div class="car-track" style="--n:${visible}">${tiles}</div>
+      </div>
+      ${multi ? `
+        <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
+        <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"${maxPage === 0 ? " disabled" : ""}></button>` : ""}
+    </div>
+    ${multi ? `<p class="car-count">1–${visible} of ${items.length}</p>` : ""}
+    <p class="car-hint">Click a photo to view it full size.</p>`;
+};
+
+// Moves the carousel one item left or right, and updates the arrows and counter
+carStep = function (car, dir) {
+  if (!car) return;
+  const max = Number(car.dataset.max);
+  const visible = Number(car.dataset.visible);
+  const total = Number(car.dataset.total);
+  const page = Math.max(0, Math.min(max, Number(car.dataset.page) + dir));
+  car.dataset.page = page;
+  car.querySelector(".car-track").style.transform = `translateX(-${page * 100 / visible}%)`;
+  car.querySelector(".prev").disabled = page === 0;
+  car.querySelector(".next").disabled = page === max;
+  const count = car.nextElementSibling;
+  if (count && count.classList.contains("car-count")) {
+    count.textContent = `${page + 1}–${Math.min(page + visible, total)} of ${total}`;
+  }
+};
+
+// Arrow clicks are handled first, so nothing else on the page can block them
+document.getElementById("viewPage").addEventListener("click", e => {
+  const btn = e.target.closest(".car-arrow");
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (btn.disabled) return;
+  carStep(btn.closest(".car"), Number(btn.dataset.carDir));
+}, true);
+</script>
 <script>
 (function () {
   // Builds the carousel: two items per page, arrows on each side
