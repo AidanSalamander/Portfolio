@@ -101,27 +101,27 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 
-/* Full-page project viewer */
+/* Project viewer (wider reading column) */
 #viewPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
 #viewPage.open{display:block}
 .vbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:5}
-.doc{max-width:800px;margin:0 auto;padding:26px 40px 70px}
-.doc h1{font-size:2rem;color:var(--navy);margin:22px 0 6px;line-height:1.2}
+.doc{max-width:1040px;margin:0 auto;padding:30px 56px 80px}
+.doc h1{font-size:2.2rem;color:var(--navy);margin:22px 0 6px;line-height:1.2}
 .doc .meta{color:var(--muted);font-size:.92rem;margin-bottom:18px}
-.doc .lead{font-size:1.08rem;color:#44556a;margin:16px 0 0}
+.doc .lead{font-size:1.15rem;color:#44556a;margin:16px 0 0}
 .plink{margin:8px 0 0}
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Carousel */
-.car{position:relative;overflow:hidden;border-radius:8px;background:#101a24}
+/* Carousel (photos and videos at the top of a project) */
+.car{position:relative;border-radius:8px;background:#101a24;overflow:hidden;margin-top:14px}
+.car-view{margin:16px 60px;overflow:hidden}
 .car-track{display:flex;transition:transform .35s ease}
-.car-page{flex:0 0 100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 60px;box-sizing:border-box}
-.car-tile{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden;min-width:0}
-.car-tile.empty{background:transparent}
-.car-tile img,.car-tile video{width:100%;height:100%;object-fit:contain;display:block}
-.car-tile img{cursor:zoom-in}
-.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2;display:flex;align-items:center;justify-content:center;padding:0;font-size:0;line-height:0}
+.car-tile{flex:0 0 calc(100% / var(--n));padding:0 6px;box-sizing:border-box;min-width:0}
+.car-media{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden}
+.car-media img,.car-media video{width:100%;height:100%;object-fit:contain;display:block}
+.car-media img{cursor:zoom-in}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:5;display:flex;align-items:center;justify-content:center;padding:0;font-size:0;line-height:0}
 .car-arrow:hover{background:#fff}
 .car-arrow::before{content:"";width:13px;height:13px;border-top:3px solid currentColor;border-right:3px solid currentColor;transform:rotate(45deg);margin-left:-3px}
 .car-arrow.prev{left:10px}
@@ -132,7 +132,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
 
 /* Page content (viewer and editor) */
-.body{font-size:1.02rem;color:var(--text)}
+.body{font-size:1.08rem;color:var(--text)}
 .body p{margin:0 0 14px;line-height:1.7}
 .body h2{font-size:1.5rem;color:var(--navy);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #e3eef7;line-height:1.25}
 .body h3{font-size:1.2rem;color:var(--navy);margin:22px 0 8px;line-height:1.3}
@@ -159,9 +159,9 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .mv-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;padding:16px}
 .mv-reset{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
-/* PDFs and PowerPoint files */
-.rfile iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
-.rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px;font-size:.92rem;color:var(--navy)}
+/* PDFs and PowerPoint files (taller, wider preview) */
+.rfile iframe{width:100%;height:1100px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
+.rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px;font-size:.95rem;color:var(--navy)}
 .rfile-bar a{color:var(--blue);font-weight:600;white-space:nowrap}
 .fs-btn{background:var(--blue);color:#fff;border:0;border-radius:6px;padding:6px 12px;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .fs-btn:hover{background:var(--blue-d)}
@@ -186,23 +186,24 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rdel{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;background:#c0392b;color:#fff;text-align:center;line-height:24px;font-size:16px;cursor:pointer;display:none;z-index:4}
 .rimg.sel .rdel{display:block}
 
-/* Full-page editor */
+/* Full-page editor (wider) */
 #editPage{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:65;display:none}
 #editPage.open{display:block}
-.ewrap{max-width:860px;margin:0 auto;padding:24px 20px 70px}
+.ewrap{max-width:1080px;margin:0 auto;padding:24px 40px 70px}
 .ewrap input.big-in{font-size:1.3rem;font-weight:600;color:var(--navy)}
 .ed-box{background:#fff;border:1px solid #c9d6e2;border-radius:8px;margin-top:6px}
 .tb{position:sticky;top:56px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;background:#f7fafc;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
 .tb button{background:#fff;border:1px solid #c9d6e2;border-radius:6px;padding:5px 9px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy);white-space:nowrap}
 .tb button:hover{background:#eef4fa}
+.tb button.car-on{background:#e7f0f8;border-color:var(--blue);color:var(--blue-d);font-weight:600}
 .tb select{width:auto;padding:5px 8px;font-size:.85rem;color:var(--navy)}
 #ffont{width:165px}
 .tb .sep{width:1px;height:22px;background:#c9d6e2;margin:0 4px}
-.ed-frame{padding:28px 40px}
+.ed-frame{padding:32px 56px}
 #editor{min-height:460px;outline:none}
 #editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, files, and 3D models.";color:#9aa8b6}
 
-/* Lightbox (photos) */
+/* Photo lightbox */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
 .lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px}
@@ -233,11 +234,12 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
   .doc{padding:20px 16px 60px}
   .doc h1{font-size:1.6rem}
-  .car-page{padding:14px 46px;gap:8px}
-  .car-arrow{width:36px;height:36px}
+  .ewrap{padding:20px 14px 60px}
   .ed-frame{padding:16px}
   .tb{top:56px}
   #ffont{width:130px}
+  .car-view{margin:14px 46px}
+  .car-arrow{width:36px;height:36px}
   .lb-stage{padding:50px 10px}
   .lb-btn{width:44px;height:44px}
   .lb-prev{left:6px}
@@ -248,21 +250,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   .fs-name{max-width:45vw}
 }
 </style>
-/* Wider project pages, editor, and PDF viewers */
-.doc{max-width:1040px;padding:30px 56px 80px}
-.doc h1{font-size:2.2rem}
-.doc .lead{font-size:1.15rem}
-.body{font-size:1.08rem}
-.ewrap{max-width:1080px;padding:24px 40px 70px}
-.ed-frame{padding:32px 56px}
-.rfile iframe{height:1100px}
-.rfile-bar{font-size:.95rem}
-@media (max-width:600px){
-  .doc{padding:20px 16px 60px}
-  .ewrap{padding:20px 14px 60px}
-  .ed-frame{padding:16px}
-  .rfile iframe{height:75vh}
-}
 </head>
 <body>
 
@@ -373,6 +360,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <button type="button" data-cmd="wr">Wrap text right</button>
         <button type="button" data-cmd="wc">Center</button>
         <span class="sep"></span>
+        <button type="button" id="carToggle" data-action="car-toggle" title="Show or hide the photo carousel at the top of this project">Top photo box: On</button>
+        <span class="sep"></span>
         <button type="button" data-cmd="undo">Undo</button>
         <button type="button" data-cmd="redo">Redo</button>
         <button type="button" data-cmd="clear">Clear format</button>
@@ -469,6 +458,7 @@ const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
 /* ============ State ============ */
 let site = {}, projects = [];
 let editingId = null;
+let editCarouselOn = true;     // Top photo box setting for the open project
 let viewImages = [], lbIndex = 0;
 let savedRange = null;
 const blobMap = new Map();     // temporary files: blob URL -> { blob, kind, ext, name }
@@ -607,9 +597,7 @@ function shrink(file, max) {
 }
 
 function checkSize(f, limitMB, what) {
-  if (f.size > limitMB * 1024 * 1024) {
-    throw new Error(`${f.name} is larger than ${limitMB} MB. ${what}`);
-  }
+  if (f.size > limitMB * 1024 * 1024) throw new Error(`${f.name} is larger than ${limitMB} MB. ${what}`);
 }
 
 /* ============ Page content HTML ============ */
@@ -675,8 +663,8 @@ function legacyHTML(p) {
         const tag = b.style === "number" ? "ol" : "ul";
         h += `<${tag}>${lines(b.text).map(x => `<li>${inline(esc(x))}</li>`).join("")}</${tag}>`;
       }
-      else if (b.type === "image" && b.src) h += imgFig(b.src, sizeW(b.size));
-      else if (b.type === "video" && b.src) h += vidFig(b.src, sizeW(b.size));
+      else if (b.type === "image" && b.src) h += imgFig(b.src, b.size === "medium" ? 70 : b.size === "small" ? 45 : 100);
+      else if (b.type === "video" && b.src) h += vidFig(b.src, b.size === "medium" ? 70 : b.size === "small" ? 45 : 100);
       else if (b.type === "model" && b.src) h += modelFig(b.src, b.name || "3D model", modelExt(b.name));
       else if (b.type === "divider") h += "<hr>";
     }
@@ -982,56 +970,62 @@ function initModelViewers(root) {
 
 window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
-/* ============ Carousel ============ */
+/* ============ Carousel (photos and videos at the top of a project) ============ */
+// Two items per view when there are 3 or more, one per view when there are 2
 function carouselHTML(items) {
   if (!items.length) return "";
-  const pages = [];
-  for (let i = 0; i < items.length; i += 2) pages.push(items.slice(i, i + 2));
-  const multi = pages.length > 1;
+  const visible = items.length >= 3 ? 2 : 1;
+  const max = items.length - visible;
+  const tiles = items.map(it => `
+    <div class="car-tile"><div class="car-media">
+      ${it.video
+        ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
+        : `<img src="${esc(it.src)}" alt="" loading="lazy">`}
+    </div></div>`).join("");
   return `
-    <div class="car" data-page="0" data-pages="${pages.length}">
-      <div class="car-track">
-        ${pages.map(pg => `
-          <div class="car-page">
-            ${pg.map(it => it.video
-              ? `<div class="car-tile"><video src="${esc(it.src)}" controls playsinline preload="metadata"></video></div>`
-              : `<div class="car-tile"><img src="${esc(it.src)}" alt="" loading="lazy"></div>`).join("")}
-            ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
-          </div>`).join("")}
-      </div>
-      ${multi ? `
-        <button class="car-arrow prev" data-action="car" data-dir="-1" aria-label="Previous" disabled></button>
-        <button class="car-arrow next" data-action="car" data-dir="1" aria-label="Next"></button>` : ""}
+    <div class="car" data-page="0" data-max="${max}" data-visible="${visible}" data-total="${items.length}">
+      <div class="car-view"><div class="car-track" style="--n:${visible}">${tiles}</div></div>
+      ${items.length > 1 ? `
+        <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
+        <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"${max === 0 ? " disabled" : ""}></button>` : ""}
     </div>
-    ${multi ? `<p class="car-count">1–2 of ${items.length}</p>` : ""}
+    ${items.length > 1 ? `<p class="car-count">1–${visible} of ${items.length}</p>` : ""}
     <p class="car-hint">Click a photo to view it full size.</p>`;
 }
 
 function carStep(car, dir) {
-  const pages = Number(car.dataset.pages);
-  const page = Math.max(0, Math.min(pages - 1, Number(car.dataset.page) + dir));
+  if (!car) return;
+  const max = Number(car.dataset.max), visible = Number(car.dataset.visible), total = Number(car.dataset.total);
+  const page = Math.max(0, Math.min(max, Number(car.dataset.page) + dir));
   car.dataset.page = page;
-  car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
+  car.querySelector(".car-track").style.transform = `translateX(-${page * 100 / visible}%)`;
   car.querySelector(".prev").disabled = page === 0;
-  car.querySelector(".next").disabled = page === pages - 1;
-  const total = car.querySelectorAll(".car-tile:not(.empty)").length;
-  const first = page * 2 + 1;
-  const last = Math.min(first + 1, total);
+  car.querySelector(".next").disabled = page === max;
   const count = car.nextElementSibling;
-  if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
+  if (count && count.classList.contains("car-count")) {
+    count.textContent = `${page + 1}–${Math.min(page + visible, total)} of ${total}`;
+  }
 }
 
 /* ============ Project viewer ============ */
+// Media comes from the page content AND the saved media list, so nothing is missed
 function openView(p, preview = false) {
   if (!p) return;
   const html = legacyHTML(p);
   const tmp = document.createElement("div");
   tmp.innerHTML = html;
 
-  const items = [...tmp.querySelectorAll("img, video")]
-    .filter(el => el.getAttribute("src"))
-    .map(el => ({ video: el.tagName === "VIDEO", src: el.getAttribute("src") }));
-  viewImages = [...new Set(items.filter(i => !i.video).map(i => i.src))];
+  const seen = new Set(), items = [];
+  const add = (src, video) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    items.push({ src, video });
+  };
+  tmp.querySelectorAll("img, video").forEach(el => add(el.getAttribute("src"), el.tagName === "VIDEO"));
+  (p.photos || []).forEach(s => add(s, isVideo(s)));
+
+  viewImages = items.filter(i => !i.video).map(i => i.src);
+  const showTop = p.showCarousel !== false;
 
   const v = $("#viewPage");
   v.innerHTML = `
@@ -1045,7 +1039,7 @@ function openView(p, preview = false) {
     <article class="doc">
       <h1>${esc(p.title)}</h1>
       <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-      ${carouselHTML(items)}
+      ${showTop ? carouselHTML(items) : ""}
       ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
       <div class="body">${html}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
@@ -1064,12 +1058,20 @@ function closeView() {
 }
 
 /* ============ Project editor ============ */
+function paintCarToggle() {
+  const b = $("#carToggle");
+  b.textContent = editCarouselOn ? "Top photo box: On" : "Top photo box: Off";
+  b.classList.toggle("car-on", editCarouselOn);
+}
+
 function openEditor(id) {
   if (!requireToken()) return;
   editingId = id;
   const p = id ? projects.find(x => x.id === id) : null;
   blobMap.clear();
   savedRange = null;
+  editCarouselOn = p ? p.showCarousel !== false : true;
+  paintCarToggle();
 
   $("#editPageTitle").textContent = p ? "Edit project" : "New project";
   $("#f-title").value = p?.title || "";
@@ -1254,7 +1256,7 @@ const CMDS = {
   model: () => $("#inEdModel").click()
 };
 
-// Returns every temporary (blob:) address used in the content
+// Every temporary (blob:) address used in the content
 function tempUrls(root) {
   const out = new Set();
   root.querySelectorAll("*").forEach(el => ["src", "data-src", "href"].forEach(a => {
@@ -1275,6 +1277,15 @@ function repoPathFor(entry, id, n, ts) {
   if (entry.kind === "video") return `media/projects/${id}/${n}-${ts}.${entry.ext}`;
   if (entry.kind === "file") return `files/projects/${id}/${n}-${ts}-${safeName(entry.name)}`;
   return `models/projects/${id}/${ts}-${safeName(entry.name)}`;
+}
+
+function parseLinks(text) {
+  return String(text || "").split("\n").map(line => {
+    const [a, b] = line.split("|").map(s => s.trim());
+    if (b && /^(https?:\/\/|mailto:)/.test(b)) return { label: a || b, url: b };
+    if (a && /^(https?:\/\/|mailto:)/.test(a)) return { label: a, url: a };
+    return null;
+  }).filter(Boolean);
 }
 
 async function saveProject() {
@@ -1317,6 +1328,7 @@ async function saveProject() {
       tags: old.tags || [],
       teammates: old.teammates || [],
       status: $("#f-status").value,
+      showCarousel: editCarouselOn,
       photos: [...clone.querySelectorAll("img, video")].map(el => el.getAttribute("src")).filter(Boolean),
       content: clone.innerHTML
     };
@@ -1338,15 +1350,6 @@ async function saveProject() {
   }
 }
 
-function parseLinks(text) {
-  return String(text || "").split("\n").map(line => {
-    const [a, b] = line.split("|").map(s => s.trim());
-    if (b && /^(https?:\/\/|mailto:)/.test(b)) return { label: a || b, url: b };
-    if (a && /^(https?:\/\/|mailto:)/.test(a)) return { label: a, url: a };
-    return null;
-  }).filter(Boolean);
-}
-
 function previewProject() {
   openView({
     id: "preview",
@@ -1356,6 +1359,7 @@ function previewProject() {
     summary: $("#f-sum").value.trim(),
     skills: splitList($("#f-skills").value),
     links: parseLinks($("#f-links").value),
+    showCarousel: editCarouselOn,
     content: cleanEditor().innerHTML
   }, true);
 }
@@ -1732,11 +1736,19 @@ function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 /* ============ Clicks ============ */
 document.addEventListener("click", e => {
+  // Carousel arrows come first, so nothing else on the page can block them
+  const arrow = e.target.closest(".car-arrow");
+  if (arrow) {
+    e.preventDefault();
+    if (!arrow.disabled) carStep(arrow.closest(".car"), Number(arrow.dataset.carDir));
+    return;
+  }
+
   if (e.target.id === "modal") return closeModal();
   if (e.target.id === "lightbox") return closeLightbox();
 
   // Any photo on a project page opens full screen
-  const pageImg = e.target.closest("#viewPage .car img, #viewPage .body img");
+  const pageImg = e.target.closest("#viewPage .car-media img, #viewPage .body img");
   if (pageImg) return openLightbox(viewImages.indexOf(pageImg.getAttribute("src")));
 
   const el = e.target.closest("[data-action]");
@@ -1747,13 +1759,13 @@ document.addEventListener("click", e => {
     case "open": return openView(projects.find(x => x.id === id));
     case "view-close": return closeView();
     case "edit": closeView(); return openEditor(id);
-    case "car": return carStep(el.closest(".car"), Number(el.dataset.dir));
     case "mv-reset": return el.closest(".rmodel")?.querySelector(".mv")?.__reset?.();
     case "pdf-open": return openPdfFs(el.dataset.src, el.dataset.name || "Document.pdf");
     case "pdf-close": return closePdfFs();
     case "lb-prev": return lbStep(-1);
     case "lb-next": return lbStep(1);
     case "lb-close": return closeLightbox();
+    case "car-toggle": editCarouselOn = !editCarouselOn; return paintCarToggle();
     case "add-project": return openEditor(null);
     case "close-edit": if (confirm("Close without saving?")) closeEditor(); return;
     case "save-project": return saveProject();
@@ -1816,202 +1828,4 @@ async function start() {
 start();
 </script>
 </body>
-<style>
-.car{position:relative;border-radius:8px;background:#101a24;overflow:hidden}
-.car-view{margin:16px 60px;overflow:hidden}
-.car-track{display:flex;transition:transform .35s ease}
-.car-tile{flex:0 0 calc(100% / var(--n));padding:0 6px;box-sizing:border-box;min-width:0}
-.car-media{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden}
-.car-media img,.car-media video{width:100%;height:100%;object-fit:contain;display:block}
-.car-media img{cursor:zoom-in}
-@media (max-width:600px){.car-view{margin:14px 46px}}
-</style>
-
-<script>
-// Builds the carousel. Two items per view for 3+ items, one per view for 2 items.
-carouselHTML = function (items) {
-  if (!items.length) return "";
-  const visible = items.length >= 3 ? 2 : 1;
-  const maxPage = items.length - visible;
-  const multi = items.length > 1;
-  const tiles = items.map(it => `
-    <div class="car-tile"><div class="car-media">
-      ${it.video
-        ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
-        : `<img src="${esc(it.src)}" alt="" loading="lazy">`}
-    </div></div>`).join("");
-  return `
-    <div class="car" data-page="0" data-max="${maxPage}" data-visible="${visible}" data-total="${items.length}">
-      <div class="car-view">
-        <div class="car-track" style="--n:${visible}">${tiles}</div>
-      </div>
-      ${multi ? `
-        <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
-        <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"${maxPage === 0 ? " disabled" : ""}></button>` : ""}
-    </div>
-    ${multi ? `<p class="car-count">1–${visible} of ${items.length}</p>` : ""}
-    <p class="car-hint">Click a photo to view it full size.</p>`;
-};
-
-// Moves the carousel one item left or right, and updates the arrows and counter
-carStep = function (car, dir) {
-  if (!car) return;
-  const max = Number(car.dataset.max);
-  const visible = Number(car.dataset.visible);
-  const total = Number(car.dataset.total);
-  const page = Math.max(0, Math.min(max, Number(car.dataset.page) + dir));
-  car.dataset.page = page;
-  car.querySelector(".car-track").style.transform = `translateX(-${page * 100 / visible}%)`;
-  car.querySelector(".prev").disabled = page === 0;
-  car.querySelector(".next").disabled = page === max;
-  const count = car.nextElementSibling;
-  if (count && count.classList.contains("car-count")) {
-    count.textContent = `${page + 1}–${Math.min(page + visible, total)} of ${total}`;
-  }
-};
-
-// Arrow clicks are handled first, so nothing else on the page can block them
-document.getElementById("viewPage").addEventListener("click", e => {
-  const btn = e.target.closest(".car-arrow");
-  if (!btn) return;
-  e.preventDefault();
-  e.stopPropagation();
-  if (btn.disabled) return;
-  carStep(btn.closest(".car"), Number(btn.dataset.carDir));
-}, true);
-</script>
-<script>
-(function () {
-  // Builds the carousel: two items per page, arrows on each side
-  carouselHTML = function (items) {
-    if (!items.length) return "";
-    const pages = [];
-    for (let i = 0; i < items.length; i += 2) pages.push(items.slice(i, i + 2));
-    const multi = pages.length > 1;
-    return `
-      <div class="car" data-page="0" data-pages="${pages.length}" data-total="${items.length}">
-        <div class="car-track">
-          ${pages.map(pg => `
-            <div class="car-page">
-              ${pg.map(it => it.video
-                ? `<div class="car-tile"><video src="${esc(it.src)}" controls playsinline preload="metadata"></video></div>`
-                : `<div class="car-tile"><img src="${esc(it.src)}" alt="" loading="lazy"></div>`).join("")}
-              ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
-            </div>`).join("")}
-        </div>
-        ${multi ? `
-          <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
-          <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"></button>` : ""}
-      </div>
-      ${multi ? `<p class="car-count">1–2 of ${items.length}</p>` : ""}
-      <p class="car-hint">Click a photo to view it full size.</p>`;
-  };
-
-  // Moves the carousel one page and updates the arrows and counter
-  carStep = function (car, dir) {
-    if (!car) return;
-    const pages = Number(car.dataset.pages);
-    const page = Math.max(0, Math.min(pages - 1, Number(car.dataset.page) + dir));
-    car.dataset.page = page;
-    car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
-    car.querySelector(".prev").disabled = page === 0;
-    car.querySelector(".next").disabled = page === pages - 1;
-    const total = Number(car.dataset.total);
-    const first = page * 2 + 1;
-    const last = Math.min(first + 1, total);
-    const count = car.nextElementSibling;
-    if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
-  };
-
-  // Arrow clicks are handled first, so the photo viewer and other click handlers can't take them
-  document.getElementById("viewPage").addEventListener("click", e => {
-    const btn = e.target.closest(".car-arrow");
-    if (!btn) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (btn.disabled) return;
-    carStep(btn.closest(".car"), Number(btn.dataset.carDir));
-  }, true);
-})();
-</script>
-<style>
-.tb button.car-on{background:#e7f0f8;border-color:#2e6fb0;color:#245a92;font-weight:600}
-</style>
-
-<script>
-(function () {
-  let carouselOn = true;
-
-  // Adds the toggle to the editor toolbar
-  const tb = document.getElementById("tb");
-  const sep = document.createElement("span");
-  sep.className = "sep";
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "carToggle";
-  btn.title = "Show or hide the photo carousel at the top of this project";
-  tb.appendChild(sep);
-  tb.appendChild(btn);
-
-  function paintToggle() {
-    btn.textContent = carouselOn ? "Top photo box: On" : "Top photo box: Off";
-    btn.classList.toggle("car-on", carouselOn);
-  }
-
-  btn.addEventListener("click", () => {
-    carouselOn = !carouselOn;
-    paintToggle();
-  });
-
-  // Opening a project sets the toggle to that project's saved choice
-  const _openEditor = openEditor;
-  openEditor = function (id) {
-    _openEditor(id);
-    const p = id ? projects.find(x => x.id === id) : null;
-    carouselOn = p ? p.showCarousel !== false : true;
-    paintToggle();
-  };
-
-  // New projects get an ID before saving, so the choice can be attached to them
-  const _saveProject = saveProject;
-  saveProject = async function () {
-    if (!editingId && $("#f-title").value.trim()) {
-      editingId = slugify($("#f-title").value.trim()) + "-" + Date.now().toString(36);
-    }
-    await _saveProject();
-    const p = projects.find(x => x.id === editingId);
-    if (p) p.showCarousel = carouselOn;
-  };
-
-  // Writes the toggle into the saved project record
-  const _putFile = putFile;
-  putFile = async function (path, bytes, message) {
-    if (path === "data/projects.json" && editingId) {
-      try {
-        const list = JSON.parse(new TextDecoder().decode(bytes));
-        const rec = list.find(x => x.id === editingId);
-        if (rec) {
-          rec.showCarousel = carouselOn;
-          bytes = new TextEncoder().encode(JSON.stringify(list, null, 2));
-        }
-      } catch (e) { /* leave the file unchanged */ }
-    }
-    return _putFile(path, bytes, message);
-  };
-
-  // Hides the carousel on the project page (and in the preview) when it's off
-  const _openView = openView;
-  openView = function (p, preview = false) {
-    _openView(p, preview);
-    if (!p) return;
-    const show = preview ? carouselOn : p.showCarousel !== false;
-    if (!show) {
-      document.querySelectorAll("#viewPage .car, #viewPage .car-count, #viewPage .car-hint")
-        .forEach(n => n.remove());
-    }
-  };
-
-  paintToggle();
-})();
-</script>
 </html>
