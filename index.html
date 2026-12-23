@@ -1816,6 +1816,60 @@ async function start() {
 start();
 </script>
 </body>
+<script>
+(function () {
+  // Builds the carousel: two items per page, arrows on each side
+  carouselHTML = function (items) {
+    if (!items.length) return "";
+    const pages = [];
+    for (let i = 0; i < items.length; i += 2) pages.push(items.slice(i, i + 2));
+    const multi = pages.length > 1;
+    return `
+      <div class="car" data-page="0" data-pages="${pages.length}" data-total="${items.length}">
+        <div class="car-track">
+          ${pages.map(pg => `
+            <div class="car-page">
+              ${pg.map(it => it.video
+                ? `<div class="car-tile"><video src="${esc(it.src)}" controls playsinline preload="metadata"></video></div>`
+                : `<div class="car-tile"><img src="${esc(it.src)}" alt="" loading="lazy"></div>`).join("")}
+              ${pg.length === 1 ? `<div class="car-tile empty"></div>` : ""}
+            </div>`).join("")}
+        </div>
+        ${multi ? `
+          <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
+          <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"></button>` : ""}
+      </div>
+      ${multi ? `<p class="car-count">1–2 of ${items.length}</p>` : ""}
+      <p class="car-hint">Click a photo to view it full size.</p>`;
+  };
+
+  // Moves the carousel one page and updates the arrows and counter
+  carStep = function (car, dir) {
+    if (!car) return;
+    const pages = Number(car.dataset.pages);
+    const page = Math.max(0, Math.min(pages - 1, Number(car.dataset.page) + dir));
+    car.dataset.page = page;
+    car.querySelector(".car-track").style.transform = `translateX(-${page * 100}%)`;
+    car.querySelector(".prev").disabled = page === 0;
+    car.querySelector(".next").disabled = page === pages - 1;
+    const total = Number(car.dataset.total);
+    const first = page * 2 + 1;
+    const last = Math.min(first + 1, total);
+    const count = car.nextElementSibling;
+    if (count && count.classList.contains("car-count")) count.textContent = `${first}–${last} of ${total}`;
+  };
+
+  // Arrow clicks are handled first, so the photo viewer and other click handlers can't take them
+  document.getElementById("viewPage").addEventListener("click", e => {
+    const btn = e.target.closest(".car-arrow");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (btn.disabled) return;
+    carStep(btn.closest(".car"), Number(btn.dataset.carDir));
+  }, true);
+})();
+</script>
 <style>
 .tb button.car-on{background:#e7f0f8;border-color:#2e6fb0;color:#245a92;font-weight:600}
 </style>
