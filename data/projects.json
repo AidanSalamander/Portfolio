@@ -20,9 +20,9 @@
     "status": "published",
     "photos": [
       "images/projects/desktop-lathe-mxxqhci4/1-mxzb1l75.jpg",
-      "images/projects/desktop-lathe-mxxqhci4/1-mxzk8osn.jpg"
+      "media/projects/desktop-lathe-mxxqhci4/1-mxzkw8vp.mp4"
     ],
-    "content": "<p><span style=\"font-size: 1.02rem;\"></span></p><h2>Project Overview</h2><figure class=\"rimg\" style=\"width: 72.3%;\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxzb1l75.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.02rem;\">In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers.</span></p><p>Over the course of a semester, my team and I</p><figure class=\"rimg\" style=\"width:60%\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxzk8osn.jpg\" alt=\"\"></figure><p><br></p><h2>Spindle</h2>",
+    "content": "<p><span style=\"font-size: 1.02rem;\"></span></p><h2>Project Overview</h2><figure class=\"rimg\" style=\"width: 72.3%;\"><img src=\"images/projects/desktop-lathe-mxxqhci4/1-mxzb1l75.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.02rem;\">In Spring 2026, I enrolled in MIT's Elements of Mechanical Design course, which offers.</span></p><p>Over the course of a semester, my team and I</p><p><p><br></p></p><figure class=\"rimg\" style=\"width:60%\"><video src=\"media/projects/desktop-lathe-mxxqhci4/1-mxzkw8vp.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></figure><h2>Spindle</h2>",
     "showCarousel": true
   },
   {
