@@ -1816,4 +1816,84 @@ async function start() {
 start();
 </script>
 </body>
+<style>
+.tb button.car-on{background:#e7f0f8;border-color:#2e6fb0;color:#245a92;font-weight:600}
+</style>
+
+<script>
+(function () {
+  let carouselOn = true;
+
+  // Adds the toggle to the editor toolbar
+  const tb = document.getElementById("tb");
+  const sep = document.createElement("span");
+  sep.className = "sep";
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.id = "carToggle";
+  btn.title = "Show or hide the photo carousel at the top of this project";
+  tb.appendChild(sep);
+  tb.appendChild(btn);
+
+  function paintToggle() {
+    btn.textContent = carouselOn ? "Top photo box: On" : "Top photo box: Off";
+    btn.classList.toggle("car-on", carouselOn);
+  }
+
+  btn.addEventListener("click", () => {
+    carouselOn = !carouselOn;
+    paintToggle();
+  });
+
+  // Opening a project sets the toggle to that project's saved choice
+  const _openEditor = openEditor;
+  openEditor = function (id) {
+    _openEditor(id);
+    const p = id ? projects.find(x => x.id === id) : null;
+    carouselOn = p ? p.showCarousel !== false : true;
+    paintToggle();
+  };
+
+  // New projects get an ID before saving, so the choice can be attached to them
+  const _saveProject = saveProject;
+  saveProject = async function () {
+    if (!editingId && $("#f-title").value.trim()) {
+      editingId = slugify($("#f-title").value.trim()) + "-" + Date.now().toString(36);
+    }
+    await _saveProject();
+    const p = projects.find(x => x.id === editingId);
+    if (p) p.showCarousel = carouselOn;
+  };
+
+  // Writes the toggle into the saved project record
+  const _putFile = putFile;
+  putFile = async function (path, bytes, message) {
+    if (path === "data/projects.json" && editingId) {
+      try {
+        const list = JSON.parse(new TextDecoder().decode(bytes));
+        const rec = list.find(x => x.id === editingId);
+        if (rec) {
+          rec.showCarousel = carouselOn;
+          bytes = new TextEncoder().encode(JSON.stringify(list, null, 2));
+        }
+      } catch (e) { /* leave the file unchanged */ }
+    }
+    return _putFile(path, bytes, message);
+  };
+
+  // Hides the carousel on the project page (and in the preview) when it's off
+  const _openView = openView;
+  openView = function (p, preview = false) {
+    _openView(p, preview);
+    if (!p) return;
+    const show = preview ? carouselOn : p.showCarousel !== false;
+    if (!show) {
+      document.querySelectorAll("#viewPage .car, #viewPage .car-count, #viewPage .car-hint")
+        .forEach(n => n.remove());
+    }
+  };
+
+  paintToggle();
+})();
+</script>
 </html>
