@@ -176,8 +176,10 @@
     "showCarousel": true,
     "showExtra": false,
     "extraPhotos": [],
-    "photos": [],
-    "content": ""
+    "photos": [
+      "images/projects/rc-car-wheels-mass-manufacturing-my1605iq/1-my264cmd.jpg"
+    ],
+    "content": "<h2>Overview</h2><div><figure class=\"rimg wr\" style=\"width: 40%;\"><img src=\"images/projects/rc-car-wheels-mass-manufacturing-my1605iq/1-my264cmd.jpg\" alt=\"\"></figure><p><br></p></div>"
   },
   {
     "id": "designing-and-fabricating-a-robot-my25tm5f",
