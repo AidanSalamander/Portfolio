@@ -1828,4 +1828,23 @@ async function start() {
 start();
 </script>
 </body>
+<style>
+/* Project cards: all the same size */
+.grid{grid-auto-rows:400px}
+.grid > .card{height:400px}
+.grid > .tile{height:400px;min-height:0}
+.card{display:flex;flex-direction:column}
+.cimg{height:200px;aspect-ratio:auto;flex-shrink:0}
+.cimg img,.cimg video{width:100%;height:100%;object-fit:cover}
+.cbody{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.csum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{margin-top:auto;padding-top:8px}
+
+/* Photos and videos in the top carousel: all cropped to the same size */
+.car-media{aspect-ratio:4/3;width:100%}
+.car-media img,.car-media video{width:100%;height:100%;object-fit:cover}
+
+/* Gallery photos on the home page: same square crop */
+.ph img,.ph video{object-fit:cover}
+</style>
 </html>
