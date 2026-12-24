@@ -5,7 +5,14 @@
     "location": "San Diego, CA",
     "start": "2026-04-07",
     "end": "2026-04-09",
-    "description": "",
-    "items": []
+    "description": "I attended the ARPA-E Energy Innovation Summit in April 2026 as a participant in the Student PITCHES Competition, which gave me the opportunity to present my research on rapid swap batteries to an audience of students, industry leaders, and ARPA-E Fellows. Importantly, I was able to bring attention to the growing disparity in electric vehicle progress between the U.S. and China and highlight the advantages that rapid swap battery vehicles have over traditional, fixed-battery electric vehicles. Moreover, I was able to provide a high-level overview on the planar electrical and coolant connectors that my labmate and I are developing, which will help improve the robustness and reliability of rapid swap battery systems. Planar connectors could also help create standard EV batteries that would allow batteries to be swapped between different vehicle manufacturers.",
+    "items": [
+      {
+        "type": "presentation",
+        "title": "Aidan Salazar ARPA-E Draft 4-3-2026",
+        "name": "Aidan Salazar ARPA-E Draft 4-3-2026 .pptx",
+        "src": "files/conferences/arpa-e-summit-my14fmkg/my14swx0-1-Aidan-Salazar-ARPA-E-Draft-4-3-2026-.pptx"
+      }
+    ]
   }
 ]
