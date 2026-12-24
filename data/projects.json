@@ -178,5 +178,51 @@
     "extraPhotos": [],
     "photos": [],
     "content": ""
+  },
+  {
+    "id": "designing-and-fabricating-a-robot-my25tm5f",
+    "title": "Designing and Fabricating a Robot",
+    "category": "Mechanical Engineering",
+    "date": "2023-05-09",
+    "summary": "In Design and Manufacturing I, I designed and fabricated a small robot using mills, lathes, band saws, and other tools available to me in the Pappalardo Lab.",
+    "skills": [],
+    "links": [],
+    "files": [],
+    "tags": [],
+    "teammates": [],
+    "status": "published",
+    "showCarousel": true,
+    "showExtra": true,
+    "extraPhotos": [
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-1-my25tm5f.jpg",
+        "video": false
+      },
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-2-my25tm5f.jpg",
+        "video": false
+      },
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-3-my25tm5f.jpg",
+        "video": false
+      },
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-4-my25tm5f.jpg",
+        "video": false
+      },
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-5-my25tm5f.jpg",
+        "video": false
+      },
+      {
+        "src": "images/projects/designing-and-fabricating-a-robot-my25tm5f/extra-6-my25tm5f.jpg",
+        "video": false
+      }
+    ],
+    "photos": [
+      "images/projects/designing-and-fabricating-a-robot-my25tm5f/1-my25tm5f.jpg",
+      "images/projects/designing-and-fabricating-a-robot-my25tm5f/2-my25tm5f.jpg"
+    ],
+    "content": "<h2>Overview</h2><div><figure class=\"rimg wr\" style=\"width: 25.9%;\"><img src=\"images/projects/designing-and-fabricating-a-robot-my25tm5f/1-my25tm5f.jpg\" alt=\"\"></figure><p>As a student in 2.007 (Design and Manufacturing I), I was tasked with designing, machining, and building a robot to compete in a point-based game. Throughout the semester, I worked through the full engineering design process, iterating on my design to maximize performance and reliability. My final robot can be seen in the picture to the right.</p><p><br></p><h2>Mini-Me</h2><div><figure class=\"rimg wr\" style=\"width: 29.4%;\"><img src=\"images/projects/designing-and-fabricating-a-robot-my25tm5f/2-my25tm5f.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.08rem;\">I began by fabricating a basic chassis, which was a required step for all students. The chassis consists of two powered drive wheels and a small caster; the small robot is referred to as a \"Mini-Me.\" Using sheet metal, I fabricated the chassis with a band saw, bending brake, and punch press. Once assembled with servos and wheels, I tested its ability to navigate the game board and climb a steep hill. To ensure the robot wouldn't slip or tip when climb</span><span style=\"font-size: 1.08rem;\">ing the hill, I calculated the robot's center of mass and measured the coefficient of static friction between the rubber tires on the wheel and the wooden&nbsp;</span><span style=\"font-size: 1.08rem;\">ramp.</span><span style=\"font-size: 1.08rem;\">&nbsp;Using the center of mass, coefficient of friction, and slope of the ramp, I calculated the correct placement of&nbsp;</span><span style=\"font-size: 1.08rem;\">the center of mass and adjusted the robot's battery pack so that the center of mass sat roughly over the drive wheels when it climbed the ramp. I have included photo's of the calculations from my engineering notebook in the photo carousel above.&nbsp;</span></p></div><h2>Most Critical Module (MCM)</h2><p>With the chassis complete, I turned my attention to designing my Most Critical Module (MCM), the primary mechanism for scoring points. I decided to optimize my robot for spinning a centrifuge at the top of the hill, as it was the most reliable scoring method. To achieve this, I calculated the required torque and speed for maximum power output and allocated two of my four motors to the task. After analyzing the torque-speed curves of the available motors, I selected two 35:1 LDO motors that, with a 1:1 gear ratio, would allow me to score consistently. Using SolidWorks, I designed the module and fabricated it in the machine shop with a mill and lathe. Initial testing showed that the module was effective but only achieved about half of the maximum possible points. Realizing that I could dedicate additional motors to this task, I redesigned the MCM to incorporate four motors with higher speed and lower torque output. Because I had more motors distributing the load, I could afford to use motors with lower torque. I also introduced a 2:3 gear ratio to further increase speed and rewired the module to increase voltage to the motors. These refinements significantly improved performance, allowing me to maximize my centrifuge score.</p><p><br></p><p>While refining the MCM, I also designed a new chassis to accommodate the upgraded module and leave room for an additional score-multiplying mechanism. I repeated my earlier center of gravity analysis to ensure the robot remained stable with the added components. Once the new chassis and MCM were completed, I integrated all systems and began testing on the game board. At this stage, I also started developing an autonomous sequence, as any points scored during this phase were doubled. After two weeks of coding and refinement, I created a reliable autonomous routine that consistently scored full points on one centrifuge. To improve the accuracy of my robots driving during the autonomous phase, I fabricated a custom jig that ensured my robot consistently aligned with the centrifuge, preventing misalignment during matches.</p><p><br></p><p>Although I had originally planned to build a score-multiplying mechanism, time constraints forced me to prioritize my coursework and focus on refining my existing design. Despite this, my simple, reliable, and well-executed strategy carried me to the quarterfinals of the competition before I was ultimately eliminated. This project deepened my understanding of mechanical design, precision machining, CAD modeling, and system integration. More importantly, it taught me the value of design iteration, strategic decision-making, and making engineering trade-offs under real-world constraints.</p></div>"
   }
 ]
