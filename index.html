@@ -52,7 +52,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .section{margin:34px 0}
 .section h2{font-size:1.15rem;color:var(--navy);margin:0 0 14px}
 
-/* Project cards: identical size, text on a white panel */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;grid-auto-rows:400px}
 .card{position:relative;height:400px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
@@ -92,7 +91,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 0}
 .footer button{background:none;border:0;color:var(--blue);cursor:pointer;font:inherit;text-decoration:underline}
 
-/* Intro pop-up */
 .modal{position:fixed;inset:0;background:rgba(15,30,50,.6);display:none;justify-content:center;align-items:flex-start;overflow:auto;padding:40px 16px;z-index:50}
 .modal.open{display:flex}
 .sheet{background:#fff;border-radius:10px;width:100%;max-width:720px;padding:26px;position:relative}
@@ -104,7 +102,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 
-/* Project viewer */
 #viewPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
 #viewPage.open{display:block}
 .vbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:5}
@@ -116,7 +113,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Carousel */
 .car{position:relative;border-radius:8px;background:#101a24;overflow:hidden;margin-top:14px}
 .car-view{margin:16px 60px;overflow:hidden}
 .car-track{display:flex;transition:transform .35s ease}
@@ -134,7 +130,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
 .car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
 
-/* Collapsible photos & videos section at the bottom of a project */
 .xtra{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
 .xtra summary{padding:14px 18px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
 .xtra summary::-webkit-details-marker{display:none}
@@ -145,7 +140,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .xtra-grid img{cursor:zoom-in}
 .xtra-edit{margin-top:14px;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:16px}
 
-/* Page content */
 .body{font-size:1.08rem;color:var(--text)}
 .body p{margin:0 0 14px;line-height:1.7}
 .body h2{font-size:1.5rem;color:var(--navy);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #e3eef7;line-height:1.25}
@@ -182,7 +176,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rfile-box strong{display:block;color:var(--navy);margin:8px 0 4px;word-break:break-word}
 .rfile-box a{color:var(--blue);font-weight:600}
 
-/* Editor */
 #editor .rimg img{cursor:grab}
 #editor .rfile iframe{pointer-events:none}
 #editor .fs-btn{display:none}
@@ -493,7 +486,7 @@ const inline = s => s
   .replace(/\*(.+?)\*/g, "<em>$1</em>")
   .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
 const VIDEO_RE = /\.(mp4|mov|webm|m4v)$/i;
-const isVideo = src => VIDEO_RE.test(src || "");
+const isVideo = src => VIDEO_RE.test(String(src || "").split("?")[0]);
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
 const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
 const modelExt = name => String(name || "").split(".").pop().toLowerCase();
@@ -635,7 +628,7 @@ function mdToHTML(text) {
   }).join("");
 }
 
-// Returns a project's page as HTML. Older formats are converted here.
+// A project's page as HTML. Older formats are converted here.
 function legacyHTML(p) {
   if (typeof p.content === "string") return p.content;
   let h = "";
@@ -660,22 +653,35 @@ function legacyHTML(p) {
   return h;
 }
 
-// Every photo and video in a project's page content, in order
+// Photos and videos in the page text, in order
 function mediaOf(p) {
   const tmp = document.createElement("div");
   tmp.innerHTML = legacyHTML(p);
-  const seen = new Set(), out = [];
-  const add = (src, video) => { if (src && !seen.has(src)) { seen.add(src); out.push({ src, video }); } };
-  tmp.querySelectorAll("img, video").forEach(el => add(el.getAttribute("src"), el.tagName === "VIDEO"));
-  (p.photos || []).forEach(s => add(s, isVideo(s)));
+  const out = [];
+  tmp.querySelectorAll("img, video").forEach(el => {
+    const src = el.getAttribute("src");
+    if (src) out.push({ src, video: el.tagName === "VIDEO" || isVideo(src) });
+  });
   return out;
 }
 
-// Photos and videos in the collapsible section
+// Photos and videos in the Photos & videos section
 function extrasOf(p) {
   return (p.extraPhotos || [])
-    .map(x => ({ src: x.src, video: x.video === true || (x.video === undefined && isVideo(x.src)) }))
-    .filter(x => x.src);
+    .filter(x => x && x.src)
+    .map(x => ({ src: x.src, video: x.video === true || (x.video !== false && isVideo(x.src)) }));
+}
+
+// Everything that goes in the top carousel: page text media first, then the section, no duplicates
+function carouselItemsOf(p) {
+  const items = [], seen = new Set();
+  [...mediaOf(p), ...extrasOf(p)].forEach(m => {
+    const key = m.src.split("?")[0];
+    if (seen.has(key)) return;
+    seen.add(key);
+    items.push(m);
+  });
+  return items;
 }
 
 function cleanEditor() {
@@ -981,14 +987,8 @@ function carStep(car, dir) {
 /* ============ Project viewer ============ */
 function openView(p, preview = false) {
   if (!p) return;
-  const html = legacyHTML(p);
-  const items = mediaOf(p);
+  const items = carouselItemsOf(p);
   const extras = extrasOf(p);
-  const showExtra = !!p.showExtra && extras.length > 0;
-
-  // Photos & videos from the section are added to the carousel too
-  if (showExtra) extras.forEach(x => { if (!items.some(i => i.src === x.src)) items.push({ src: x.src, video: x.video }); });
-
   viewImages = items.filter(i => !i.video).map(i => i.src);
   const showTop = p.showCarousel !== false && items.length > 0;
 
@@ -1006,10 +1006,10 @@ function openView(p, preview = false) {
       <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
       ${showTop ? carouselHTML(items) : ""}
       ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
-      <div class="body">${html}</div>
+      <div class="body">${legacyHTML(p)}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
-      ${showExtra ? `
+      ${p.showExtra && extras.length ? `
         <details class="xtra">
           <summary>Photos & videos (${extras.length})</summary>
           <div class="xtra-grid">${extras.map(x => x.video
@@ -1054,7 +1054,7 @@ function openEditor(id) {
   savedRange = null;
   editCarouselOn = p ? p.showCarousel !== false : true;
   editXtraOn = p ? !!p.showExtra : false;
-  extraMedia = extrasOf(p || {}).map(x => ({ src: x.src, video: x.video }));
+  extraMedia = p ? extrasOf(p).map(x => ({ src: x.src, video: x.video })) : [];
 
   $("#editPageTitle").textContent = p ? "Edit project" : "New project";
   $("#f-title").value = p?.title || "";
@@ -1268,7 +1268,7 @@ async function saveProject() {
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
 
-    // 1. Page content files (photos, videos, PDFs, models)
+    // 1. Files placed in the page text
     const urls = tempUrls(clone);
     for (let n = 1; n <= urls.length; n++) {
       const entry = blobMap.get(urls[n - 1]);
@@ -1280,7 +1280,7 @@ async function saveProject() {
       await sleep(800);
     }
 
-    // 2. Photos & videos section files
+    // 2. Files in the Photos & videos section
     const extrasOut = [];
     for (let k = 0; k < extraMedia.length; k++) {
       const m = extraMedia[k];
@@ -1533,7 +1533,7 @@ function wireEditor() {
     }
   });
 
-  // Photos & videos section: photos are shrunk, videos are checked for size
+  // Photos & videos section: photos are resized, videos are size-checked and kept as-is
   onFile("inXtra", async files => {
     editXtraOn = true;
     paintToggles();
@@ -1724,7 +1724,6 @@ function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 /* ============ Clicks ============ */
 document.addEventListener("click", e => {
-  // Carousel arrows first, so nothing else can block them
   const arrow = e.target.closest(".car-arrow");
   if (arrow) {
     e.preventDefault();
@@ -1735,7 +1734,6 @@ document.addEventListener("click", e => {
   if (e.target.id === "modal") return closeModal();
   if (e.target.id === "lightbox") return closeLightbox();
 
-  // Any photo on a project page opens full screen
   const pageImg = e.target.closest("#viewPage img");
   if (pageImg) {
     const idx = viewImages.indexOf(pageImg.getAttribute("src"));
@@ -1822,102 +1820,4 @@ async function start() {
 start();
 </script>
 </body>
-<script>
-(function () {
-  // Rebuilds the project page. The top carousel includes the body photo AND the hidden section's videos and photos.
-  openView = function (p, preview = false) {
-    if (!p) return;
-
-    // 1. Photo and video in the body text
-    const items = [];
-    const seen = new Set();
-    const add = (src, video) => {
-      const key = String(src || "").split("?")[0];
-      if (!key || seen.has(key)) return;
-      seen.add(key);
-      items.push({ src, video: !!video });
-    };
-    mediaOf(p).forEach(m => add(m.src, m.video));
-
-    // 2. Everything in the hidden Photos & videos section, whether or not its toggle is on
-    (p.extraPhotos || []).forEach(x => {
-      if (!x || !x.src) return;
-      add(x.src, x.video === true || (x.video !== false && isVideo(x.src)));
-    });
-
-    console.log("Project media for carousel:", items);
-
-    viewImages = items.filter(i => !i.video).map(i => i.src);
-    const showTop = p.showCarousel !== false && items.length > 0;
-
-    const extras = (p.extraPhotos || []).filter(x => x && x.src);
-    const v = $("#viewPage");
-    v.innerHTML = `
-      <div class="vbar">
-        <button class="btn ghost small" data-action="view-close">← Back to portfolio</button>
-        <span class="grow"></span>
-        ${preview
-          ? `<span class="muted small">Preview</span>`
-          : `<button class="btn small edit-only" data-action="edit" data-id="${esc(p.id)}">Edit project</button>`}
-      </div>
-      <article class="doc">
-        <h1>${esc(p.title)}</h1>
-        <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
-        ${showTop ? carouselHTML(items) : ""}
-        ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
-        <div class="body">${legacyHTML(p)}</div>
-        <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
-        ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
-        ${p.showExtra && extras.length ? `
-          <details class="xtra">
-            <summary>Photos & videos (${extras.length})</summary>
-            <div class="xtra-grid">${extras.map(x => (x.video === true || (x.video !== false && isVideo(x.src)))
-              ? `<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`
-              : `<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>
-          </details>` : ""}
-      </article>`;
-    v.classList.add("open");
-    v.scrollTop = 0;
-    initModelViewers(v);
-  };
-})();
-</script>
-<script>
-(function () {
-  const _openView = openView;
-
-  // Rebuilds the top carousel so it includes photos and videos from the hidden section
-  openView = function (p, preview = false) {
-    _openView(p, preview);
-    if (!p) return;
-
-    const doc = document.querySelector("#viewPage .doc");
-    if (!doc) return;
-
-    // Gather page media first, then the section's photos and videos, without duplicates
-    const items = mediaOf(p);
-    const seen = new Set(items.map(i => i.src));
-    extrasOf(p).forEach(x => {
-      if (!seen.has(x.src)) {
-        seen.add(x.src);
-        items.push({ src: x.src, video: x.video });
-      }
-    });
-
-    // Full-screen viewer uses every photo, including the section's
-    viewImages = items.filter(i => !i.video).map(i => i.src);
-
-    // Replace the carousel the earlier code built
-    doc.querySelectorAll(".car, .car-count, .car-hint").forEach(n => n.remove());
-    const showTop = p.showCarousel !== false && items.length > 0;
-    if (showTop) {
-      const meta = doc.querySelector(".meta");
-      const wrap = document.createElement("div");
-      wrap.innerHTML = carouselHTML(items);
-      const anchor = meta ? meta.nextSibling : doc.firstChild;
-      while (wrap.firstChild) doc.insertBefore(wrap.firstChild, anchor);
-    }
-  };
-})();
-</script>
 </html>
