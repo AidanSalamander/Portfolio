@@ -160,5 +160,23 @@
       "images/projects/contact-crash-detection-bike-helmet-attachment-my0z11qs/1-my0z11qs.jpg"
     ],
     "content": "<h2>Overview</h2><div><figure class=\"rimg\" style=\"width:60%\"><img src=\"images/projects/contact-crash-detection-bike-helmet-attachment-my0z11qs/1-my0z11qs.jpg\" alt=\"\"></figure><p><br></p></div>"
+  },
+  {
+    "id": "rc-car-wheels-mass-manufacturing-my1605iq",
+    "title": "RC Car Wheels Mass Manufacturing",
+    "category": "Manufacturing",
+    "date": "2026-12-07",
+    "summary": "",
+    "skills": [],
+    "links": [],
+    "files": [],
+    "tags": [],
+    "teammates": [],
+    "status": "published",
+    "showCarousel": true,
+    "showExtra": false,
+    "extraPhotos": [],
+    "photos": [],
+    "content": ""
   }
 ]
