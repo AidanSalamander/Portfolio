@@ -1822,4 +1822,42 @@ async function start() {
 start();
 </script>
 </body>
+<script>
+(function () {
+  const _openView = openView;
+
+  // Rebuilds the top carousel so it includes photos and videos from the hidden section
+  openView = function (p, preview = false) {
+    _openView(p, preview);
+    if (!p) return;
+
+    const doc = document.querySelector("#viewPage .doc");
+    if (!doc) return;
+
+    // Gather page media first, then the section's photos and videos, without duplicates
+    const items = mediaOf(p);
+    const seen = new Set(items.map(i => i.src));
+    extrasOf(p).forEach(x => {
+      if (!seen.has(x.src)) {
+        seen.add(x.src);
+        items.push({ src: x.src, video: x.video });
+      }
+    });
+
+    // Full-screen viewer uses every photo, including the section's
+    viewImages = items.filter(i => !i.video).map(i => i.src);
+
+    // Replace the carousel the earlier code built
+    doc.querySelectorAll(".car, .car-count, .car-hint").forEach(n => n.remove());
+    const showTop = p.showCarousel !== false && items.length > 0;
+    if (showTop) {
+      const meta = doc.querySelector(".meta");
+      const wrap = document.createElement("div");
+      wrap.innerHTML = carouselHTML(items);
+      const anchor = meta ? meta.nextSibling : doc.firstChild;
+      while (wrap.firstChild) doc.insertBefore(wrap.firstChild, anchor);
+    }
+  };
+})();
+</script>
 </html>
