@@ -66,6 +66,24 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .mini{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.95);border:1px solid #c9d6e2;border-radius:6px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--blue);z-index:3}
 .badge-video{position:absolute;left:8px;bottom:8px;background:rgba(15,30,50,.8);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;z-index:2}
 
+.conf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.conf-card{position:relative;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(20,40,60,.08);padding:18px 18px 14px;min-height:200px;display:flex;flex-direction:column;cursor:pointer;transition:transform .15s}
+.conf-card:hover{transform:translateY(-2px)}
+.conf-card .cn{font-weight:700;color:var(--blue);line-height:1.3;margin:0 56px 6px 0}
+.conf-card .cl{font-size:.85rem;color:var(--muted)}
+.conf-card .cs{font-size:.88rem;color:#44556a;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.conf-card .cc{margin-top:auto;padding-top:12px;font-size:.8rem;color:var(--muted)}
+.cf-h{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:26px 0 8px}
+.cf-item{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;background:#f7fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px}
+.cf-item .t{font-weight:600;color:var(--navy)}
+.cf-item .s{font-size:.82rem;color:var(--muted)}
+.cf-item .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cf-item a.btn{text-decoration:none}
+.cf-add{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.cf-row{display:grid;grid-template-columns:150px 1fr minmax(0,180px) auto auto;gap:8px;align-items:center;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:10px;margin-bottom:8px}
+.cf-row select,.cf-row input{padding:8px 10px}
+.cf-row .fn{font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-align:center;padding:10px}
 .tile:hover{background:#f3f8fc;border-color:var(--blue)}
 .tile .plus{font-size:44px;line-height:1;font-weight:300}
@@ -102,8 +120,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 
-#viewPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
-#viewPage.open{display:block}
+#viewPage,#confPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
+#viewPage.open,#confPage.open{display:block}
 .vbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:5}
 .doc{max-width:1040px;margin:0 auto;padding:30px 56px 80px}
 .doc h1{font-size:2.2rem;color:var(--navy);margin:22px 0 6px;line-height:1.2}
@@ -191,8 +209,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rdel{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;background:#c0392b;color:#fff;text-align:center;line-height:24px;font-size:16px;cursor:pointer;display:none;z-index:4}
 .rimg.sel .rdel{display:block}
 
-#editPage{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:65;display:none}
-#editPage.open{display:block}
+#editPage,#confEdit{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:65;display:none}
+#editPage.open,#confEdit.open{display:block}
 .ewrap{max-width:1080px;margin:0 auto;padding:24px 40px 70px}
 .ewrap input.big-in{font-size:1.3rem;font-weight:600;color:var(--navy)}
 .ed-box{background:#fff;border:1px solid #c9d6e2;border-radius:8px;margin-top:6px}
@@ -212,6 +230,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .thumb-box .rm{top:4px;right:4px}
 .thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1}
 .thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
+.xtra-editbox{margin-top:14px;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:16px}
 
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
@@ -235,8 +254,11 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .fs-acts a,.fs-acts button{background:#fff;color:var(--navy);border:0;border-radius:6px;padding:7px 12px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;text-decoration:none}
 #pdfFsFrame{flex:1;width:100%;border:0;background:#fff}
 
-@media (max-width:600px){
+@media (max-width:700px){
   .row2{grid-template-columns:1fr}
+  .cf-row{grid-template-columns:1fr}
+}
+@media (max-width:600px){
   .who h1{font-size:1.5rem}
   .avatar{width:96px;height:96px}
   .hero-in{flex-direction:column;align-items:flex-start;gap:12px}
@@ -285,6 +307,11 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
     <div class="grid" id="grid"></div>
   </section>
 
+  <section class="section">
+    <h2>Conferences & Presentations</h2>
+    <div class="conf-grid" id="confGrid"></div>
+  </section>
+
   <section class="section" id="photosSection">
     <h2>Photos & videos</h2>
     <div class="photos" id="photos"></div>
@@ -311,6 +338,48 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
 <div id="viewPage"></div>
+
+<div id="confPage"></div>
+
+<div id="confEdit">
+  <div class="vbar">
+    <button class="btn ghost small" data-conf-action="close-edit">Cancel</button>
+    <strong id="cf-title" style="color:var(--navy)">New conference</strong>
+    <span class="grow"></span>
+    <button class="btn small" id="cf-save" data-conf-action="save">Save conference</button>
+  </div>
+  <div class="ewrap">
+    <label>Conference name</label>
+    <input id="cf-name" class="big-in" placeholder="e.g. ASME IMECE 2025">
+
+    <div class="row2">
+      <div><label>Location</label><input id="cf-loc" placeholder="City, State or Country"></div>
+      <div>
+        <label>Dates</label>
+        <div class="row2">
+          <input id="cf-start" type="date" aria-label="Start date">
+          <input id="cf-end" type="date" aria-label="End date">
+        </div>
+      </div>
+    </div>
+
+    <label>Description <span class="muted" style="font-weight:400">(optional)</span></label>
+    <textarea id="cf-desc" rows="3" placeholder="What the conference was about and what you did there"></textarea>
+
+    <label>Papers, presentations, and posters</label>
+    <div class="cf-add">
+      <button type="button" class="btn ghost small" data-conf-action="add-item" data-type="paper">+ Paper</button>
+      <button type="button" class="btn ghost small" data-conf-action="add-item" data-type="presentation">+ Presentation</button>
+      <button type="button" class="btn ghost small" data-conf-action="add-item" data-type="poster">+ Poster</button>
+    </div>
+    <div id="cf-items"></div>
+    <span class="hint">Choose PDF or PowerPoint (.pptx) files, up to 25 MB each. PDFs open full screen on the site. PowerPoint files are offered as downloads.</span>
+
+    <div class="actions">
+      <button class="btn danger hidden" id="cf-delete" data-conf-action="delete">Delete conference</button>
+    </div>
+  </div>
+</div>
 
 <div id="editPage">
   <div class="vbar">
@@ -378,7 +447,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
     </div>
     <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item.</span>
 
-    <div class="xtra-edit hidden" id="xtraPanel">
+    <div class="xtra-editbox hidden" id="xtraPanel">
       <strong style="color:var(--navy)">Photos & videos section</strong>
       <p class="muted small" style="margin:4px 0 12px">These appear in a collapsible section at the bottom of the project page, and in the top photo box. Videos must be 50 MB or smaller.</p>
       <div class="thumbs" id="xtraGrid"></div>
@@ -430,6 +499,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <input type="file" id="inEdFile" accept=".pdf,.pptx,.ppt,application/pdf" multiple hidden>
 <input type="file" id="inEdModel" accept=".stl,.step,.stp" multiple hidden>
 <input type="file" id="inXtra" accept="image/*,video/*" multiple hidden>
+<input type="file" id="cfFile" accept=".pdf,.pptx,.ppt,application/pdf" hidden>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -438,7 +508,7 @@ const REPO = { owner: "AidanSalamander", repo: "Portfolio", branch: "main" };
 const API = `https://api.github.com/repos/${REPO.owner}/${REPO.repo}/contents/`;
 const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
-const LIMITS = { videoMB: 50, modelMB: 50, fileMB: 25, resumeMB: 10 };
+const LIMITS = { videoMB: 50, modelMB: 50, fileMB: 25, resumeMB: 10, confFileMB: 25 };
 const MAX_RETRIES = 5;
 const FONTS = [
   ["Arial", "Arial, Helvetica, sans-serif"], ["Arial Black", "'Arial Black', Gadget, sans-serif"],
@@ -454,16 +524,18 @@ const FONTS = [
 ];
 const SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36];
 const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
+const CONF_TYPES = [{ k: "paper", l: "Paper" }, { k: "presentation", l: "Presentation" }, { k: "poster", l: "Poster" }];
 
 /* ============ State ============ */
 let site = {}, projects = [];
+let confList = [], confDraft = [], confEditId = null, confPick = null;
 let editingId = null;
 let editCarouselOn = true;
 let editXtraOn = false;
-let extraMedia = [];           // [{ src, video }] items in the Photos & videos section
+let extraMedia = [];
 let viewImages = [], lbIndex = 0;
 let savedRange = null;
-const blobMap = new Map();     // temporary files: blob URL -> { blob, kind, ext, name }
+const blobMap = new Map();
 const activeViewers = [];
 let resizing = null, moving = null;
 
@@ -476,6 +548,9 @@ const splitList = s => String(s || "").split(",").map(x => x.trim()).filter(Bool
 const lines = s => String(s || "").split("\n").map(x => x.trim()).filter(Boolean);
 const initials = n => (n || "P").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
 const fmtDate = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "long", year: "numeric" }) : "";
+const fmtFull = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+const rangeText = c => (c.start && c.end) ? `${fmtFull(c.start)} – ${fmtFull(c.end)}` : fmtFull(c.start || c.end);
+const joinDot = (...parts) => parts.filter(Boolean).join(" · ");
 const paras = t => esc(t || "").split(/\n\s*\n/).filter(Boolean).map(x => `<p>${x.replace(/\n/g, "<br>")}</p>`).join("");
 const token = () => localStorage.getItem(TOKEN_KEY);
 const isEditing = () => !!token();
@@ -494,6 +569,7 @@ const counterText = (page, visible, total) => {
   const f = page + 1, l = Math.min(page + visible, total);
   return f === l ? `${f} of ${total}` : `${f}–${l} of ${total}`;
 };
+const typeLabel = k => (CONF_TYPES.find(t => t.k === k) || { l: "File" }).l;
 
 function toast(msg, isError = false) {
   const t = $("#toast");
@@ -589,7 +665,7 @@ function checkSize(f, limitMB, what) {
   if (f.size > limitMB * 1024 * 1024) throw new Error(`${f.name} is larger than ${limitMB} MB. ${what}`);
 }
 
-/* ============ Page content HTML ============ */
+/* ============ Project page content ============ */
 const sizeW = s => s === "medium" ? 70 : s === "small" ? 45 : 100;
 const imgFig = (src, w = 80) => `<figure class="rimg" style="width:${w}%"><img src="${esc(src)}" alt=""></figure>`;
 const vidFig = (src, w = 80) => `<figure class="rimg" style="width:${w}%"><video src="${esc(src)}" controls playsinline preload="metadata"></video></figure>`;
@@ -628,7 +704,6 @@ function mdToHTML(text) {
   }).join("");
 }
 
-// A project's page as HTML. Older formats are converted here.
 function legacyHTML(p) {
   if (typeof p.content === "string") return p.content;
   let h = "";
@@ -653,7 +728,6 @@ function legacyHTML(p) {
   return h;
 }
 
-// Photos and videos in the page text, in order
 function mediaOf(p) {
   const tmp = document.createElement("div");
   tmp.innerHTML = legacyHTML(p);
@@ -664,15 +738,11 @@ function mediaOf(p) {
   });
   return out;
 }
-
-// Photos and videos in the Photos & videos section
 function extrasOf(p) {
   return (p.extraPhotos || [])
     .filter(x => x && x.src)
     .map(x => ({ src: x.src, video: x.video === true || (x.video !== false && isVideo(x.src)) }));
 }
-
-// Everything that goes in the top carousel: page text media first, then the section, no duplicates
 function carouselItemsOf(p) {
   const items = [], seen = new Set();
   [...mediaOf(p), ...extrasOf(p)].forEach(m => {
@@ -683,7 +753,6 @@ function carouselItemsOf(p) {
   });
   return items;
 }
-
 function cleanEditor() {
   const c = $("#editor").cloneNode(true);
   c.querySelectorAll(".rh, .rdel, .mk").forEach(n => n.remove());
@@ -704,6 +773,7 @@ function render() {
   document.title = site.name || "Portfolio";
   renderHero();
   renderGrid();
+  renderConfGrid();
   renderPhotos();
   renderResume();
   renderEducation();
@@ -753,6 +823,28 @@ function renderGrid() {
     (list.length || ed ? "" : `<p class="muted">No projects yet.</p>`);
 }
 
+function renderConfGrid() {
+  const ed = isEditing();
+  const cards = confList
+    .slice()
+    .sort((a, b) => (b.start || "").localeCompare(a.start || ""))
+    .map(c => {
+      const n = (c.items || []).length;
+      return `
+        <div class="conf-card" data-conf-open="${esc(c.id)}">
+          <button class="mini edit-only" data-conf-edit="${esc(c.id)}">Edit</button>
+          <div class="cn">${esc(c.name)}</div>
+          <div class="cl">${esc(joinDot(c.location, rangeText(c)))}</div>
+          ${c.description ? `<div class="cs">${esc(c.description)}</div>` : ""}
+          <div class="cc">${n} item${n === 1 ? "" : "s"}</div>
+        </div>`;
+    }).join("");
+  $("#confGrid").innerHTML =
+    `<button class="tile edit-only" data-conf-action="add" style="min-height:200px"><span class="plus">+</span>Add conference</button>` +
+    cards +
+    (!cards && !ed ? `<p class="muted">No conferences yet.</p>` : "");
+}
+
 function renderPhotos() {
   const list = site.gallery || [];
   $("#photos").innerHTML =
@@ -789,7 +881,6 @@ function eduGroup(title, items) {
   return `<div class="edu-group"><h3>${esc(title)}</h3>
     ${items.map(t => `<div class="edu-item"><span class="edu-dot"></span><div class="edu-text">${esc(t)}</div></div>`).join("")}</div>`;
 }
-
 function renderEducation() {
   const html = eduGroup("Education: Massachusetts Institute of Technology (MIT)", asList(site.overview?.education))
     + eduGroup("Work experience", asList(site.overview?.work));
@@ -798,7 +889,6 @@ function renderEducation() {
     : (isEditing() ? `<p class="muted">Click “✎ Edit intro” to add your degrees and work experience.</p>` : "");
   $("#edu").closest("section").classList.toggle("hidden", !html && !isEditing());
 }
-
 function renderAbout() {
   const text = paras(site.about) || (isEditing() ? `<p class="muted">Click “✎ Edit intro” at the top to write about yourself.</p>` : "");
   const links = (site.links || []).map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join("");
@@ -950,7 +1040,6 @@ function initModelViewers(root) {
 window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
 /* ============ Carousel ============ */
-// 2 items per view when there are 3 or more, 1 per view when there are 2
 function carouselHTML(items) {
   if (!items.length) return "";
   const visible = items.length >= 3 ? 2 : 1;
@@ -1079,7 +1168,6 @@ function closeEditor() {
   blobMap.clear();
   savedRange = null;
 }
-
 function decorate() {
   $("#editor").querySelectorAll(".rimg").forEach(f => {
     f.contentEditable = "false";
@@ -1091,7 +1179,6 @@ function decorate() {
   });
   $("#editor").querySelectorAll(".mv-status").forEach(s => s.textContent = "3D model · drag to rotate on your live page");
 }
-
 function restoreSel() {
   const ed = $("#editor");
   ed.focus();
@@ -1139,7 +1226,6 @@ function addLink() {
   if (collapsed) insertHTML(`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a>`);
   else exec("createLink", url);
 }
-
 function styleText(css) {
   restoreSel();
   const s = getSelection();
@@ -1177,7 +1263,6 @@ function styleText(css) {
   s.addRange(nr);
   rememberSel();
 }
-
 function styleBlocks(value) {
   restoreSel();
   const s = getSelection();
@@ -1199,7 +1284,6 @@ function styleBlocks(value) {
   if (!count) toast("Click inside a paragraph first.", true);
   rememberSel();
 }
-
 function setWrap(mode) {
   const f = $("#editor").querySelector(".rimg.sel");
   if (!f) return toast("Click a photo or document first, then choose how text should sit around it.", true);
@@ -1207,7 +1291,6 @@ function setWrap(mode) {
   if (mode) f.classList.add(mode);
   if (mode && parseFloat(f.style.width) > 50) f.style.width = "40%";
 }
-
 const CMDS = {
   bold: () => exec("bold"),
   italic: () => exec("italic"),
@@ -1268,7 +1351,6 @@ async function saveProject() {
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
 
-    // 1. Files placed in the page text
     const urls = tempUrls(clone);
     for (let n = 1; n <= urls.length; n++) {
       const entry = blobMap.get(urls[n - 1]);
@@ -1280,7 +1362,6 @@ async function saveProject() {
       await sleep(800);
     }
 
-    // 2. Files in the Photos & videos section
     const extrasOut = [];
     for (let k = 0; k < extraMedia.length; k++) {
       const m = extraMedia[k];
@@ -1299,7 +1380,6 @@ async function saveProject() {
       }
     }
 
-    // 3. Save the project record
     btn.textContent = "Saving…";
     const { data } = await readJSON("data/projects.json");
     const list = data || [];
@@ -1339,7 +1419,6 @@ async function saveProject() {
     btn.textContent = "Save project";
   }
 }
-
 function previewProject() {
   openView({
     id: "preview",
@@ -1355,7 +1434,6 @@ function previewProject() {
     content: cleanEditor().innerHTML
   }, true);
 }
-
 async function deleteProject() {
   if (!requireToken() || !editingId) return;
   const p = projects.find(x => x.id === editingId);
@@ -1372,6 +1450,176 @@ async function deleteProject() {
   }
 }
 
+/* ============ Conferences ============ */
+async function confLoad() {
+  try {
+    const r = await fetch(`data/conferences.json?v=${Date.now()}`);
+    confList = r.ok ? await r.json() : [];
+  } catch (e) {
+    confList = [];
+  }
+  renderConfGrid();
+}
+
+function confOpenView(id) {
+  const c = confList.find(x => x.id === id);
+  if (!c) return;
+  const groups = CONF_TYPES.map(t => {
+    const its = (c.items || []).filter(i => i.type === t.k);
+    if (!its.length) return "";
+    return `<h3 class="cf-h">${t.l}s</h3>` + its.map(i => {
+      const isPdf = /\.pdf$/i.test(i.src || "");
+      return `
+        <div class="cf-item">
+          <div>
+            <div class="t">${esc(i.title || i.name)}</div>
+            <div class="s">${esc(i.name || "")}${isPdf ? "" : " · PowerPoint (download to open)"}</div>
+          </div>
+          <div class="acts">
+            ${isPdf ? `<button class="btn small" data-conf-pdf="${esc(i.src)}" data-name="${esc(i.name)}">View full screen</button>` : ""}
+            <a class="btn ghost small" href="${esc(i.src)}" download="${esc(i.name)}">Download</a>
+          </div>
+        </div>`;
+    }).join("");
+  }).join("");
+
+  $("#confPage").innerHTML = `
+    <div class="vbar">
+      <button class="btn ghost small" data-conf-action="close-view">← Back to portfolio</button>
+      <span class="grow"></span>
+      <button class="btn small edit-only" data-conf-edit="${esc(c.id)}">Edit conference</button>
+    </div>
+    <article class="doc">
+      <h1>${esc(c.name)}</h1>
+      <div class="meta">${esc(joinDot(c.location, rangeText(c)))}</div>
+      ${c.description ? paras(c.description) : ""}
+      ${groups || `<p class="muted">No papers, presentations, or posters added yet.</p>`}
+    </article>`;
+  $("#confPage").classList.add("open");
+  $("#confPage").scrollTop = 0;
+}
+function confCloseView() {
+  $("#confPage").classList.remove("open");
+  $("#confPage").innerHTML = "";
+}
+
+function drawConfItems() {
+  $("#cf-items").innerHTML = confDraft.length
+    ? confDraft.map((it, i) => `
+        <div class="cf-row">
+          <select data-cf="type" data-i="${i}">
+            ${CONF_TYPES.map(t => `<option value="${t.k}"${t.k === it.type ? " selected" : ""}>${t.l}</option>`).join("")}
+          </select>
+          <input data-cf="title" data-i="${i}" value="${esc(it.title || "")}" placeholder="Title">
+          <span class="fn">${esc(it.name || "No file yet")}${it.blob ? " (uploads on save)" : ""}</span>
+          <button type="button" class="btn ghost small" data-conf-action="pick-item" data-i="${i}">${it.name ? "Replace" : "Choose file"}</button>
+          <button type="button" class="btn ghost small" data-conf-action="rm-item" data-i="${i}">Remove</button>
+        </div>`).join("")
+    : `<p class="muted small">No papers, presentations, or posters yet. Use the buttons above to add one.</p>`;
+}
+
+function confOpenEditor(id) {
+  if (!requireToken()) return;
+  confCloseView();
+  confEditId = id;
+  const c = id ? confList.find(x => x.id === id) : null;
+  confDraft = c ? (c.items || []).map(i => ({ ...i, blob: null })) : [];
+  $("#cf-title").textContent = c ? "Edit conference" : "New conference";
+  $("#cf-name").value = c?.name || "";
+  $("#cf-loc").value = c?.location || "";
+  $("#cf-start").value = c?.start || "";
+  $("#cf-end").value = c?.end || "";
+  $("#cf-desc").value = c?.description || "";
+  $("#cf-delete").classList.toggle("hidden", !c);
+  drawConfItems();
+  $("#confEdit").classList.add("open");
+  $("#confEdit").scrollTop = 0;
+}
+function confCloseEditor() {
+  $("#confEdit").classList.remove("open");
+  confDraft = [];
+  confPick = null;
+}
+function confAddItem(type) {
+  confDraft.push({ type, title: "", src: "", name: "", blob: null });
+  confPick = confDraft.length - 1;
+  drawConfItems();
+  $("#cfFile").click();
+}
+
+async function confSave() {
+  if (!requireToken()) return;
+  const name = $("#cf-name").value.trim();
+  if (!name) return toast("Add a conference name first.", true);
+  const btn = $("#cf-save");
+  btn.disabled = true;
+  try {
+    const id = confEditId || slugify(name) + "-" + Date.now().toString(36);
+    const ts = Date.now().toString(36);
+    const items = [];
+    for (let i = 0; i < confDraft.length; i++) {
+      const it = confDraft[i];
+      let src = it.src;
+      if (it.blob) {
+        btn.textContent = `Uploading ${i + 1} of ${confDraft.length}…`;
+        src = `files/conferences/${id}/${ts}-${i + 1}-${safeName(it.name)}`;
+        await putFile(src, await bytesOf(it.blob), `Add ${it.type} to ${name}`);
+        await sleep(800);
+      }
+      if (!src) continue;
+      items.push({
+        type: it.type,
+        title: (it.title || "").trim() || it.name || src.split("/").pop(),
+        name: it.name || src.split("/").pop(),
+        src
+      });
+    }
+
+    btn.textContent = "Saving…";
+    const { data } = await readJSON("data/conferences.json");
+    const list = data || [];
+    const rec = {
+      id,
+      name,
+      location: $("#cf-loc").value.trim(),
+      start: $("#cf-start").value,
+      end: $("#cf-end").value,
+      description: $("#cf-desc").value.trim(),
+      items
+    };
+    const idx = list.findIndex(c => c.id === id);
+    if (idx >= 0) list[idx] = rec; else list.push(rec);
+    await saveJSON("data/conferences.json", list, `Save conference: ${name}`);
+
+    confList = list;
+    confEditId = id;
+    renderConfGrid();
+    confCloseEditor();
+    toast("Conference saved. It appears on your site in about a minute.");
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Save conference";
+  }
+}
+async function confDelete() {
+  if (!requireToken() || !confEditId) return;
+  const c = confList.find(x => x.id === confEditId);
+  if (!confirm(`Delete “${c?.name || "this conference"}”? Its files stay in the repo.`)) return;
+  try {
+    const { data } = await readJSON("data/conferences.json");
+    const list = (data || []).filter(x => x.id !== confEditId);
+    await saveJSON("data/conferences.json", list, `Delete conference: ${c?.name || ""}`);
+    confList = list;
+    renderConfGrid();
+    confCloseEditor();
+    toast("Conference deleted.");
+  } catch (err) {
+    toast(err.message, true);
+  }
+}
+
 /* ============ Editor setup ============ */
 function buildToolbarOptions() {
   $("#ffont").innerHTML = `<option value="">Font</option>` +
@@ -1381,7 +1629,6 @@ function buildToolbarOptions() {
   $("#flh").innerHTML = `<option value="">Line spacing</option>` +
     SPACING.map(([v, label]) => `<option value="${v}">${label}</option>`).join("");
 }
-
 function dropAt(f, x, y) {
   let range = null;
   if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
@@ -1532,8 +1779,6 @@ function wireEditor() {
       insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
     }
   });
-
-  // Photos & videos section: photos are resized, videos are size-checked and kept as-is
   onFile("inXtra", async files => {
     editXtraOn = true;
     paintToggles();
@@ -1554,6 +1799,39 @@ function wireEditor() {
     }
     drawExtra();
   });
+
+  // Conference file picker
+  $("#cfFile").addEventListener("change", e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    const it = confDraft[confPick];
+    confPick = null;
+    if (!f || !it) { drawConfItems(); return; }
+    const ext = extOf(f.name);
+    if (!["pdf", "pptx", "ppt"].includes(ext)) {
+      toast("Use a PDF or PowerPoint file.", true);
+      drawConfItems();
+      return;
+    }
+    if (f.size > LIMITS.confFileMB * 1024 * 1024) {
+      toast(`${f.name} is larger than ${LIMITS.confFileMB} MB.`, true);
+      drawConfItems();
+      return;
+    }
+    it.blob = f;
+    it.name = f.name;
+    it.src = "";
+    if (!it.title) it.title = f.name.replace(/\.[^.]+$/, "");
+    drawConfItems();
+  });
+  const onConfField = e => {
+    const k = e.target.dataset.cf;
+    if (!k) return;
+    const it = confDraft[Number(e.target.dataset.i)];
+    if (it) it[k] = e.target.value;
+  };
+  $("#cf-items").addEventListener("input", onConfField);
+  $("#cf-items").addEventListener("change", onConfField);
 }
 
 /* ============ Intro editor ============ */
@@ -1590,7 +1868,6 @@ function openIntroEditor() {
   $("#g-about").value = site.about || "";
   openModal();
 }
-
 async function saveIntro() {
   if (!requireToken()) return;
   const btn = $("#g-save");
@@ -1635,7 +1912,6 @@ async function uploadImage(kind, file) {
     toast(err.message, true);
   }
 }
-
 async function uploadGallery(files) {
   if (!requireToken()) return;
   try {
@@ -1667,7 +1943,6 @@ async function uploadGallery(files) {
     toast(err.message, true);
   }
 }
-
 async function removeGallery(i) {
   if (!requireToken() || !confirm("Remove this from your Photos & videos section?")) return;
   try {
@@ -1680,7 +1955,6 @@ async function removeGallery(i) {
     toast(err.message, true);
   }
 }
-
 async function uploadResume(file) {
   if (!requireToken()) return;
   const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
@@ -1740,6 +2014,27 @@ document.addEventListener("click", e => {
     if (idx >= 0) return openLightbox(idx);
   }
 
+  // Conference page and editor
+  const confEditBtn = e.target.closest("[data-conf-edit]");
+  if (confEditBtn) return confOpenEditor(confEditBtn.dataset.confEdit);
+  const confPdfBtn = e.target.closest("[data-conf-pdf]");
+  if (confPdfBtn) return openPdfFs(confPdfBtn.dataset.confPdf, confPdfBtn.dataset.name || "Paper.pdf");
+  const confOpenBtn = e.target.closest("[data-conf-open]");
+  if (confOpenBtn) return confOpenView(confOpenBtn.dataset.confOpen);
+  const confAct = e.target.closest("[data-conf-action]");
+  if (confAct) {
+    const a = confAct.dataset.confAction;
+    if (a === "add") return confOpenEditor(null);
+    if (a === "close-view") return confCloseView();
+    if (a === "close-edit") { if (confirm("Close without saving?")) confCloseEditor(); return; }
+    if (a === "save") return confSave();
+    if (a === "delete") return confDelete();
+    if (a === "add-item") return confAddItem(confAct.dataset.type);
+    if (a === "pick-item") { confPick = Number(confAct.dataset.i); return $("#cfFile").click(); }
+    if (a === "rm-item") { confDraft.splice(Number(confAct.dataset.i), 1); return drawConfItems(); }
+    return;
+  }
+
   const el = e.target.closest("[data-action]");
   if (!el) return;
   const a = el.dataset.action, id = el.dataset.id, i = Number(el.dataset.i);
@@ -1784,6 +2079,7 @@ document.addEventListener("keydown", e => {
     return;
   }
   if ($("#viewPage").classList.contains("open")) { if (e.key === "Escape") closeView(); return; }
+  if ($("#confPage").classList.contains("open")) { if (e.key === "Escape") confCloseView(); return; }
   if (e.key === "Escape") closeModal();
 });
 
@@ -1816,6 +2112,7 @@ async function start() {
     toast(err.message, true);
     render();
   }
+  confLoad();
 }
 start();
 </script>
