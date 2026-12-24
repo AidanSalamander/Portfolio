@@ -92,7 +92,16 @@
     "status": "published",
     "showCarousel": false,
     "showExtra": true,
-    "extraPhotos": [],
+    "extraPhotos": [
+      {
+        "src": "media/projects/what-does-varying-infill-density-really-do-mxzbxfnn/extra-1-my0ynb07.mp4",
+        "video": true
+      },
+      {
+        "src": "media/projects/what-does-varying-infill-density-really-do-mxzbxfnn/extra-2-my0ynb07.mp4",
+        "video": true
+      }
+    ],
     "photos": [
       "images/projects/what-does-varying-infill-density-really-do-mxzbxfnn/1-mxzbxfnn.jpg"
     ],
