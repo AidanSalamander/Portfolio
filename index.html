@@ -51,23 +51,26 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 
 .section{margin:34px 0}
 .section h2{font-size:1.15rem;color:var(--navy);margin:0 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
-.card{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;display:flex;flex-direction:column;position:relative;transition:transform .15s}
+
+/* Project cards: all identical size, text on a white panel */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;grid-auto-rows:400px}
+.card{position:relative;height:400px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
-.cimg{aspect-ratio:4/3;background:#dfe9f3;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
-.cimg img,.cimg video{width:100%;height:100%;object-fit:cover;display:block}
-.cbody{padding:12px 14px 14px}
-.ctitle{font-weight:700;color:var(--blue);margin-bottom:4px}
-.csum{font-size:.88rem;color:#44556a}
-.cmeta{font-size:.8rem;color:var(--muted);margin-top:8px}
+.cimg{position:relative;height:200px;flex:0 0 200px;overflow:hidden;background:#dfe9f3}
+.cimg img,.cimg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cimg .none{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.cbody{position:relative;z-index:2;background:#fff;flex:1;min-height:0;padding:12px 14px 14px;display:flex;flex-direction:column;overflow:hidden}
+.ctitle{font-weight:700;color:var(--blue);margin-bottom:4px;line-height:1.3}
+.csum{font-size:.88rem;color:#44556a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{font-size:.8rem;color:var(--muted);margin-top:auto;padding-top:8px}
 .draft-tag{background:#fdf1d8;color:#8a5a00;border-radius:5px;padding:1px 6px;font-weight:700;font-size:.72rem;text-transform:uppercase;margin-left:4px}
-.mini{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.95);border:1px solid #c9d6e2;border-radius:6px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--blue);z-index:2}
+.mini{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.95);border:1px solid #c9d6e2;border-radius:6px;padding:3px 9px;font:inherit;font-size:.8rem;cursor:pointer;color:var(--blue);z-index:3}
 .badge-video{position:absolute;left:8px;bottom:8px;background:rgba(15,30,50,.8);color:#fff;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:5px;z-index:2}
 
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:200px;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-align:center;padding:10px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;border:2px dashed #9fb8d0;background:#fff;border-radius:8px;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-align:center;padding:10px}
 .tile:hover{background:#f3f8fc;border-color:var(--blue)}
 .tile .plus{font-size:44px;line-height:1;font-weight:300}
-.tile.sq{aspect-ratio:1;min-height:0}
+.tile.sq{aspect-ratio:1}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .ph{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:#dfe9f3}
 .ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
@@ -101,7 +104,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:12px 16px;border-radius:8px;max-width:360px;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .toast.err{background:#a93226}
 
-/* Project viewer (wider reading column) */
+/* Project viewer */
 #viewPage{position:fixed;inset:0;background:#fff;overflow-y:auto;z-index:70;display:none}
 #viewPage.open{display:block}
 .vbar{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:5}
@@ -113,13 +116,13 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .plink a{color:var(--blue);font-weight:600}
 .chips-row{margin-top:18px}
 
-/* Carousel (photos and videos at the top of a project) */
+/* Carousel */
 .car{position:relative;border-radius:8px;background:#101a24;overflow:hidden;margin-top:14px}
 .car-view{margin:16px 60px;overflow:hidden}
 .car-track{display:flex;transition:transform .35s ease}
 .car-tile{flex:0 0 calc(100% / var(--n));padding:0 6px;box-sizing:border-box;min-width:0}
 .car-media{aspect-ratio:4/3;background:#1a2a3a;border-radius:6px;overflow:hidden}
-.car-media img,.car-media video{width:100%;height:100%;object-fit:contain;display:block}
+.car-media img,.car-media video{width:100%;height:100%;object-fit:cover;display:block}
 .car-media img{cursor:zoom-in}
 .car-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--navy);cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:5;display:flex;align-items:center;justify-content:center;padding:0;font-size:0;line-height:0}
 .car-arrow:hover{background:#fff}
@@ -131,7 +134,17 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
 .car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
 
-/* Page content (viewer and editor) */
+/* Collapsible photos section at the bottom of a project */
+.xtra{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.xtra summary{padding:14px 18px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
+.xtra summary::-webkit-details-marker{display:none}
+.xtra summary::before{content:"▸  ";color:var(--blue)}
+.xtra[open] summary::before{content:"▾  "}
+.xtra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0 18px 18px}
+.xtra-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block}
+.xtra-edit{margin-top:14px;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:16px}
+
+/* Page content */
 .body{font-size:1.08rem;color:var(--text)}
 .body p{margin:0 0 14px;line-height:1.7}
 .body h2{font-size:1.5rem;color:var(--navy);margin:30px 0 12px;padding-bottom:6px;border-bottom:2px solid #e3eef7;line-height:1.25}
@@ -152,14 +165,12 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rimg.wr{float:right;margin:6px 0 12px 22px}
 .rimg.moving{opacity:.45}
 
-/* 3D models */
 .rmodel .mv{position:relative;height:380px;background:#eef3f8;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
 .mv-stage{position:absolute;inset:0}
 .mv-stage canvas{width:100%!important;height:100%!important;display:block;touch-action:none}
 .mv-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.88rem;text-align:center;padding:16px}
 .mv-reset{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
 
-/* PDFs and PowerPoint files (taller, wider preview) */
 .rfile iframe{width:100%;height:1100px;border:1px solid var(--line);border-radius:8px;background:#fff;display:block}
 .rfile-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 2px;font-size:.95rem;color:var(--navy)}
 .rfile-bar a{color:var(--blue);font-weight:600;white-space:nowrap}
@@ -170,7 +181,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rfile-box strong{display:block;color:var(--navy);margin:8px 0 4px;word-break:break-word}
 .rfile-box a{color:var(--blue);font-weight:600}
 
-/* Editor handles */
+/* Editor */
 #editor .rimg img{cursor:grab}
 #editor .rfile iframe{pointer-events:none}
 #editor .fs-btn{display:none}
@@ -186,7 +197,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .rdel{position:absolute;top:-12px;right:-12px;width:24px;height:24px;border-radius:50%;background:#c0392b;color:#fff;text-align:center;line-height:24px;font-size:16px;cursor:pointer;display:none;z-index:4}
 .rimg.sel .rdel{display:block}
 
-/* Full-page editor (wider) */
 #editPage{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:65;display:none}
 #editPage.open{display:block}
 .ewrap{max-width:1080px;margin:0 auto;padding:24px 40px 70px}
@@ -195,15 +205,20 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .tb{position:sticky;top:56px;z-index:4;display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:8px 10px;background:#f7fafc;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0}
 .tb button{background:#fff;border:1px solid #c9d6e2;border-radius:6px;padding:5px 9px;font:inherit;font-size:.85rem;cursor:pointer;color:var(--navy);white-space:nowrap}
 .tb button:hover{background:#eef4fa}
-.tb button.car-on{background:#e7f0f8;border-color:var(--blue);color:var(--blue-d);font-weight:600}
+.tb button.on{background:#e7f0f8;border-color:var(--blue);color:var(--blue-d);font-weight:600}
 .tb select{width:auto;padding:5px 8px;font-size:.85rem;color:var(--navy)}
 #ffont{width:165px}
 .tb .sep{width:1px;height:22px;background:#c9d6e2;margin:0 4px}
 .ed-frame{padding:32px 56px}
 #editor{min-height:460px;outline:none}
 #editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, files, and 3D models.";color:#9aa8b6}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dfe9f3}
+.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-box .rm{top:4px;right:4px}
+.thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1}
+.thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
 
-/* Photo lightbox */
 #lightbox{position:fixed;inset:0;background:rgba(5,12,20,.95);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 #lightbox.open{display:flex}
 .lb-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:50px 80px}
@@ -218,7 +233,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .lb-close{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:44px;line-height:1;cursor:pointer}
 .lb-count{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#fff;font-size:.9rem;background:rgba(0,0,0,.5);padding:4px 14px;border-radius:999px}
 
-/* Full-screen PDF */
 #pdfFs{position:fixed;inset:0;background:#1b2a3a;z-index:90;display:none;flex-direction:column}
 #pdfFs.open{display:flex}
 .fs-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:var(--navy);color:#fff}
@@ -300,13 +314,10 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 
 <footer class="footer">© <span id="year"></span> · <button id="footBtn" data-action="sign">Owner sign-in</button></footer>
 
-<!-- Intro pop-up -->
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 
-<!-- Full-page project viewer -->
 <div id="viewPage"></div>
 
-<!-- Full-page project editor -->
 <div id="editPage">
   <div class="vbar">
     <button class="btn ghost small" data-action="close-edit">Cancel</button>
@@ -360,7 +371,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <button type="button" data-cmd="wr">Wrap text right</button>
         <button type="button" data-cmd="wc">Center</button>
         <span class="sep"></span>
-        <button type="button" id="carToggle" data-action="car-toggle" title="Show or hide the photo carousel at the top of this project">Top photo box: On</button>
+        <button type="button" id="carToggle" data-action="car-toggle" title="Show or hide the photo box at the top of this project">Top photo box: On</button>
+        <button type="button" id="xtraToggle" data-action="xtra-toggle" title="Show or hide a collapsible photos section at the bottom of this project">Photos section: Off</button>
         <span class="sep"></span>
         <button type="button" data-cmd="undo">Undo</button>
         <button type="button" data-cmd="redo">Redo</button>
@@ -370,7 +382,13 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <div class="body" id="editor" contenteditable="true" spellcheck="true"></div>
       </div>
     </div>
-    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph (or select several) and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item.</span>
+    <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item.</span>
+
+    <div class="xtra-edit hidden" id="xtraPanel">
+      <strong style="color:var(--navy)">Photos section</strong>
+      <p class="muted small" style="margin:4px 0 12px">These photos appear in a collapsible section at the bottom of the project page, and in the top photo box.</p>
+      <div class="thumbs" id="xtraGrid"></div>
+    </div>
 
     <label>Skills <span class="muted" style="font-weight:400">(comma separated)</span></label>
     <input id="f-skills" placeholder="CAD, Python, Machining">
@@ -390,7 +408,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   </div>
 </div>
 
-<!-- Photo lightbox -->
 <div id="lightbox">
   <button class="lb-close" data-action="lb-close" aria-label="Close">×</button>
   <button class="lb-btn lb-prev" data-action="lb-prev" aria-label="Previous"></button>
@@ -399,7 +416,6 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<!-- Full-screen PDF -->
 <div id="pdfFs">
   <div class="fs-top">
     <span class="fs-name" id="pdfFsName"></span>
@@ -419,6 +435,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <input type="file" id="inEdVideo" accept="video/*" multiple hidden>
 <input type="file" id="inEdFile" accept=".pdf,.pptx,.ppt,application/pdf" multiple hidden>
 <input type="file" id="inEdModel" accept=".stl,.step,.stp" multiple hidden>
+<input type="file" id="inXtra" accept="image/*" multiple hidden>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -429,28 +446,17 @@ const TOKEN_KEY = "portfolio_gh_token";
 const VER = Date.now();
 const LIMITS = { videoMB: 50, modelMB: 50, fileMB: 25, resumeMB: 10 };
 const MAX_RETRIES = 5;
-
 const FONTS = [
-  ["Arial", "Arial, Helvetica, sans-serif"],
-  ["Arial Black", "'Arial Black', Gadget, sans-serif"],
-  ["Book Antiqua", "'Book Antiqua', Palatino, serif"],
-  ["Calibri", "Calibri, Carlito, sans-serif"],
-  ["Cambria", "Cambria, Georgia, serif"],
-  ["Candara", "Candara, Calibri, sans-serif"],
-  ["Century Gothic", "'Century Gothic', Futura, sans-serif"],
-  ["Comic Sans MS", "'Comic Sans MS', cursive"],
-  ["Consolas", "Consolas, 'Courier New', monospace"],
-  ["Courier New", "'Courier New', Courier, monospace"],
-  ["Garamond", "Garamond, 'Times New Roman', serif"],
-  ["Georgia", "Georgia, 'Times New Roman', serif"],
-  ["Helvetica", "Helvetica, Arial, sans-serif"],
-  ["Lucida Sans", "'Lucida Sans', 'Lucida Sans Unicode', sans-serif"],
-  ["Palatino", "'Palatino Linotype', Palatino, serif"],
-  ["Segoe UI", "'Segoe UI', Tahoma, sans-serif"],
-  ["Tahoma", "Tahoma, Geneva, sans-serif"],
-  ["Times New Roman", "'Times New Roman', Times, serif"],
-  ["Trebuchet MS", "'Trebuchet MS', Helvetica, sans-serif"],
-  ["Verdana", "Verdana, Geneva, sans-serif"]
+  ["Arial", "Arial, Helvetica, sans-serif"], ["Arial Black", "'Arial Black', Gadget, sans-serif"],
+  ["Book Antiqua", "'Book Antiqua', Palatino, serif"], ["Calibri", "Calibri, Carlito, sans-serif"],
+  ["Cambria", "Cambria, Georgia, serif"], ["Candara", "Candara, Calibri, sans-serif"],
+  ["Century Gothic", "'Century Gothic', Futura, sans-serif"], ["Comic Sans MS", "'Comic Sans MS', cursive"],
+  ["Consolas", "Consolas, 'Courier New', monospace"], ["Courier New", "'Courier New', Courier, monospace"],
+  ["Garamond", "Garamond, 'Times New Roman', serif"], ["Georgia", "Georgia, 'Times New Roman', serif"],
+  ["Helvetica", "Helvetica, Arial, sans-serif"], ["Lucida Sans", "'Lucida Sans', 'Lucida Sans Unicode', sans-serif"],
+  ["Palatino", "'Palatino Linotype', Palatino, serif"], ["Segoe UI", "'Segoe UI', Tahoma, sans-serif"],
+  ["Tahoma", "Tahoma, Geneva, sans-serif"], ["Times New Roman", "'Times New Roman', Times, serif"],
+  ["Trebuchet MS", "'Trebuchet MS', Helvetica, sans-serif"], ["Verdana", "Verdana, Geneva, sans-serif"]
 ];
 const SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36];
 const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
@@ -459,12 +465,13 @@ const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
 let site = {}, projects = [];
 let editingId = null;
 let editCarouselOn = true;     // Top photo box setting for the open project
+let editXtraOn = false;        // Photos section setting for the open project
+let extraPhotos = [];          // [{ src }] photos in the collapsible section
 let viewImages = [], lbIndex = 0;
 let savedRange = null;
 const blobMap = new Map();     // temporary files: blob URL -> { blob, kind, ext, name }
 const activeViewers = [];
-let resizing = null;           // photo being resized
-let moving = null;             // photo being moved
+let resizing = null, moving = null;
 
 /* ============ Helpers ============ */
 const $ = s => document.querySelector(s);
@@ -489,6 +496,10 @@ const isVideo = src => VIDEO_RE.test(src || "");
 const isVideoFile = f => f.type.startsWith("video/") || VIDEO_RE.test(f.name);
 const extOf = name => (String(name).match(/\.([a-z0-9]+)$/i)?.[1] || "").toLowerCase();
 const modelExt = name => String(name || "").split(".").pop().toLowerCase();
+const counterText = (page, visible, total) => {
+  const f = page + 1, l = Math.min(page + visible, total);
+  return f === l ? `${f} of ${total}` : `${f}–${l} of ${total}`;
+};
 
 function toast(msg, isError = false) {
   const t = $("#toast");
@@ -497,13 +508,11 @@ function toast(msg, isError = false) {
   clearTimeout(toast.timer);
   toast.timer = setTimeout(() => t.classList.add("hidden"), 5000);
 }
-
 function requireToken() {
   if (token()) return true;
   toast("Sign in first (bottom of the page).", true);
   return false;
 }
-
 function openModal() { $("#modal").classList.add("open"); }
 function closeModal() { $("#modal").classList.remove("open"); $("#sheet").innerHTML = ""; }
 
@@ -529,21 +538,17 @@ async function gh(url, opt = {}) {
   }
   return res.json();
 }
-
 function toB64(bytes) {
   let s = "";
   for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(s);
 }
-
 async function readJSON(path) {
   const d = await gh(`${API}${path}?ref=${REPO.branch}`);
   if (!d) return { data: null };
   const text = new TextDecoder().decode(Uint8Array.from(atob(d.content.replace(/\n/g, "")), c => c.charCodeAt(0)));
   return { data: JSON.parse(text) };
 }
-
-// Saves a file, retrying when GitHub reports a conflict or is briefly busy
 async function putFile(path, bytes, message) {
   let lastErr;
   for (let attempt = 1; attempt <= MAX_RETRIES; attempt++) {
@@ -551,28 +556,19 @@ async function putFile(path, bytes, message) {
       const existing = await gh(`${API}${path}?ref=${REPO.branch}`);
       await gh(`${API}${path}`, {
         method: "PUT",
-        body: JSON.stringify({
-          message,
-          content: toB64(bytes),
-          branch: REPO.branch,
-          ...(existing ? { sha: existing.sha } : {})
-        })
+        body: JSON.stringify({ message, content: toB64(bytes), branch: REPO.branch, ...(existing ? { sha: existing.sha } : {}) })
       });
       return;
     } catch (err) {
       lastErr = err;
-      const retryable = [409, 422, 500, 502, 503].includes(err.status);
-      if (!retryable || attempt === MAX_RETRIES) throw err;
+      if (![409, 422, 500, 502, 503].includes(err.status) || attempt === MAX_RETRIES) throw err;
       toast(`GitHub is busy. Retrying (${attempt} of ${MAX_RETRIES})…`);
       await sleep(1500 * attempt);
     }
   }
   throw lastErr;
 }
-
-const saveJSON = (path, obj, msg) =>
-  putFile(path, new TextEncoder().encode(JSON.stringify(obj, null, 2)), msg);
-
+const saveJSON = (path, obj, msg) => putFile(path, new TextEncoder().encode(JSON.stringify(obj, null, 2)), msg);
 const bytesOf = async blob => new Uint8Array(await blob.arrayBuffer());
 
 function shrink(file, max) {
@@ -595,40 +591,27 @@ function shrink(file, max) {
     img.src = url;
   });
 }
-
 function checkSize(f, limitMB, what) {
   if (f.size > limitMB * 1024 * 1024) throw new Error(`${f.name} is larger than ${limitMB} MB. ${what}`);
 }
 
 /* ============ Page content HTML ============ */
 const sizeW = s => s === "medium" ? 70 : s === "small" ? 45 : 100;
-
-const imgFig = (src, w = 80) =>
-  `<figure class="rimg" style="width:${w}%"><img src="${esc(src)}" alt=""></figure>`;
-
-const vidFig = (src, w = 80) =>
-  `<figure class="rimg" style="width:${w}%"><video src="${esc(src)}" controls playsinline preload="metadata"></video></figure>`;
-
+const imgFig = (src, w = 80) => `<figure class="rimg" style="width:${w}%"><img src="${esc(src)}" alt=""></figure>`;
+const vidFig = (src, w = 80) => `<figure class="rimg" style="width:${w}%"><video src="${esc(src)}" controls playsinline preload="metadata"></video></figure>`;
 const modelFig = (src, name, ext, w = 100) => `
   <figure class="rimg rmodel" style="width:${w}%" data-name="${esc(name)}">
-    <div class="mv" data-src="${esc(src)}" data-ext="${esc(ext)}">
-      <div class="mv-stage"></div>
-      <div class="mv-status">Loading 3D model…</div>
-    </div>
+    <div class="mv" data-src="${esc(src)}" data-ext="${esc(ext)}"><div class="mv-stage"></div><div class="mv-status">Loading 3D model…</div></div>
     <figcaption>${esc(name)} · Drag to rotate · Scroll to zoom · <button class="mv-reset" data-action="mv-reset">Reset view</button></figcaption>
   </figure>`;
-
-// PDFs show a large preview with a full-screen button. PowerPoint files show a download card.
 const fileFig = (src, name, ext, w = 100) => {
   if (ext === "pdf") return `
     <figure class="rimg rfile" style="width:${w}%" data-name="${esc(name)}">
       <iframe src="${esc(src)}" title="${esc(name)}"></iframe>
       <div class="rfile-bar">
         <span>📄 ${esc(name)}</span>
-        <span>
-          <button type="button" class="fs-btn" data-action="pdf-open" data-src="${esc(src)}" data-name="${esc(name)}">⛶ Full screen</button>
-          <a href="${esc(src)}" download="${esc(name)}">Download</a>
-        </span>
+        <span><button type="button" class="fs-btn" data-action="pdf-open" data-src="${esc(src)}" data-name="${esc(name)}">⛶ Full screen</button>
+        <a href="${esc(src)}" download="${esc(name)}">Download</a></span>
       </div>
     </figure>`;
   return `
@@ -651,7 +634,7 @@ function mdToHTML(text) {
   }).join("");
 }
 
-// Returns a project's page as HTML. Older project formats are converted here.
+// Returns a project's page as HTML. Older formats are converted here.
 function legacyHTML(p) {
   if (typeof p.content === "string") return p.content;
   let h = "";
@@ -663,8 +646,8 @@ function legacyHTML(p) {
         const tag = b.style === "number" ? "ol" : "ul";
         h += `<${tag}>${lines(b.text).map(x => `<li>${inline(esc(x))}</li>`).join("")}</${tag}>`;
       }
-      else if (b.type === "image" && b.src) h += imgFig(b.src, b.size === "medium" ? 70 : b.size === "small" ? 45 : 100);
-      else if (b.type === "video" && b.src) h += vidFig(b.src, b.size === "medium" ? 70 : b.size === "small" ? 45 : 100);
+      else if (b.type === "image" && b.src) h += imgFig(b.src, sizeW(b.size));
+      else if (b.type === "video" && b.src) h += vidFig(b.src, sizeW(b.size));
       else if (b.type === "model" && b.src) h += modelFig(b.src, b.name || "3D model", modelExt(b.name));
       else if (b.type === "divider") h += "<hr>";
     }
@@ -676,7 +659,17 @@ function legacyHTML(p) {
   return h;
 }
 
-// A clean copy of the editor content, without editing handles
+// Every photo and video in a project's page content, in order
+function mediaOf(p) {
+  const tmp = document.createElement("div");
+  tmp.innerHTML = legacyHTML(p);
+  const seen = new Set(), out = [];
+  const add = (src, video) => { if (src && !seen.has(src)) { seen.add(src); out.push({ src, video }); } };
+  tmp.querySelectorAll("img, video").forEach(el => add(el.getAttribute("src"), el.tagName === "VIDEO"));
+  (p.photos || []).forEach(s => add(s, isVideo(s)));
+  return out;
+}
+
 function cleanEditor() {
   const c = $("#editor").cloneNode(true);
   c.querySelectorAll(".rh, .rdel, .mk").forEach(n => n.remove());
@@ -717,19 +710,16 @@ function renderHero() {
 }
 
 function card(p) {
-  const first = (p.photos || [])[0];
+  const first = mediaOf(p)[0];
   const draft = p.status !== "published" ? `<span class="draft-tag">Draft</span>` : "";
-  const videoBadge = isVideo(first) ? `<span class="badge-video">▶ Video</span>` : "";
-  const hasModel = legacyHTML(p).includes("rmodel");
-  const thumb = first
-    ? (isVideo(first)
-        ? `<video src="${esc(first)}#t=0.5" preload="metadata" muted playsinline></video>`
-        : `<img src="${esc(first)}" alt="" loading="lazy">`)
-    : (hasModel ? "3D model" : "No photo yet");
+  let thumb;
+  if (!first) thumb = legacyHTML(p).includes("rmodel") ? `<span class="none">3D model</span>` : `<span class="none">No photo yet</span>`;
+  else if (first.video) thumb = `<video src="${esc(first.src)}#t=0.5" preload="metadata" muted playsinline></video><span class="badge-video">▶ Video</span>`;
+  else thumb = `<img src="${esc(first.src)}" alt="" loading="lazy">`;
   return `
   <div class="card" data-action="open" data-id="${esc(p.id)}">
     <button class="mini edit-only" data-action="edit" data-id="${esc(p.id)}">Edit</button>
-    <div class="cimg">${thumb}${videoBadge}</div>
+    <div class="cimg">${thumb}</div>
     <div class="cbody">
       <div class="ctitle">${esc(p.title)}</div>
       <div class="csum">${esc(p.summary || "")}</div>
@@ -782,17 +772,13 @@ function renderResume() {
 
 function eduGroup(title, items) {
   if (!items.length) return "";
-  return `
-    <div class="edu-group">
-      <h3>${esc(title)}</h3>
-      ${items.map(t => `<div class="edu-item"><span class="edu-dot"></span><div class="edu-text">${esc(t)}</div></div>`).join("")}
-    </div>`;
+  return `<div class="edu-group"><h3>${esc(title)}</h3>
+    ${items.map(t => `<div class="edu-item"><span class="edu-dot"></span><div class="edu-text">${esc(t)}</div></div>`).join("")}</div>`;
 }
 
 function renderEducation() {
-  const edu = asList(site.overview?.education);
-  const work = asList(site.overview?.work);
-  const html = eduGroup("Education: Massachusetts Institute of Technology (MIT)", edu) + eduGroup("Work experience", work);
+  const html = eduGroup("Education: Massachusetts Institute of Technology (MIT)", asList(site.overview?.education))
+    + eduGroup("Work experience", asList(site.overview?.work));
   $("#edu").innerHTML = html
     ? `<div class="edu">${html}</div>`
     : (isEditing() ? `<p class="muted">Click “✎ Edit intro” to add your degrees and work experience.</p>` : "");
@@ -805,7 +791,7 @@ function renderAbout() {
   $("#about").innerHTML = text + (links ? `<p class="links">${links}</p>` : "");
 }
 
-/* ============ Lightbox (photos) ============ */
+/* ============ Lightbox ============ */
 function openLightbox(idx) {
   if (idx < 0) return;
   lbIndex = idx;
@@ -842,7 +828,7 @@ function closePdfFs() {
   $("#pdfFsFrame").src = "about:blank";
 }
 
-/* ============ 3D model viewer (files in /vendor) ============ */
+/* ============ 3D viewer (files in /vendor) ============ */
 const scriptCache = {};
 function loadScript(src) {
   if (!scriptCache[src]) {
@@ -856,29 +842,20 @@ function loadScript(src) {
   }
   return scriptCache[src];
 }
-
 async function ensureThree() {
   await loadScript("vendor/three.min.js");
   await loadScript("vendor/OrbitControls.js");
   await loadScript("vendor/STLLoader.js");
 }
-
 function ensureOcct() {
   if (!ensureOcct.p) {
-    ensureOcct.p = loadScript("vendor/occt-import-js.js")
-      .then(() => occtimportjs({ locateFile: f => "vendor/" + f }));
+    ensureOcct.p = loadScript("vendor/occt-import-js.js").then(() => occtimportjs({ locateFile: f => "vendor/" + f }));
   }
   return ensureOcct.p;
 }
-
 async function buildModel(ext, buffer) {
-  const material = color => new THREE.MeshStandardMaterial({
-    color, metalness: 0.15, roughness: 0.45, side: THREE.DoubleSide
-  });
-  if (ext === "stl") {
-    const geo = new THREE.STLLoader().parse(buffer);
-    return new THREE.Mesh(geo, material(0x457b9d));
-  }
+  const material = color => new THREE.MeshStandardMaterial({ color, metalness: 0.15, roughness: 0.45, side: THREE.DoubleSide });
+  if (ext === "stl") return new THREE.Mesh(new THREE.STLLoader().parse(buffer), material(0x457b9d));
   const occt = await ensureOcct();
   const result = occt.ReadStepFile(new Uint8Array(buffer), null);
   const group = new THREE.Group();
@@ -893,38 +870,29 @@ async function buildModel(ext, buffer) {
   }
   return group;
 }
-
 function createViewer(el, obj) {
   const stage = el.querySelector(".mv-stage");
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   stage.appendChild(renderer.domElement);
-
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xeef3f8);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8899aa, 0.9));
   const sun = new THREE.DirectionalLight(0xffffff, 0.7);
   sun.position.set(1, 2, 3);
   scene.add(sun);
-
   const box = new THREE.Box3().setFromObject(obj);
   const center = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   obj.position.sub(center);
   scene.add(obj);
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-
   const camera = new THREE.PerspectiveCamera(40, 1, maxDim / 100, maxDim * 100);
   const home = new THREE.Vector3(maxDim * 1.2, maxDim * 0.9, maxDim * 1.5);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-
-  const reset = () => {
-    camera.position.copy(home);
-    controls.target.set(0, 0, 0);
-    controls.update();
-  };
+  const reset = () => { camera.position.copy(home); controls.target.set(0, 0, 0); controls.update(); };
   const resize = () => {
     const w = stage.clientWidth || 600, h = stage.clientHeight || 380;
     renderer.setSize(w, h, false);
@@ -933,7 +901,6 @@ function createViewer(el, obj) {
   };
   reset();
   resize();
-
   const tick = () => {
     if (!el.isConnected) { controls.dispose(); renderer.dispose(); return; }
     controls.update();
@@ -943,7 +910,6 @@ function createViewer(el, obj) {
   tick();
   return { resize, reset };
 }
-
 function initModelViewers(root) {
   root.querySelectorAll(".mv").forEach(async el => {
     if (el.dataset.loaded) return;
@@ -967,11 +933,10 @@ function initModelViewers(root) {
     }
   });
 }
-
 window.addEventListener("resize", () => activeViewers.forEach(v => v.resize()));
 
-/* ============ Carousel (photos and videos at the top of a project) ============ */
-// Two items per view when there are 3 or more, one per view when there are 2
+/* ============ Carousel ============ */
+// 2 items per view when there are 3 or more, 1 per view when there are 2
 function carouselHTML(items) {
   if (!items.length) return "";
   const visible = items.length >= 3 ? 2 : 1;
@@ -982,14 +947,15 @@ function carouselHTML(items) {
         ? `<video src="${esc(it.src)}" controls playsinline preload="metadata"></video>`
         : `<img src="${esc(it.src)}" alt="" loading="lazy">`}
     </div></div>`).join("");
+  const many = items.length > 1;
   return `
     <div class="car" data-page="0" data-max="${max}" data-visible="${visible}" data-total="${items.length}">
       <div class="car-view"><div class="car-track" style="--n:${visible}">${tiles}</div></div>
-      ${items.length > 1 ? `
+      ${many ? `
         <button type="button" class="car-arrow prev" data-car-dir="-1" aria-label="Previous" disabled></button>
         <button type="button" class="car-arrow next" data-car-dir="1" aria-label="Next"${max === 0 ? " disabled" : ""}></button>` : ""}
     </div>
-    ${items.length > 1 ? `<p class="car-count">1–${visible} of ${items.length}</p>` : ""}
+    ${many ? `<p class="car-count">${counterText(0, visible, items.length)}</p>` : ""}
     <p class="car-hint">Click a photo to view it full size.</p>`;
 }
 
@@ -1002,30 +968,20 @@ function carStep(car, dir) {
   car.querySelector(".prev").disabled = page === 0;
   car.querySelector(".next").disabled = page === max;
   const count = car.nextElementSibling;
-  if (count && count.classList.contains("car-count")) {
-    count.textContent = `${page + 1}–${Math.min(page + visible, total)} of ${total}`;
-  }
+  if (count && count.classList.contains("car-count")) count.textContent = counterText(page, visible, total);
 }
 
 /* ============ Project viewer ============ */
-// Media comes from the page content AND the saved media list, so nothing is missed
 function openView(p, preview = false) {
   if (!p) return;
   const html = legacyHTML(p);
-  const tmp = document.createElement("div");
-  tmp.innerHTML = html;
-
-  const seen = new Set(), items = [];
-  const add = (src, video) => {
-    if (!src || seen.has(src)) return;
-    seen.add(src);
-    items.push({ src, video });
-  };
-  tmp.querySelectorAll("img, video").forEach(el => add(el.getAttribute("src"), el.tagName === "VIDEO"));
-  (p.photos || []).forEach(s => add(s, isVideo(s)));
+  const items = mediaOf(p);
+  const extras = (p.extraPhotos || []).map(x => x.src).filter(Boolean);
+  const showExtra = !!p.showExtra && extras.length > 0;
+  if (showExtra) extras.forEach(src => { if (!items.some(i => i.src === src)) items.push({ src, video: false }); });
 
   viewImages = items.filter(i => !i.video).map(i => i.src);
-  const showTop = p.showCarousel !== false;
+  const showTop = p.showCarousel !== false && items.length > 0;
 
   const v = $("#viewPage");
   v.innerHTML = `
@@ -1044,12 +1000,16 @@ function openView(p, preview = false) {
       <div class="body">${html}</div>
       <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
+      ${showExtra ? `
+        <details class="xtra">
+          <summary>Photos (${extras.length}) · click to ${"open"}</summary>
+          <div class="xtra-grid">${extras.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>
+        </details>` : ""}
     </article>`;
   v.classList.add("open");
   v.scrollTop = 0;
   initModelViewers(v);
 }
-
 function closeView() {
   const v = $("#viewPage");
   v.classList.remove("open");
@@ -1058,10 +1018,18 @@ function closeView() {
 }
 
 /* ============ Project editor ============ */
-function paintCarToggle() {
-  const b = $("#carToggle");
-  b.textContent = editCarouselOn ? "Top photo box: On" : "Top photo box: Off";
-  b.classList.toggle("car-on", editCarouselOn);
+function paintToggles() {
+  const c = $("#carToggle"), x = $("#xtraToggle");
+  c.textContent = editCarouselOn ? "Top photo box: On" : "Top photo box: Off";
+  c.classList.toggle("on", editCarouselOn);
+  x.textContent = editXtraOn ? "Photos section: On" : "Photos section: Off";
+  x.classList.toggle("on", editXtraOn);
+  $("#xtraPanel").classList.toggle("hidden", !editXtraOn);
+}
+function drawExtra() {
+  $("#xtraGrid").innerHTML = extraPhotos.map((ph, i) => `
+    <div class="thumb-box"><img src="${esc(ph.src)}" alt=""><button class="rm" data-action="rm-extra" data-i="${i}" aria-label="Remove">×</button></div>`).join("") +
+    `<button class="thumb-plus" data-action="add-extra"><span class="plus">+</span>Add</button>`;
 }
 
 function openEditor(id) {
@@ -1071,7 +1039,8 @@ function openEditor(id) {
   blobMap.clear();
   savedRange = null;
   editCarouselOn = p ? p.showCarousel !== false : true;
-  paintCarToggle();
+  editXtraOn = p ? !!p.showExtra : false;
+  extraPhotos = (p?.extraPhotos || []).map(x => ({ src: x.src }));
 
   $("#editPageTitle").textContent = p ? "Edit project" : "New project";
   $("#f-title").value = p?.title || "";
@@ -1084,11 +1053,12 @@ function openEditor(id) {
   $("#f-delete").classList.toggle("hidden", !p);
   $("#editor").innerHTML = p ? legacyHTML(p) : "";
   decorate();
+  paintToggles();
+  drawExtra();
 
   $("#editPage").classList.add("open");
   $("#editPage").scrollTop = 0;
 }
-
 function closeEditor() {
   $("#editPage").classList.remove("open");
   $("#editor").innerHTML = "";
@@ -1096,7 +1066,6 @@ function closeEditor() {
   savedRange = null;
 }
 
-// Adds resize handles and a remove button to each photo, document, and model
 function decorate() {
   $("#editor").querySelectorAll(".rimg").forEach(f => {
     f.contentEditable = "false";
@@ -1124,25 +1093,21 @@ function restoreSel() {
     s.addRange(r);
   }
 }
-
 function rememberSel() {
   const s = getSelection();
   if (s.rangeCount) savedRange = s.getRangeAt(0).cloneRange();
 }
-
 function exec(cmd, val = "") {
   restoreSel();
   document.execCommand(cmd, false, val);
   rememberSel();
 }
-
 function insertHTML(html) {
   restoreSel();
   document.execCommand("insertHTML", false, html);
   rememberSel();
   decorate();
 }
-
 function wrapCode() {
   restoreSel();
   const s = getSelection();
@@ -1151,7 +1116,6 @@ function wrapCode() {
   try { s.getRangeAt(0).surroundContents(c); }
   catch (e) { toast("Select text within one paragraph to format it as code.", true); }
 }
-
 function addLink() {
   restoreSel();
   const collapsed = getSelection().isCollapsed;
@@ -1162,7 +1126,6 @@ function addLink() {
   else exec("createLink", url);
 }
 
-// Font or size: wraps each selected piece of text in a styled span
 function styleText(css) {
   restoreSel();
   const s = getSelection();
@@ -1180,7 +1143,6 @@ function styleText(css) {
     if (end > start) targets.push({ n, start, end });
   }
   if (!targets.length) return;
-
   let first = null, last = null;
   for (const t of targets) {
     let node = t.n;
@@ -1202,14 +1164,12 @@ function styleText(css) {
   rememberSel();
 }
 
-// Line spacing for each paragraph, list, or heading the selection touches
 function styleBlocks(value) {
   restoreSel();
   const s = getSelection();
   if (!s.rangeCount) return toast("Click inside a paragraph first.", true);
   const r = s.getRangeAt(0);
   const ed = $("#editor");
-
   for (const child of [...ed.childNodes]) {
     if (child.nodeType === 3 && child.nodeValue.trim()) {
       const d = document.createElement("div");
@@ -1226,7 +1186,6 @@ function styleBlocks(value) {
   rememberSel();
 }
 
-// Wraps text around the selected item, or centers it
 function setWrap(mode) {
   const f = $("#editor").querySelector(".rimg.sel");
   if (!f) return toast("Click a photo or document first, then choose how text should sit around it.", true);
@@ -1256,7 +1215,6 @@ const CMDS = {
   model: () => $("#inEdModel").click()
 };
 
-// Every temporary (blob:) address used in the content
 function tempUrls(root) {
   const out = new Set();
   root.querySelectorAll("*").forEach(el => ["src", "data-src", "href"].forEach(a => {
@@ -1265,20 +1223,17 @@ function tempUrls(root) {
   }));
   return [...out];
 }
-
 function replaceUrl(root, from, to) {
   root.querySelectorAll("*").forEach(el => ["src", "data-src", "href"].forEach(a => {
     if (el.getAttribute(a) === from) el.setAttribute(a, to);
   }));
 }
-
 function repoPathFor(entry, id, n, ts) {
   if (entry.kind === "image") return `images/projects/${id}/${n}-${ts}.jpg`;
   if (entry.kind === "video") return `media/projects/${id}/${n}-${ts}.${entry.ext}`;
   if (entry.kind === "file") return `files/projects/${id}/${n}-${ts}-${safeName(entry.name)}`;
   return `models/projects/${id}/${ts}-${safeName(entry.name)}`;
 }
-
 function parseLinks(text) {
   return String(text || "").split("\n").map(line => {
     const [a, b] = line.split("|").map(s => s.trim());
@@ -1292,7 +1247,6 @@ async function saveProject() {
   if (!requireToken()) return;
   const title = $("#f-title").value.trim();
   if (!title) return toast("Add a title first.", true);
-
   const btn = $("#f-save");
   btn.disabled = true;
   try {
@@ -1300,7 +1254,7 @@ async function saveProject() {
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
 
-    // Upload new files, then point the page at their repo paths
+    // Page content files
     const urls = tempUrls(clone);
     for (let n = 1; n <= urls.length; n++) {
       const entry = blobMap.get(urls[n - 1]);
@@ -1310,6 +1264,23 @@ async function saveProject() {
       await putFile(path, await bytesOf(entry.blob), `Add ${entry.kind} to ${title}`);
       replaceUrl(clone, urls[n - 1], path);
       await sleep(800);
+    }
+
+    // Photos section files
+    const extrasOut = [];
+    for (let k = 0; k < extraPhotos.length; k++) {
+      const ph = extraPhotos[k];
+      if (ph.src.startsWith("blob:")) {
+        const entry = blobMap.get(ph.src);
+        if (!entry) continue;
+        btn.textContent = `Uploading photo ${k + 1} of ${extraPhotos.length}…`;
+        const path = `images/projects/${id}/extra-${k + 1}-${ts}.jpg`;
+        await putFile(path, await bytesOf(entry.blob), `Add photo to ${title}`);
+        extrasOut.push({ src: path });
+        await sleep(800);
+      } else {
+        extrasOut.push({ src: ph.src });
+      }
     }
 
     btn.textContent = "Saving…";
@@ -1329,6 +1300,8 @@ async function saveProject() {
       teammates: old.teammates || [],
       status: $("#f-status").value,
       showCarousel: editCarouselOn,
+      showExtra: editXtraOn,
+      extraPhotos: extrasOut,
       photos: [...clone.querySelectorAll("img, video")].map(el => el.getAttribute("src")).filter(Boolean),
       content: clone.innerHTML
     };
@@ -1360,6 +1333,8 @@ function previewProject() {
     skills: splitList($("#f-skills").value),
     links: parseLinks($("#f-links").value),
     showCarousel: editCarouselOn,
+    showExtra: editXtraOn,
+    extraPhotos: extraPhotos.map(x => ({ src: x.src })),
     content: cleanEditor().innerHTML
   }, true);
 }
@@ -1390,7 +1365,6 @@ function buildToolbarOptions() {
     SPACING.map(([v, label]) => `<option value="${v}">${label}</option>`).join("");
 }
 
-// Moves a photo or document to the spot under the pointer
 function dropAt(f, x, y) {
   let range = null;
   if (document.caretRangeFromPoint) range = document.caretRangeFromPoint(x, y);
@@ -1412,7 +1386,6 @@ function dropAt(f, x, y) {
 
 function wireEditor() {
   const ed = $("#editor");
-
   $("#tb").addEventListener("mousedown", e => { if (e.target.closest("button")) e.preventDefault(); });
   $("#tb").addEventListener("click", e => {
     const b = e.target.closest("[data-cmd]");
@@ -1427,8 +1400,6 @@ function wireEditor() {
     const s = getSelection();
     if (s.rangeCount && ed.contains(s.anchorNode)) savedRange = s.getRangeAt(0).cloneRange();
   });
-
-  // Paste as plain text so web formatting doesn't break the layout
   ed.addEventListener("paste", e => {
     e.preventDefault();
     document.execCommand("insertText", false, e.clipboardData.getData("text/plain"));
@@ -1445,7 +1416,6 @@ function wireEditor() {
     }
     const d = e.target.closest(".rdel");
     if (d) { e.preventDefault(); d.closest(".rimg").remove(); return; }
-
     ed.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
     const f = e.target.closest(".rimg");
     if (f) {
@@ -1454,7 +1424,6 @@ function wireEditor() {
       moving = { f, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, active: false };
     }
   });
-
   document.addEventListener("pointermove", e => {
     if (resizing) {
       const W = ed.clientWidth;
@@ -1471,7 +1440,6 @@ function wireEditor() {
       }
     }
   });
-
   document.addEventListener("pointerup", () => {
     resizing = null;
     if (moving) {
@@ -1485,11 +1453,9 @@ function wireEditor() {
     resizing = null;
     if (moving) { moving.f.classList.remove("moving"); moving = null; }
   });
-
   document.addEventListener("pointerdown", e => {
     if (!e.target.closest("#editor, #tb")) ed.querySelectorAll(".rimg.sel").forEach(x => x.classList.remove("sel"));
   });
-
   ed.addEventListener("keydown", e => {
     if (e.key === "Backspace" || e.key === "Delete") {
       const f = ed.querySelector(".rimg.sel");
@@ -1497,7 +1463,6 @@ function wireEditor() {
     }
   });
 
-  // Files chosen from the toolbar
   const onFile = (id, fn) => $("#" + id).addEventListener("change", e => {
     const files = [...e.target.files];
     e.target.value = "";
@@ -1514,35 +1479,27 @@ function wireEditor() {
       } catch (err) { toast(err.message, true); }
     }
   });
-
   onFile("inEdVideo", files => {
     for (const f of files) {
       try {
         checkSize(f, LIMITS.videoMB, "Trim or compress it, or upload it to YouTube instead.");
         const url = URL.createObjectURL(f);
-        const ext = extOf(f.name) || "mp4";
-        blobMap.set(url, { blob: f, kind: "video", ext });
+        blobMap.set(url, { blob: f, kind: "video", ext: extOf(f.name) || "mp4" });
         insertHTML(vidFig(url, 60) + "<p><br></p>");
       } catch (err) { toast(err.message, true); }
     }
   });
-
   onFile("inEdFile", files => {
     for (const f of files) {
       const ext = extOf(f.name);
-      if (!["pdf", "pptx", "ppt"].includes(ext)) {
-        toast(`${f.name} isn't supported. Use PDF or PowerPoint.`, true);
-        continue;
-      }
-      try {
-        checkSize(f, LIMITS.fileMB, "Export a smaller PDF, or compress the file.");
-      } catch (err) { toast(err.message, true); continue; }
+      if (!["pdf", "pptx", "ppt"].includes(ext)) { toast(`${f.name} isn't supported. Use PDF or PowerPoint.`, true); continue; }
+      try { checkSize(f, LIMITS.fileMB, "Export a smaller PDF, or compress the file."); }
+      catch (err) { toast(err.message, true); continue; }
       const url = URL.createObjectURL(f);
       blobMap.set(url, { blob: f, kind: "file", name: f.name, ext });
       insertHTML(fileFig(url, f.name, ext, 100) + "<p><br></p>");
     }
   });
-
   onFile("inEdModel", files => {
     for (const f of files) {
       const ext = extOf(f.name);
@@ -1550,17 +1507,26 @@ function wireEditor() {
         toast(`${f.name} can't be shown in a browser. In SolidWorks, choose File → Save As, pick STEP or STL, then upload that file.`, true);
         continue;
       }
-      if (!["stl", "step", "stp"].includes(ext)) {
-        toast(`${f.name} isn't a supported 3D file. Use STL or STEP.`, true);
-        continue;
-      }
-      try {
-        checkSize(f, LIMITS.modelMB, "Export a lighter STL.");
-      } catch (err) { toast(err.message, true); continue; }
+      if (!["stl", "step", "stp"].includes(ext)) { toast(`${f.name} isn't a supported 3D file. Use STL or STEP.`, true); continue; }
+      try { checkSize(f, LIMITS.modelMB, "Export a lighter STL."); }
+      catch (err) { toast(err.message, true); continue; }
       const url = URL.createObjectURL(f);
       blobMap.set(url, { blob: f, kind: "model", name: f.name });
       insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
     }
+  });
+  onFile("inXtra", async files => {
+    editXtraOn = true;
+    paintToggles();
+    for (const f of files) {
+      try {
+        const blob = await shrink(f, 1600);
+        const url = URL.createObjectURL(blob);
+        blobMap.set(url, { blob, kind: "image" });
+        extraPhotos.push({ src: url });
+      } catch (err) { toast(err.message, true); }
+    }
+    drawExtra();
   });
 }
 
@@ -1625,12 +1591,10 @@ async function saveIntro() {
   }
 }
 
-/* ============ Uploads: cover, headshot, gallery, resume ============ */
+/* ============ Uploads ============ */
 async function uploadImage(kind, file) {
   if (!requireToken()) return;
-  const cfg = kind === "banner"
-    ? { path: "images/banner.jpg", max: 1800 }
-    : { path: "images/avatar.jpg", max: 600 };
+  const cfg = kind === "banner" ? { path: "images/banner.jpg", max: 1800 } : { path: "images/avatar.jpg", max: 600 };
   try {
     toast("Uploading…");
     const blob = await shrink(file, cfg.max);
@@ -1725,18 +1689,16 @@ async function signIn() {
   }
   render();
 }
-
 function signOut() {
   if (!confirm("Sign out on this computer?")) return;
   localStorage.removeItem(TOKEN_KEY);
   render();
 }
-
 function pick(id) { if (requireToken()) $("#" + id).click(); }
 
 /* ============ Clicks ============ */
 document.addEventListener("click", e => {
-  // Carousel arrows come first, so nothing else on the page can block them
+  // Carousel arrows first, so nothing else can block them
   const arrow = e.target.closest(".car-arrow");
   if (arrow) {
     e.preventDefault();
@@ -1748,8 +1710,11 @@ document.addEventListener("click", e => {
   if (e.target.id === "lightbox") return closeLightbox();
 
   // Any photo on a project page opens full screen
-  const pageImg = e.target.closest("#viewPage .car-media img, #viewPage .body img");
-  if (pageImg) return openLightbox(viewImages.indexOf(pageImg.getAttribute("src")));
+  const pageImg = e.target.closest("#viewPage img");
+  if (pageImg) {
+    const idx = viewImages.indexOf(pageImg.getAttribute("src"));
+    if (idx >= 0) return openLightbox(idx);
+  }
 
   const el = e.target.closest("[data-action]");
   if (!el) return;
@@ -1765,7 +1730,10 @@ document.addEventListener("click", e => {
     case "lb-prev": return lbStep(-1);
     case "lb-next": return lbStep(1);
     case "lb-close": return closeLightbox();
-    case "car-toggle": editCarouselOn = !editCarouselOn; return paintCarToggle();
+    case "car-toggle": editCarouselOn = !editCarouselOn; return paintToggles();
+    case "xtra-toggle": editXtraOn = !editXtraOn; return paintToggles();
+    case "add-extra": return $("#inXtra").click();
+    case "rm-extra": extraPhotos.splice(i, 1); return drawExtra();
     case "add-project": return openEditor(null);
     case "close-edit": if (confirm("Close without saving?")) closeEditor(); return;
     case "save-project": return saveProject();
@@ -1828,23 +1796,4 @@ async function start() {
 start();
 </script>
 </body>
-<style>
-/* Project cards: all the same size */
-.grid{grid-auto-rows:400px}
-.grid > .card{height:400px}
-.grid > .tile{height:400px;min-height:0}
-.card{display:flex;flex-direction:column}
-.cimg{height:200px;aspect-ratio:auto;flex-shrink:0}
-.cimg img,.cimg video{width:100%;height:100%;object-fit:cover}
-.cbody{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-.csum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.cmeta{margin-top:auto;padding-top:8px}
-
-/* Photos and videos in the top carousel: all cropped to the same size */
-.car-media{aspect-ratio:4/3;width:100%}
-.car-media img,.car-media video{width:100%;height:100%;object-fit:cover}
-
-/* Gallery photos on the home page: same square crop */
-.ph img,.ph video{object-fit:cover}
-</style>
 </html>
