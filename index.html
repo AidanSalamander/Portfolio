@@ -52,7 +52,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .section{margin:34px 0}
 .section h2{font-size:1.15rem;color:var(--navy);margin:0 0 14px}
 
-/* Project cards: all identical size, text on a white panel */
+/* Project cards: identical size, text on a white panel */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;grid-auto-rows:400px}
 .card{position:relative;height:400px;display:flex;flex-direction:column;overflow:hidden;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(20,40,60,.08);cursor:pointer;transition:transform .15s}
 .card:hover{transform:translateY(-2px)}
@@ -134,14 +134,15 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 .car-count{text-align:center;font-size:.85rem;color:var(--muted);margin:8px 0 0}
 .car-hint{text-align:center;font-size:.8rem;color:var(--muted);margin:2px 0 0}
 
-/* Collapsible photos section at the bottom of a project */
+/* Collapsible photos & videos section at the bottom of a project */
 .xtra{margin-top:30px;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
 .xtra summary{padding:14px 18px;font-weight:700;color:var(--navy);cursor:pointer;list-style:none}
 .xtra summary::-webkit-details-marker{display:none}
 .xtra summary::before{content:"▸  ";color:var(--blue)}
 .xtra[open] summary::before{content:"▾  "}
 .xtra-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;padding:0 18px 18px}
-.xtra-grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:zoom-in;display:block}
+.xtra-grid img,.xtra-grid video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block;background:#101a24}
+.xtra-grid img{cursor:zoom-in}
 .xtra-edit{margin-top:14px;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:16px}
 
 /* Page content */
@@ -214,7 +215,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 #editor:empty::before{content:"Start typing, or use the toolbar to add headings, lists, photos, files, and 3D models.";color:#9aa8b6}
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .thumb-box{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#dfe9f3}
-.thumb-box img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-box img,.thumb-box video{width:100%;height:100%;object-fit:cover;display:block}
 .thumb-box .rm{top:4px;right:4px}
 .thumb-plus{border:2px dashed #9fb8d0;background:#fff;color:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-weight:600;border-radius:8px;aspect-ratio:1}
 .thumb-plus .plus{font-size:30px;line-height:1;font-weight:300}
@@ -372,7 +373,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
         <button type="button" data-cmd="wc">Center</button>
         <span class="sep"></span>
         <button type="button" id="carToggle" data-action="car-toggle" title="Show or hide the photo box at the top of this project">Top photo box: On</button>
-        <button type="button" id="xtraToggle" data-action="xtra-toggle" title="Show or hide a collapsible photos section at the bottom of this project">Photos section: Off</button>
+        <button type="button" id="xtraToggle" data-action="xtra-toggle" title="Show or hide a collapsible photos and videos section at the bottom of this project">Photos section: Off</button>
         <span class="sep"></span>
         <button type="button" data-cmd="undo">Undo</button>
         <button type="button" data-cmd="redo">Redo</button>
@@ -385,8 +386,8 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
     <span class="hint">Select text, then pick a font or size. For line spacing, click inside a paragraph and pick a value. Click a photo or document to select it, then drag it to a new spot. Drag a corner or side to resize. Press Delete to remove a selected item.</span>
 
     <div class="xtra-edit hidden" id="xtraPanel">
-      <strong style="color:var(--navy)">Photos section</strong>
-      <p class="muted small" style="margin:4px 0 12px">These photos appear in a collapsible section at the bottom of the project page, and in the top photo box.</p>
+      <strong style="color:var(--navy)">Photos & videos section</strong>
+      <p class="muted small" style="margin:4px 0 12px">These appear in a collapsible section at the bottom of the project page, and in the top photo box. Videos must be 50 MB or smaller.</p>
       <div class="thumbs" id="xtraGrid"></div>
     </div>
 
@@ -435,7 +436,7 @@ label{display:block;font-weight:600;color:var(--navy);margin:16px 0 6px;font-siz
 <input type="file" id="inEdVideo" accept="video/*" multiple hidden>
 <input type="file" id="inEdFile" accept=".pdf,.pptx,.ppt,application/pdf" multiple hidden>
 <input type="file" id="inEdModel" accept=".stl,.step,.stp" multiple hidden>
-<input type="file" id="inXtra" accept="image/*" multiple hidden>
+<input type="file" id="inXtra" accept="image/*,video/*" multiple hidden>
 <div class="toast hidden" id="toast"></div>
 
 <script>
@@ -464,9 +465,9 @@ const SPACING = [["1", "1.0"], ["1.15", "1.15"], ["1.5", "1.5"], ["2", "2.0"]];
 /* ============ State ============ */
 let site = {}, projects = [];
 let editingId = null;
-let editCarouselOn = true;     // Top photo box setting for the open project
-let editXtraOn = false;        // Photos section setting for the open project
-let extraPhotos = [];          // [{ src }] photos in the collapsible section
+let editCarouselOn = true;
+let editXtraOn = false;
+let extraMedia = [];           // [{ src, video }] items in the Photos & videos section
 let viewImages = [], lbIndex = 0;
 let savedRange = null;
 const blobMap = new Map();     // temporary files: blob URL -> { blob, kind, ext, name }
@@ -668,6 +669,13 @@ function mediaOf(p) {
   tmp.querySelectorAll("img, video").forEach(el => add(el.getAttribute("src"), el.tagName === "VIDEO"));
   (p.photos || []).forEach(s => add(s, isVideo(s)));
   return out;
+}
+
+// Photos and videos in the collapsible section
+function extrasOf(p) {
+  return (p.extraPhotos || [])
+    .map(x => ({ src: x.src, video: x.video === true || (x.video === undefined && isVideo(x.src)) }))
+    .filter(x => x.src);
 }
 
 function cleanEditor() {
@@ -958,7 +966,6 @@ function carouselHTML(items) {
     ${many ? `<p class="car-count">${counterText(0, visible, items.length)}</p>` : ""}
     <p class="car-hint">Click a photo to view it full size.</p>`;
 }
-
 function carStep(car, dir) {
   if (!car) return;
   const max = Number(car.dataset.max), visible = Number(car.dataset.visible), total = Number(car.dataset.total);
@@ -976,9 +983,11 @@ function openView(p, preview = false) {
   if (!p) return;
   const html = legacyHTML(p);
   const items = mediaOf(p);
-  const extras = (p.extraPhotos || []).map(x => x.src).filter(Boolean);
+  const extras = extrasOf(p);
   const showExtra = !!p.showExtra && extras.length > 0;
-  if (showExtra) extras.forEach(src => { if (!items.some(i => i.src === src)) items.push({ src, video: false }); });
+
+  // Photos & videos from the section are added to the carousel too
+  if (showExtra) extras.forEach(x => { if (!items.some(i => i.src === x.src)) items.push({ src: x.src, video: x.video }); });
 
   viewImages = items.filter(i => !i.video).map(i => i.src);
   const showTop = p.showCarousel !== false && items.length > 0;
@@ -1002,8 +1011,10 @@ function openView(p, preview = false) {
       ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
       ${showExtra ? `
         <details class="xtra">
-          <summary>Photos (${extras.length}) · click to ${"open"}</summary>
-          <div class="xtra-grid">${extras.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join("")}</div>
+          <summary>Photos & videos (${extras.length})</summary>
+          <div class="xtra-grid">${extras.map(x => x.video
+            ? `<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`
+            : `<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>
         </details>` : ""}
     </article>`;
   v.classList.add("open");
@@ -1027,8 +1038,11 @@ function paintToggles() {
   $("#xtraPanel").classList.toggle("hidden", !editXtraOn);
 }
 function drawExtra() {
-  $("#xtraGrid").innerHTML = extraPhotos.map((ph, i) => `
-    <div class="thumb-box"><img src="${esc(ph.src)}" alt=""><button class="rm" data-action="rm-extra" data-i="${i}" aria-label="Remove">×</button></div>`).join("") +
+  $("#xtraGrid").innerHTML = extraMedia.map((m, i) => `
+    <div class="thumb-box">
+      ${m.video ? `<video src="${esc(m.src)}#t=0.5" muted preload="metadata" playsinline></video>` : `<img src="${esc(m.src)}" alt="">`}
+      <button class="rm" data-action="rm-extra" data-i="${i}" aria-label="Remove">×</button>
+    </div>`).join("") +
     `<button class="thumb-plus" data-action="add-extra"><span class="plus">+</span>Add</button>`;
 }
 
@@ -1040,7 +1054,7 @@ function openEditor(id) {
   savedRange = null;
   editCarouselOn = p ? p.showCarousel !== false : true;
   editXtraOn = p ? !!p.showExtra : false;
-  extraPhotos = (p?.extraPhotos || []).map(x => ({ src: x.src }));
+  extraMedia = extrasOf(p || {}).map(x => ({ src: x.src, video: x.video }));
 
   $("#editPageTitle").textContent = p ? "Edit project" : "New project";
   $("#f-title").value = p?.title || "";
@@ -1254,7 +1268,7 @@ async function saveProject() {
     const ts = Date.now().toString(36);
     const clone = cleanEditor();
 
-    // Page content files
+    // 1. Page content files (photos, videos, PDFs, models)
     const urls = tempUrls(clone);
     for (let n = 1; n <= urls.length; n++) {
       const entry = blobMap.get(urls[n - 1]);
@@ -1266,23 +1280,26 @@ async function saveProject() {
       await sleep(800);
     }
 
-    // Photos section files
+    // 2. Photos & videos section files
     const extrasOut = [];
-    for (let k = 0; k < extraPhotos.length; k++) {
-      const ph = extraPhotos[k];
-      if (ph.src.startsWith("blob:")) {
-        const entry = blobMap.get(ph.src);
+    for (let k = 0; k < extraMedia.length; k++) {
+      const m = extraMedia[k];
+      if (m.src.startsWith("blob:")) {
+        const entry = blobMap.get(m.src);
         if (!entry) continue;
-        btn.textContent = `Uploading photo ${k + 1} of ${extraPhotos.length}…`;
-        const path = `images/projects/${id}/extra-${k + 1}-${ts}.jpg`;
-        await putFile(path, await bytesOf(entry.blob), `Add photo to ${title}`);
-        extrasOut.push({ src: path });
+        btn.textContent = `Uploading section file ${k + 1} of ${extraMedia.length}…`;
+        const path = entry.kind === "video"
+          ? `media/projects/${id}/extra-${k + 1}-${ts}.${entry.ext}`
+          : `images/projects/${id}/extra-${k + 1}-${ts}.jpg`;
+        await putFile(path, await bytesOf(entry.blob), `Add ${entry.kind} to ${title}`);
+        extrasOut.push({ src: path, video: entry.kind === "video" });
         await sleep(800);
       } else {
-        extrasOut.push({ src: ph.src });
+        extrasOut.push({ src: m.src, video: m.video });
       }
     }
 
+    // 3. Save the project record
     btn.textContent = "Saving…";
     const { data } = await readJSON("data/projects.json");
     const list = data || [];
@@ -1334,7 +1351,7 @@ function previewProject() {
     links: parseLinks($("#f-links").value),
     showCarousel: editCarouselOn,
     showExtra: editXtraOn,
-    extraPhotos: extraPhotos.map(x => ({ src: x.src })),
+    extraPhotos: extraMedia.map(m => ({ src: m.src, video: m.video })),
     content: cleanEditor().innerHTML
   }, true);
 }
@@ -1515,15 +1532,24 @@ function wireEditor() {
       insertHTML(modelFig(url, f.name, ext, 80) + "<p><br></p>");
     }
   });
+
+  // Photos & videos section: photos are shrunk, videos are checked for size
   onFile("inXtra", async files => {
     editXtraOn = true;
     paintToggles();
     for (const f of files) {
       try {
-        const blob = await shrink(f, 1600);
-        const url = URL.createObjectURL(blob);
-        blobMap.set(url, { blob, kind: "image" });
-        extraPhotos.push({ src: url });
+        if (isVideoFile(f)) {
+          checkSize(f, LIMITS.videoMB, "Trim or compress it, or upload it to YouTube instead.");
+          const url = URL.createObjectURL(f);
+          blobMap.set(url, { blob: f, kind: "video", ext: extOf(f.name) || "mp4" });
+          extraMedia.push({ src: url, video: true });
+        } else {
+          const blob = await shrink(f, 1600);
+          const url = URL.createObjectURL(blob);
+          blobMap.set(url, { blob, kind: "image" });
+          extraMedia.push({ src: url, video: false });
+        }
       } catch (err) { toast(err.message, true); }
     }
     drawExtra();
@@ -1732,8 +1758,8 @@ document.addEventListener("click", e => {
     case "lb-close": return closeLightbox();
     case "car-toggle": editCarouselOn = !editCarouselOn; return paintToggles();
     case "xtra-toggle": editXtraOn = !editXtraOn; return paintToggles();
-    case "add-extra": return $("#inXtra").click();
-    case "rm-extra": extraPhotos.splice(i, 1); return drawExtra();
+    case "add-extra": return pick("inXtra");
+    case "rm-extra": extraMedia.splice(i, 1); return drawExtra();
     case "add-project": return openEditor(null);
     case "close-edit": if (confirm("Close without saving?")) closeEditor(); return;
     case "save-project": return saveProject();
