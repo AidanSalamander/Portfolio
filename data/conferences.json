@@ -7,5 +7,14 @@
     "end": "2026-04-09",
     "description": "I attended the ARPA-E Energy Innovation Summit in April 2026 as a participant in the Student PITCHES Competition, which gave me the opportunity to present my research on rapid swap batteries to an audience of students, industry leaders, and ARPA-E Fellows. Importantly, I was able to bring attention to the growing disparity in electric vehicle progress between the U.S. and China and highlight the advantages that rapid swap battery vehicles have over traditional, fixed-battery electric vehicles. Moreover, I was able to provide a high-level overview on the planar electrical and coolant connectors that my labmate and I are developing, which will help improve the robustness and reliability of rapid swap battery systems. Planar connectors could also help create standard EV batteries that would allow batteries to be swapped between different vehicle manufacturers.",
     "items": []
+  },
+  {
+    "id": "2026-aspe-annual-meeting-and-expo-my24wm1k",
+    "name": "2026 ASPE Annual Meeting and Expo",
+    "location": "Norfolk, VA",
+    "start": "2026-10-26",
+    "end": "2026-10-30",
+    "description": "During the American Society of Precision Engineering's annual meeting, my labmate Mariia Smyk and I had the opportunity to present a poster on our work developing planar coolant and electrical connectors for rapid swap batteries. At this conference, I was able to present some of the high-cycle reliability data that I am collecting on the coolant connectors ability reliably create a water-tight interface between the vehicle and the battery.",
+    "items": []
   }
 ]
