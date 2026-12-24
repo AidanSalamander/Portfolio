@@ -1824,6 +1824,66 @@ start();
 </body>
 <script>
 (function () {
+  // Rebuilds the project page. The top carousel includes the body photo AND the hidden section's videos and photos.
+  openView = function (p, preview = false) {
+    if (!p) return;
+
+    // 1. Photo and video in the body text
+    const items = [];
+    const seen = new Set();
+    const add = (src, video) => {
+      const key = String(src || "").split("?")[0];
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      items.push({ src, video: !!video });
+    };
+    mediaOf(p).forEach(m => add(m.src, m.video));
+
+    // 2. Everything in the hidden Photos & videos section, whether or not its toggle is on
+    (p.extraPhotos || []).forEach(x => {
+      if (!x || !x.src) return;
+      add(x.src, x.video === true || (x.video !== false && isVideo(x.src)));
+    });
+
+    console.log("Project media for carousel:", items);
+
+    viewImages = items.filter(i => !i.video).map(i => i.src);
+    const showTop = p.showCarousel !== false && items.length > 0;
+
+    const extras = (p.extraPhotos || []).filter(x => x && x.src);
+    const v = $("#viewPage");
+    v.innerHTML = `
+      <div class="vbar">
+        <button class="btn ghost small" data-action="view-close">← Back to portfolio</button>
+        <span class="grow"></span>
+        ${preview
+          ? `<span class="muted small">Preview</span>`
+          : `<button class="btn small edit-only" data-action="edit" data-id="${esc(p.id)}">Edit project</button>`}
+      </div>
+      <article class="doc">
+        <h1>${esc(p.title)}</h1>
+        <div class="meta">${esc(p.category || "")}${p.date ? " · " + fmtDate(p.date) : ""}</div>
+        ${showTop ? carouselHTML(items) : ""}
+        ${p.summary ? `<p class="lead">${esc(p.summary)}</p>` : ""}
+        <div class="body">${legacyHTML(p)}</div>
+        <div class="chips-row">${(p.skills || []).map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+        ${(p.links || []).map(l => `<p class="plink"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a></p>`).join("")}
+        ${p.showExtra && extras.length ? `
+          <details class="xtra">
+            <summary>Photos & videos (${extras.length})</summary>
+            <div class="xtra-grid">${extras.map(x => (x.video === true || (x.video !== false && isVideo(x.src)))
+              ? `<video src="${esc(x.src)}" controls playsinline preload="metadata"></video>`
+              : `<img src="${esc(x.src)}" alt="" loading="lazy">`).join("")}</div>
+          </details>` : ""}
+      </article>`;
+    v.classList.add("open");
+    v.scrollTop = 0;
+    initModelViewers(v);
+  };
+})();
+</script>
+<script>
+(function () {
   const _openView = openView;
 
   // Rebuilds the top carousel so it includes photos and videos from the hidden section
