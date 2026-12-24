@@ -90,7 +90,7 @@
     "tags": [],
     "teammates": [],
     "status": "published",
-    "showCarousel": false,
+    "showCarousel": true,
     "showExtra": true,
     "extraPhotos": [
       {
