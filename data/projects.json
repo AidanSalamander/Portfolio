@@ -31,20 +31,23 @@
     "category": "Mechanical Engineering",
     "date": "2024-05-15",
     "summary": "As part of the Pappalardo Apprentice Program, I machined the parts for a beta-type Stirling engine using a mill and lathe.",
-    "description": "During the spring semester of my Junior year, I became a Papplardo Apprentice at MIT. As part of this program, I had the opportunity to mentor students in lab for Design and Manufacturing I. I also had the opportunity to improve my fabrication skills as I machined the the parts to make a beta-type Stirling engine.\n\nAt the beginning of the semester I began the project by CADing each part of the engine in SolidWorks. I was provided engineering drawings for each part, which made the CAD process much easier. Once I had completed the CAD assembly, I began machining the parts from stock in the lab. While some of the parts such as the bearing plates and cylinder plates were simple to make on the mill, others were more challenging and greatly improved my machining skills. For example, I learned how to do single point threading on a lathe to fabricate the transfer piston guide bushing. This is a great process to know because it allowed me to create external threads without the need for a thread die. Instead, the spindle speed and feed on the lathe are synchronized to create threads. Additionally, I learned how to machine caste parts such as the flywheel and base, which require special care when being mounted in the machines to ensure that the cutting tools remain orthogonal to the part surface.",
     "skills": [
       "Mill",
       "Lathe"
     ],
-    "photos": [
-      "images/projects/stirling-engine-mxz8t6i7/1-mxz8zdgi.jpg",
-      "media/projects/stirling-engine-mxz8t6i7/2-mxz8zdgi.mp4"
-    ],
-    "status": "published",
+    "links": [],
+    "files": [],
     "tags": [],
     "teammates": [],
-    "files": [],
-    "links": []
+    "status": "published",
+    "showCarousel": true,
+    "showExtra": false,
+    "extraPhotos": [],
+    "photos": [
+      "images/projects/stirling-engine-mxz8t6i7/1-my0vny07.jpg",
+      "media/projects/stirling-engine-mxz8t6i7/2-my0vny07.mp4"
+    ],
+    "content": "<h2>Overview</h2><figure class=\"rimg wr\" style=\"width: 45.5%;\"><img src=\"images/projects/stirling-engine-mxz8t6i7/1-my0vny07.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.08rem;\">During the spring semester of my Junior year, I became a Papplardo Apprentice at MIT. As part of this program, I had the opportunity to mentor students in lab for Design and Manufacturing I. I also had the opportunity to improve my fabrication skills as I machined the the parts to make a beta-type Stirling engine.</span></p><p><br></p><h2>Improving My Machining Skills</h2><p>At the beginning of the semester I began the project by CADing each part of the engine in SolidWorks. I was provided engineering drawings for each part, which made the CAD process much easier. Once I had completed the CAD assembly, I began machining the parts from stock in the lab. While some of the parts such as the bearing plates and cylinder plates were simple to make on the mill, others were more challenging and greatly improved my machining skills. For example, I learned how to do single-point threading on a lathe to fabricate the transfer piston guide bushing. This is a great process to know because it allowed me to create external threads without the need for a thread die. To perform single-point threading, the spindle speed and feed on the lathe are synchronized such that each rotation of the spindle and part correspond to a known feed, which causes the tool to advance by a known amount for each revolution of the spindle. By synchronizing the speed and feed, threads can be cut, and adjusting the turning parameters allows machinists to create threads of different pitches. Additionally, I learned how to machine caste parts such as the flywheel and base, which require special care when being mounted in the machines to ensure that the cutting tools remain orthogonal to the part surface. For example, machining the flywheel required collet soft jaws in the lathe. Although I did not machine the soft jaws myself, I learned that the process to make them can be quite simple: blank soft jaws can be purchased from a supplier like McMaster, and then a slightly undersized diameter is machined in the jaws, which allow them to grip cast parts securely.&nbsp;</p><h2>Conclusion</h2><div>The Pappalardo Apprentice Program greatly improved my machining skills and helped me develop better machining intuition, allowing me to make more informed decisions when assessing how parts should be fabricated, including their fixturing, the correct speeds and feeds, and the best practices for ensuring perpendicularity, parallelism, and concentricity between machined components.&nbsp;</div><div><figure class=\"rimg\" style=\"width:60%\"><video src=\"media/projects/stirling-engine-mxz8t6i7/2-my0vny07.mp4\" controls=\"\" playsinline=\"\" preload=\"metadata\"></video></figure><p><br></p></div>"
   },
   {
     "id": "yo-yo-mass-manufacturing-mxz9mxhw",
