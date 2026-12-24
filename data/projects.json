@@ -91,8 +91,17 @@
     "teammates": [],
     "status": "published",
     "showCarousel": false,
-    "showExtra": false,
-    "extraPhotos": [],
+    "showExtra": true,
+    "extraPhotos": [
+      {
+        "src": "media/projects/what-does-varying-infill-density-really-do-mxzbxfnn/extra-1-my0x5qxf.mp4",
+        "video": true
+      },
+      {
+        "src": "media/projects/what-does-varying-infill-density-really-do-mxzbxfnn/extra-2-my0x5qxf.mp4",
+        "video": true
+      }
+    ],
     "photos": [
       "images/projects/what-does-varying-infill-density-really-do-mxzbxfnn/1-mxzbxfnn.jpg"
     ],
