@@ -143,8 +143,13 @@
     "teammates": [],
     "status": "published",
     "showCarousel": true,
-    "showExtra": false,
-    "extraPhotos": [],
+    "showExtra": true,
+    "extraPhotos": [
+      {
+        "src": "images/projects/contact-crash-detection-bike-helmet-attachment-my0z11qs/extra-1-my0z7qxb.jpg",
+        "video": false
+      }
+    ],
     "photos": [
       "images/projects/contact-crash-detection-bike-helmet-attachment-my0z11qs/1-my0z11qs.jpg"
     ],
