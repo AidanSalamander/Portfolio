@@ -22,7 +22,11 @@
     "showExtra": true,
     "extraPhotos": [
       {
-        "src": "media/projects/desktop-lathe-mxxqhci4/extra-1-my15foy2.mp4",
+        "src": "media/projects/desktop-lathe-mxxqhci4/extra-1-my7wc34h.mp4",
+        "video": true
+      },
+      {
+        "src": "media/projects/desktop-lathe-mxxqhci4/extra-2-my7wc34h.mp4",
         "video": true
       }
     ],
