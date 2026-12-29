@@ -331,5 +331,23 @@
       "images/projects/hydroponic-garden-my5b4bv8/4-my5b4bv8.jpg"
     ],
     "content": "<h2>Overview</h2><figure class=\"rimg\" style=\"width:60%\"><img src=\"images/projects/hydroponic-garden-my5b4bv8/1-my5b4bv8.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.08rem;\">Inspired by California’s record-breaking drought, I set out to build a hydroponic garden to assess the sustainability of hydroponics compared with traditional gardening and farming methods. I designed and built my garden to support 90 plants while significantly reducing water consumption compared to traditional gardening.</span></p><h2>Building the Garden</h2><div>I began by constructing the system using PVC pipes and spare lumber, iterating on pipe configurations and water pump pressures until I achieved a balanced flow. This required adjusting water flow paths, adding a valve to regulate water flow, and refining the overall design to ensure the system could run continuously without overflowing or draining too quickly. While refining the system, I also prepared my seedlings in net pots, allowing them to germinate before transplanting them into the garden.</div><figure class=\"rimg\" style=\"width:60%\"><img src=\"images/projects/hydroponic-garden-my5b4bv8/2-my5b4bv8.jpg\" alt=\"\"></figure><h2>The Garden's Evolution: Combatting Summer Heat and Overcrowding</h2><figure class=\"rimg wr\" style=\"width: 38.1%;\"><img src=\"images/projects/hydroponic-garden-my5b4bv8/3-my5b4bv8.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.08rem;\">Once operational, the biggest challenge was creating a system resistant to Southern California’s extreme summer heat, where temperatures often exceed 100°F with intense UV exposure. Through systematic experimentation, I tested different fertilizer concentrations, water levels in the pipes (to control root aeration), and shade levels (to prevent scorching). Midway through summer, I introduced a shade cloth, which reduced UV exposure by 35% to 45% and proved essential in protecting leafy greens like lettuce and spinach from excessive heat and UV exposure.</span></p><div><br></div><figure class=\"rimg wr\" style=\"width: 31%;\"><img src=\"images/projects/hydroponic-garden-my5b4bv8/4-my5b4bv8.jpg\" alt=\"\"></figure><p><span style=\"font-size: 1.08rem;\">When the shade cloth was first added, it was a flat sheet that lay above the small budding plants, and as the plants continued to grow, the shade cloth had to be raised, particularly for the tomato plants. Rather than leaving the shade cloth flat, I added to wooden posts in the middle of 2 sides of the frame, which allowed me to create an A-frame shade cloth. This allowed the tomato plants to grow tall in the center of the garden. Other plants such as the herbs and leafy greens did not require as much space and could sit away from the center. The advantage of the A-frame design over a raised, flat sheet of cloth was that it kept the late afternoon sun from scorching plants close to the edge of the garden by covering more of the exposed stocks and foliage.&nbsp;</span></p><p><span style=\"font-size: 1.08rem;\"><br></span></p><p><span style=\"font-size: 1.08rem;\"><br></span></p><h2>Assessing the Garden's Performance</h2><div>By the end of summer, the garden was thriving—I harvested basil, cherry tomatoes, spinach, and lettuce to supplement family meals. The system successfully sustained 90 plants while using 70% less water than traditional methods. Beyond achieving my initial goal, I also had the opportunity to replicate the design for a local family, helping them experience the benefits of hydroponic gardening firsthand.</div><div><br></div><div>This project deepened my engineering problem-solving skills, reinforcing the importance of design iteration and environmental adaptation.</div>"
+  },
+  {
+    "id": "master-s-thesis-developing-a-planar-coolant-connector-for-rapid-swap-battery-systems-my8hiuyp",
+    "title": "Master's Thesis: Developing a Planar Coolant Connector for Rapid Swap Battery Systems",
+    "category": "Precision Machine Design",
+    "date": "2026-12-29",
+    "summary": "",
+    "skills": [],
+    "links": [],
+    "files": [],
+    "tags": [],
+    "teammates": [],
+    "status": "published",
+    "showCarousel": true,
+    "showExtra": false,
+    "extraPhotos": [],
+    "photos": [],
+    "content": ""
   }
 ]
