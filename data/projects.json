@@ -350,6 +350,6 @@
     "showExtra": false,
     "extraPhotos": [],
     "photos": [],
-    "content": ""
+    "content": "<h2>Learnings Beyond My Thesis Project</h2><div>Much learned from Professor Slocum:</div><div><ul><li>FREDPARRC design methodology</li><li>quick tricks for good designs (Saint-Venant's principle, Abbe errors, how to calculate bearing pitch stiffness, how to calculate max moment load a bearing can handle, 1/sad = happy, tear your own designs apart and invert them, structural loops, bolted joint analysis + spreadsheet calculators + frustums, kinematic couplings and exact constraint design, quasi-kinematic couplings, analyzing the stiffness of a system, proper assembly techniques for systems with radial and linear bearings, flexures&nbsp;</li></ul></div>"
   }
 ]
