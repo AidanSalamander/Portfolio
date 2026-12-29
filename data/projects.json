@@ -4,7 +4,7 @@
     "title": "Desktop Lathe",
     "category": "Precision Machine Design",
     "date": "2026-05-13",
-    "summary": "As part of the course Elements of Mechanical Design, I worked with a team to design and fabricate a desktop lathe that is precise within 2 microns and accurate within 4 microns.",
+    "summary": "As part of Elements of Mechanical Design, my team and I designed and fabricated a precision desktop lathe, achieving 1.6 thou repeatability and 3.3 thou accuracy under CNC control.",
     "skills": [
       "Mill",
       "Lathe",
